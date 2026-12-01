@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÖSYM prototipi | Ana sayfa</title>
+  <link rel="stylesheet" href="stil.css">
+  <link rel="stylesheet" href="erisilebilirlik.css">
+</head>
+<body>
+  <div id="sayfa">
+    <!-- WCAG 2.4.1 Blokları Atlama -->
+    <a class="skip" href="#icerik">Ana içeriğe geç</a>
+    <div class="serit" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="ust">
+        <!-- WCAG 2.4.4: ana sayfa bağlantısı yalnız logodadır. Menüde ikinci kez yoktur. -->
+        <a class="logo" href="index.html" aria-current="page">
+          <span class="logo-isaret" aria-hidden="true"></span>
+          <span class="logo-yazi">ÖSYM ana sayfa</span>
+        </a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <form id="arama-form" class="arama" role="search" action="index.html" method="get">
+          <div>
+            <label for="arama">Sitede ara</label>
+            <input id="arama" name="q" type="search" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-turuncu">Ara</button>
+          <p id="arama-durum" class="arama-durum" role="status" tabindex="-1" hidden></p>
+        </form>
+      </div>
+      <nav id="ana-menu" class="ana-nav wrap" aria-label="Ana menü">
+        <ul>
+          <li><a href="#sinavlar">Sınavlar</a></li>
+          <li><a href="#takvim">Sınav takvimi</a></li>
+          <li><a href="#aday">Aday işlemleri</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="icerik">
+      <div class="prototip">
+        <p class="wrap">Bu sayfa Dijital Erişilebilirlik dersi için hazırlanmış bir prototiptir. Resmi ÖSYM sitesi değildir, başvuru almaz ve kişisel sonuç göstermez.</p>
+      </div>
+      <div class="wrap">
+        <div class="giris">
+          <figure class="kahraman-gorsel">
+            <!-- WCAG 1.1.1: çizimin adı title içindedir; figcaption aynı bilgiyi görünür kılar. -->
+            <svg class="gorsel" role="img" aria-labelledby="yerleske-ad" viewBox="0 0 360 220" focusable="false">
+              <title id="yerleske-ad">ÖSYM Bilkent yerleşkesinin çizimi: lacivert dört katlı bina, turuncu giriş ve önünde yaya yolu.</title>
+              <rect width="360" height="220" fill="#f3f4fb"/>
+              <rect x="30" y="168" width="300" height="14" fill="#1A1A4E"/>
+              <rect x="78" y="46" width="204" height="122" fill="#1A1A4E"/>
+              <rect x="154" y="112" width="52" height="56" fill="#F7A600"/>
+              <rect x="98" y="66" width="30" height="22" fill="#f4f4ff"/>
+              <rect x="140" y="66" width="30" height="22" fill="#f4f4ff"/>
+              <rect x="190" y="66" width="30" height="22" fill="#f4f4ff"/>
+              <rect x="232" y="66" width="30" height="22" fill="#f4f4ff"/>
+              <rect x="98" y="102" width="30" height="22" fill="#f4f4ff"/>
+              <rect x="232" y="102" width="30" height="22" fill="#f4f4ff"/>
+            </svg>
+            <figcaption>Bilkent yerleşkesi. Çizimdir, fotoğraf değildir.</figcaption>
+          </figure>
+          <div>
+            <h1>Ölçme, Seçme ve Yerleştirme Merkezi</h1>
+            <p>Sınav takvimi, duyurular ve adayın izleyeceği adımlar bu prototipte sade bir sırayla sunulur. Kişisel başvuru ve sonuç sorgusu yoktur.</p>
+            <div class="ses-kutu" role="group" aria-labelledby="ses-baslik">
+              <p id="ses-baslik">Sesli okuma</p>
+              <button type="button" class="btn btn-turuncu" data-ses="sayfa">Sayfayı sesli oku</button>
+              <button type="button" class="btn btn-cizgili" data-ses="secim">Seçili metni oku</button>
+              <button type="button" class="btn btn-cizgili" data-ses="duraklat" aria-pressed="false">Okumayı duraklat</button>
+              <button type="button" class="btn btn-cizgili" data-ses="durdur">Okumayı durdur</button>
+              <p data-ses-durum role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <section aria-labelledby="duyuru-baslik">
+          <h2 id="duyuru-baslik">Duyurular</h2>
+          <div class="slayt-kutu">
+            <article class="slayt">
+              <h3>Örnek duyuru: takvim yayımlandı</h3>
+              <p>2026 sınav tarihleri aşağıda HTML tablo olarak durur. Bu metin örnektir.</p>
+            </article>
+            <article class="slayt" hidden>
+              <h3>Örnek duyuru: engelli aday düzenlemesi</h3>
+              <p>Ek süre, okuyucu veya işaret dili görüşmesi için iletişim formunu kullanın. Bu bir örnektir.</p>
+            </article>
+            <article class="slayt" hidden>
+              <h3>Örnek duyuru: sonuçlar burada sorgulanmaz</h3>
+              <p>Kimlik numarası veya şifre istenmez. Sonuç ekranı bu prototipte yoktur.</p>
+            </article>
+            <!-- WCAG 2.2.2 Duraklat, Durdur, Gizle: denetim her zaman görünür. -->
+            <div class="slayt-kontroller">
+              <button type="button" class="btn btn-cizgili" id="slayt-once">Önceki duyuru</button>
+              <button type="button" class="btn btn-turuncu" id="slayt-dur" aria-pressed="false">Duyuruları durdur</button>
+              <button type="button" class="btn btn-cizgili" id="slayt-sonra">Sonraki duyuru</button>
+            </div>
+            <p id="slayt-durum" class="sr" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="sinavlar" aria-labelledby="sinav-baslik">
+          <h2 id="sinav-baslik">Sınavlar</h2>
+          <div class="izgara">
+            <article class="kart">
+              <div class="kart-ust">
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="10" width="32" height="26" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M16 38 h16 M24 36 v4" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3>YKS</h3>
+              </div>
+              <p>Yükseköğretim programlarına yerleşmek için yapılan merkezi sınav.</p>
+              <p><a href="#takvim">YKS tarihine git</a></p>
+            </article>
+            <article class="kart">
+              <div class="kart-ust">
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="18" r="7" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M10 38 c3-8 8-11 14-11 s11 3 14 11" fill="none" stroke="#1A1A4E" stroke-width="2"/></svg>
+                <h3>KPSS</h3>
+              </div>
+              <p>Kamu personeli seçme sınavı.</p>
+              <p><a href="#takvim">KPSS tarihine git</a></p>
+            </article>
+            <article class="kart">
+              <div class="kart-ust">
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 38 V14 h18 l6 6 v18 z" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M30 14 v6 h6" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3>ALES</h3>
+              </div>
+              <p>Lisansüstü başvurularında kullanılan akademik personel ve lisansüstü eğitimi sınavı.</p>
+              <p><a href="#takvim">ALES tarihine git</a></p>
+            </article>
+            <article class="kart">
+              <div class="kart-ust">
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="12" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M16 24 h16 M24 16 c4 4 4 12 0 16 M24 16 c-4 4-4 12 0 16" fill="none" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3>YDS</h3>
+              </div>
+              <p>Yabancı dil bilgisini ölçen sınav.</p>
+              <p><a href="#takvim">YDS tarihine git</a></p>
+            </article>
+            <article class="kart">
+              <div class="kart-ust">
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 l10-20 l10 20" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M18 28 h12" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3>DGS</h3>
+              </div>
+              <p>Önlisans mezunlarının lisans programlarına dikey geçiş sınavı.</p>
+              <p><a href="#takvim">DGS tarihine git</a></p>
+            </article>
+            <article class="kart">
+              <div class="kart-ust">
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="12" width="28" height="22" rx="2" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M16 20 h16 M16 26 h10" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3>YÖKDİL</h3>
+              </div>
+              <p>Yükseköğretim kurumları yabancı dil sınavı.</p>
+              <p><a href="#takvim">YÖKDİL tarihine git</a></p>
+            </article>
+          </div>
+        </section>
+
+        <section id="takvim" aria-labelledby="takvim-baslik">
+          <h2 id="takvim-baslik">Sınav takvimi</h2>
+          <p>Tarihler örnektir. Takvim etiketli bir tablo olarak verildi. Ayrı bir PDF yok; etiketsiz PDF ekran okuyucuda boş kalır.</p>
+          <!-- WCAG 1.3.1: tablo başlığı ve scope ile ilişkilendirildi. -->
+          <div class="tablo-sarmal" tabindex="0" aria-label="Sınav takvimi tablosu. Dar ekranda yatay kaydırılabilir.">
+            <table>
+              <caption>Örnek 2026 sınav takvimi. Resmi takvim değildir.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Sınav</th>
+                  <th scope="col">Başvuru</th>
+                  <th scope="col">Sınav tarihi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">YKS</th><td>1–15 Şubat 2026</td><td>20 Haziran 2026</td></tr>
+                <tr><th scope="row">KPSS</th><td>1–20 Mart 2026</td><td>5 Temmuz 2026</td></tr>
+                <tr><th scope="row">ALES</th><td>1–12 Nisan 2026</td><td>10 Mayıs 2026</td></tr>
+                <tr><th scope="row">YDS</th><td>1–18 Nisan 2026</td><td>14 Haziran 2026</td></tr>
+                <tr><th scope="row">DGS</th><td>1–15 Mayıs 2026</td><td>12 Temmuz 2026</td></tr>
+                <tr><th scope="row">YÖKDİL</th><td>1–10 Mart 2026</td><td>26 Nisan 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="aday" aria-labelledby="aday-baslik">
+          <h2 id="aday-baslik">Aday işlemleri</h2>
+          <ol class="liste">
+            <li>Başvuru tarihini takvimden seçin.</li>
+            <li>Tercihleri, kılavuzdaki kurallara göre yapın.</li>
+            <li>Sonuç açıklanınca resmi kanaldan bakın. Bu prototip sonuç sorgulamaz.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="kim-baslik">
+          <h2 id="kim-baslik">Hangi engel için ne var?</h2>
+          <p>Dayanak WCAG 2.2 AA ve 5378 sayılı Engelliler Hakkında Kanun’un erişilebilirlik amacıdır. Bu sayfa ders prototipidir, resmi uygunluk belgesi değildir.</p>
+          <div class="kim">
+            <article class="kart"><h3>Görme</h3><p>Yazı %200’e çıkar, kontrast artar, görsellerin metni okunur. Ekran okuyucu için başlık ve bağlantı adları tamdır.</p></article>
+            <article class="kart"><h3>İşitme</h3><p>Bilgi yazıyla durur. Sesli okuma kendiliğinden başlamaz; başlarsa metin ekranda da vardır.</p></article>
+            <article class="kart"><h3>Hareket</h3><p>Bütün işlemler klavyeyle yapılır. Düğmeler en az 44 pikseldir. Süre sınırı yoktur.</p></article>
+            <article class="kart"><h3>Bilişsel ve nöbet</h3><p>Dil kısadır, menü her sayfada aynıdır. Kayan duyuru durdurulur, animasyon kapatılır.</p></article>
+          </div>
+        </section>
+
+        <section aria-labelledby="karsilastirma-baslik">
+          <h2 id="karsilastirma-baslik">Bu prototipte ne değişti?</h2>
+          <p>Aşağıdaki tablo, raporun örnek uygulama bölümü içindir. Otomatik denetim puanı iddia etmez.</p>
+          <div class="tablo-sarmal" tabindex="0" aria-label="Karşılaştırma tablosu. Dar ekranda yatay kaydırılabilir.">
+            <table>
+              <caption>Hedeflenen erişilebilirlik iyileştirmeleri</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Konu</th>
+                  <th scope="col">Prototipte yapılan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Başlık sırası</th><td>Sayfada tek h1 vardır. Bölümler h2, kartlar h3’tür.</td></tr>
+                <tr><th scope="row">Logo</th><td>Bağlantının adı “ÖSYM ana sayfa”dır. Dekoratif işaret gizlenir.</td></tr>
+                <tr><th scope="row">Klavye</th><td>Menü, slayt ve erişilebilirlik paneli düğmeyle kullanılır. Odak çizgisi görünür.</td></tr>
+                <tr><th scope="row">Hareket</th><td>Duyuru slaytı durdurulabilir. Azaltılmış hareket tercihi slaytı kendiliğinden ilerletmez.</td></tr>
+                <tr><th scope="row">Kontrast</th><td>Metin lacivert, turuncu zemin yalnızca lacivert yazıyla kullanılır.</td></tr>
+                <tr><th scope="row">Belge</th><td>Takvim HTML tablodadır. Etiketsiz PDF bağlantısı kaldırıldı.</td></tr>
+                <tr><th scope="row">Görsel</th><td>Yerleşke çiziminin adı ve görünür alt yazısı vardır. Sınav ikonları dekoratiftir.</td></tr>
+                <tr><th scope="row">Ses</th><td>Sesli okuma düğmeyle başlar, duraklatılır ve durdurulur. NVDA ve VoiceOver sayfanın yapısını okur.</td></tr>
+                <tr><th scope="row">Form</th><td>İletişim sayfasında etiket, hata özeti ve düzeltme önerisi vardır.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Prototip. Resmi işlem için osym.gov.tr kullanılır.</p>
+        <ul>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="iletisim.html?konu=erisilebilirlik">Erişilebilirlik sorunu bildir</a></li>
+          <li><a href="tel:4446796">Çağrı merkezi 444 6796</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+  <script src="erisilebilirlik.js"></script>
+  <script>
+    /* WCAG 2.2.2: slayt durdurulabilir ve azaltılmış harekette kendiliğinden ilerlemez. */
+    (function () {
+      var slaytlar = Array.prototype.slice.call(document.querySelectorAll(".slayt"));
+      var i = 0;
+      var zaman = null;
+      var kullaniciDurdurdu = false;
+      var once = document.getElementById("slayt-once");
+      var sonra = document.getElementById("slayt-sonra");
+      var dur = document.getElementById("slayt-dur");
+      var durum = document.getElementById("slayt-durum");
+
+      function yasak() {
+        return document.documentElement.getAttribute("data-animasyon") === "1" ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+      function goster(n, sesli) {
+        i = (n + slaytlar.length) % slaytlar.length;
+        slaytlar.forEach(function (s, idx) { s.hidden = idx !== i; });
+        if (sesli) {
+          var baslik = slaytlar[i].querySelector("h3");
+          durum.textContent = "Duyuru " + (i + 1) + " / " + slaytlar.length + ": " + (baslik ? baslik.textContent : "");
+        }
+      }
+      function durdur() {
+        if (zaman) window.clearInterval(zaman);
+        zaman = null;
+        dur.setAttribute("aria-pressed", "true");
+        dur.textContent = "Duyuruları oynat";
+      }
+      function oynat() {
+        if (yasak()) {
+          durdur();
+          durum.textContent = "Azaltılmış hareket açık. Duyuru kendiliğinden ilerlemez; sonraki düğmesini kullanın.";
+          return;
+        }
+        if (zaman) return;
+        zaman = window.setInterval(function () { goster(i + 1, false); }, 8000);
+        dur.setAttribute("aria-pressed", "false");
+        dur.textContent = "Duyuruları durdur";
+      }
+      once.addEventListener("click", function () { goster(i - 1, true); });
+      sonra.addEventListener("click", function () { goster(i + 1, true); });
+      dur.addEventListener("click", function () {
+        if (dur.getAttribute("aria-pressed") === "true") { kullaniciDurdurdu = false; oynat(); }
+        else { kullaniciDurdurdu = true; durdur(); }
+      });
+      goster(0, false);
+      if (yasak()) durdur(); else oynat();
+      new MutationObserver(function () {
+        if (yasak()) durdur();
+        else if (!kullaniciDurdurdu) oynat();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-animasyon"] });
+    })();
+  </script>
+</body>
+</html>

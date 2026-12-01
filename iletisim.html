@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÖSYM prototipi | İletişim</title>
+  <link rel="stylesheet" href="stil.css">
+  <link rel="stylesheet" href="erisilebilirlik.css">
+</head>
+<body>
+  <div id="sayfa">
+    <!-- WCAG 2.4.1 Blokları Atlama -->
+    <a class="skip" href="#icerik">Ana içeriğe geç</a>
+    <div class="serit" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="ust">
+        <a class="logo" href="index.html">
+          <span class="logo-isaret" aria-hidden="true"></span>
+          <span class="logo-yazi">ÖSYM ana sayfa</span>
+        </a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <form id="arama-form" class="arama" role="search" action="index.html" method="get">
+          <div>
+            <label for="arama">Sitede ara</label>
+            <input id="arama" name="q" type="search" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-turuncu">Ara</button>
+          <p id="arama-durum" class="arama-durum" role="status" tabindex="-1" hidden></p>
+        </form>
+      </div>
+      <nav id="ana-menu" class="ana-nav wrap" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html#sinavlar">Sınavlar</a></li>
+          <li><a href="index.html#takvim">Sınav takvimi</a></li>
+          <li><a href="index.html#aday">Aday işlemleri</a></li>
+          <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="icerik">
+      <div class="prototip">
+        <p class="wrap">Bu sayfa Dijital Erişilebilirlik dersi için hazırlanmış bir prototiptir. Form bir sunucuya gönderilmez.</p>
+      </div>
+      <div class="wrap">
+        <!-- WCAG 2.4.8 (AAA hedefi) ve 1.3.1: konum izi, son öğe mevcut sayfa. -->
+        <nav class="breadcrumb" aria-label="Konum">
+          <ol>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+          </ol>
+        </nav>
+        <h1>İletişim</h1>
+        <div class="ses-kutu" role="group" aria-labelledby="ses-baslik">
+          <p id="ses-baslik">Sesli okuma</p>
+          <button type="button" class="btn btn-turuncu" data-ses="sayfa">Sayfayı sesli oku</button>
+          <button type="button" class="btn btn-cizgili" data-ses="secim">Seçili metni oku</button>
+          <button type="button" class="btn btn-cizgili" data-ses="duraklat" aria-pressed="false">Okumayı duraklat</button>
+          <button type="button" class="btn btn-cizgili" data-ses="durdur">Okumayı durdur</button>
+          <p data-ses-durum role="status"></p>
+        </div>
+
+        <section aria-labelledby="bilgi-baslik">
+          <h2 id="bilgi-baslik">İletişim bilgileri</h2>
+          <address>
+            Üniversiteler Mahallesi İhsan Doğramacı Bulvarı No:4D<br>
+            06800 Bilkent Çankaya/ANKARA
+          </address>
+          <p>Çağrı Merkezi: <a href="tel:4446796">444 6796</a></p>
+          <!-- Prototipte gösterilen e-posta örnektir; form sunucuya gitmez. -->
+          <p>E-posta: <a href="mailto:bilgi@osym.gov.tr">bilgi@osym.gov.tr</a></p>
+          <div class="tablo-sarmal" tabindex="0" aria-label="Çalışma saatleri tablosu. Dar ekranda yatay kaydırılabilir.">
+            <table>
+              <caption>Çağrı merkezi çalışma saatleri (örnek)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Gün</th>
+                  <th scope="col">Saat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Hafta içi</th>
+                  <td><time datetime="08:30">08:30</time> – <time datetime="17:30">17:30</time></td>
+                </tr>
+                <tr><th scope="row">Cumartesi</th><td>Kapalı</td></tr>
+                <tr><th scope="row">Pazar</th><td>Kapalı</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="konum-baslik">
+          <h2 id="konum-baslik">Konum</h2>
+          <figure class="konum-gorsel">
+            <svg class="gorsel" role="img" aria-labelledby="konum-cizim" viewBox="0 0 360 160" focusable="false">
+              <title id="konum-cizim">Yerleşkeye giden yolun çizimi: lacivert cadde, turuncu bina girişi.</title>
+              <rect width="360" height="160" fill="#f3f4fb"/>
+              <rect x="20" y="108" width="320" height="16" fill="#1A1A4E"/>
+              <rect x="210" y="36" width="110" height="72" fill="#1A1A4E"/>
+              <rect x="246" y="72" width="36" height="36" fill="#F7A600"/>
+            </svg>
+            <figcaption>Yerleşke girişi. Çizimdir; aşağıdaki harita ve yol tarifi asıl konum bilgisidir.</figcaption>
+          </figure>
+          <iframe class="harita" title="ÖSYM Bilkent yerleşkesi konum haritası" src="https://www.openstreetmap.org/export/embed.html?bbox=32.735%2C39.858%2C32.762%2C39.878&amp;layer=mapnik&amp;marker=39.868%2C32.748" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="yol">
+            <h3>Yol tarifi</h3>
+            <p>Ankara Çevre Yolu üzerinde Bilkent kavşağından İhsan Doğramacı Bulvarı’na girin. Adres: Üniversiteler Mahallesi, No:4D, 06800 Bilkent, Çankaya. Toplu taşımada Bilkent ve Üniversiteler durakları kullanılır. Harita yüklenmezse bu tarif yeterlidir.</p>
+            <p><a href="https://www.openstreetmap.org/?mlat=39.868&amp;mlon=32.748#map=16/39.868/32.748">Konumu OpenStreetMap’te aç</a></p>
+          </div>
+        </section>
+
+        <section aria-labelledby="form-baslik">
+          <h2 id="form-baslik">Bize yazın</h2>
+          <p><a href="iletisim.html?konu=erisilebilirlik">Erişilebilirlik geri bildirimi</a> konuyu “Erişilebilirlik sorunu bildir” olarak seçer.</p>
+          <!-- CAPTCHA yok. Görsel bulmaca WCAG 1.1.1 ile çelişir; bu prototipte kullanılmadı. -->
+          <noscript><p>Form kontrolü bu prototipte JavaScript ile yapılır. JavaScript kapalıysa <a href="tel:4446796">444 6796</a> numaralı çağrı merkezini arayın.</p></noscript>
+          <form id="iletisim-form" class="form-kart" action="iletisim.html" method="post" novalidate>
+            <div id="hata-ozet" role="alert" tabindex="-1" hidden></div>
+            <p id="form-durum" role="status" tabindex="-1" hidden></p>
+
+            <div class="alan">
+              <label for="ad">Ad Soyad <span class="zorunlu">(zorunlu)</span></label>
+              <input id="ad" name="ad" type="text" autocomplete="name" required aria-required="true" data-ipucu="ad-ipucu" aria-describedby="ad-ipucu">
+              <p id="ad-ipucu" class="ipucu">Ad ve soyadı birlikte yazın. Örnek: Ayşe Yılmaz.</p>
+              <p class="hata" id="ad-hata" hidden></p>
+            </div>
+
+            <div class="alan">
+              <label for="tc">T.C. Kimlik No</label>
+              <input id="tc" name="tc" type="text" inputmode="numeric" autocomplete="off" maxlength="11" data-ipucu="tc-ipucu" aria-describedby="tc-ipucu">
+              <p id="tc-ipucu" class="ipucu">İsteğe bağlıdır. 11 rakam. Bu prototip numarayı kaydetmez.</p>
+              <p class="hata" id="tc-hata" hidden></p>
+            </div>
+
+            <div class="alan">
+              <label for="eposta">E-posta <span class="zorunlu">(zorunlu)</span></label>
+              <!-- WCAG 1.3.5 Giriş Amacını Belirleme -->
+              <input id="eposta" name="eposta" type="email" autocomplete="email" required aria-required="true" data-ipucu="eposta-ipucu" aria-describedby="eposta-ipucu">
+              <p id="eposta-ipucu" class="ipucu">ornek@alan.com biçiminde yazın.</p>
+              <p class="hata" id="eposta-hata" hidden></p>
+            </div>
+
+            <div class="alan">
+              <label for="telefon">Telefon <span class="zorunlu">(telefonu seçtiyseniz zorunlu)</span></label>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" data-ipucu="telefon-ipucu" aria-describedby="telefon-ipucu">
+              <p id="telefon-ipucu" class="ipucu">Örnek: 05xx xxx xx xx.</p>
+              <p class="hata" id="telefon-hata" hidden></p>
+            </div>
+
+            <fieldset id="konu-grup">
+              <legend>Konu <span class="zorunlu">(zorunlu)</span></legend>
+              <div class="alan">
+                <label for="konu">Konu</label>
+                <select id="konu" name="konu" required aria-required="true" data-ipucu="konu-ipucu" aria-describedby="konu-ipucu">
+                  <option value="">Konu seçin</option>
+                  <option value="basvuru">Sınav başvurusu</option>
+                  <option value="sonuc">Sonuç ve tercih</option>
+                  <option value="engelli">Engelli aday düzenlemeleri</option>
+                  <option value="erisilebilirlik">Erişilebilirlik sorunu bildir</option>
+                  <option value="diger">Diğer</option>
+                </select>
+                <p id="konu-ipucu" class="ipucu">Listeden bir konu seçin.</p>
+                <p class="hata" id="konu-hata" hidden></p>
+              </div>
+            </fieldset>
+
+            <fieldset id="tercih-grup">
+              <legend>İletişim tercihi <span class="zorunlu">(zorunlu)</span></legend>
+              <label class="secim" for="tercih-eposta"><input id="tercih-eposta" name="tercih" type="radio" value="eposta" required> E-posta</label>
+              <label class="secim" for="tercih-telefon"><input id="tercih-telefon" name="tercih" type="radio" value="telefon"> Telefon</label>
+              <p class="hata" id="tercih-hata" hidden></p>
+            </fieldset>
+
+            <div class="alan">
+              <label for="mesaj">Mesaj <span class="zorunlu">(zorunlu)</span></label>
+              <textarea id="mesaj" name="mesaj" required aria-required="true" maxlength="1000" data-ipucu="mesaj-ipucu mesaj-sayac" aria-describedby="mesaj-ipucu mesaj-sayac"></textarea>
+              <p id="mesaj-ipucu" class="ipucu">En az 10, en çok 1000 karakter. Ne sormak istediğinizi yazın.</p>
+              <!-- WCAG 4.1.3: sayaç her tuşta değil, kısa gecikmeyle duyurulur. -->
+              <p id="mesaj-sayac" class="sayac" aria-live="polite">0 / 1000 karakter</p>
+              <p class="hata" id="mesaj-hata" hidden></p>
+            </div>
+
+            <div class="alan">
+              <label class="secim" for="kvkk">
+                <input id="kvkk" name="kvkk" type="checkbox" required aria-required="true" data-ipucu="kvkk-ipucu" aria-describedby="kvkk-ipucu">
+                <span>Kişisel verilerimin yalnızca bu prototipte, tarayıcı içinde kontrol edilmesini kabul ediyorum. Veri bir sunucuya gönderilmez. <span class="zorunlu">(zorunlu)</span></span>
+              </label>
+              <p id="kvkk-ipucu" class="ipucu">Devam etmek için kutuyu işaretleyin.</p>
+              <p class="hata" id="kvkk-hata" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn-turuncu">Gönder</button>
+          </form>
+        </section>
+
+        <!-- Örnek içeriktir; ÖSYM'nin gerçek hizmet duyurusu değildir. -->
+        <section class="kutu" aria-labelledby="engelli-baslik">
+          <h2 id="engelli-baslik">Engelli adaylar için iletişim</h2>
+          <p>İşaret diliyle görüntülü görüşme, ek süre, okuyucu veya büyük punto gibi sınav düzenlemeleri için çağrı merkezini arayın ya da konuda “Engelli aday düzenlemeleri”ni seçin. Bu kutu örnektir, gerçek randevu sistemi değildir.</p>
+          <p><a href="tel:4446796">Çağrı merkezini ara: 444 6796</a></p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Prototip. Resmi işlem için osym.gov.tr kullanılır.</p>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="iletisim.html?konu=erisilebilirlik">Erişilebilirlik sorunu bildir</a></li>
+          <li><a href="tel:4446796">Çağrı merkezi 444 6796</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+  <script src="erisilebilirlik.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("iletisim-form");
+      var ozet = document.getElementById("hata-ozet");
+      var durum = document.getElementById("form-durum");
+      var mesaj = document.getElementById("mesaj");
+      var sayac = document.getElementById("mesaj-sayac");
+      var konu = document.getElementById("konu");
+      var sayacZaman;
+      var ikon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="#7f1d1d" stroke-width="2"/><path d="M12 7 v6 M12 16.5 v.5" stroke="#7f1d1d" stroke-width="2"/></svg>';
+
+      if (new URLSearchParams(location.search).get("konu") === "erisilebilirlik") konu.value = "erisilebilirlik";
+
+      mesaj.addEventListener("input", function () {
+        window.clearTimeout(sayacZaman);
+        sayacZaman = window.setTimeout(function () {
+          sayac.textContent = mesaj.value.length + " / 1000 karakter";
+        }, 700);
+      });
+
+      function temizle(id) {
+        var el = document.getElementById(id);
+        var hata = document.getElementById(id === "tercih-eposta" ? "tercih-hata" : id + "-hata");
+        if (id === "tercih-eposta") {
+          document.getElementById("tercih-grup").removeAttribute("aria-invalid");
+          document.getElementById("tercih-eposta").removeAttribute("aria-invalid");
+          document.getElementById("tercih-telefon").removeAttribute("aria-invalid");
+          document.getElementById("tercih-grup").removeAttribute("aria-describedby");
+        } else if (el) {
+          el.removeAttribute("aria-invalid");
+          var ipucu = el.getAttribute("data-ipucu");
+          if (ipucu) el.setAttribute("aria-describedby", ipucu);
+          else el.removeAttribute("aria-describedby");
+        }
+        if (hata) { hata.hidden = true; hata.textContent = ""; }
+      }
+
+      /* WCAG 3.3.1 Hata Tanımlama ve 1.4.1: hata ikon ve metinle gösterilir. */
+      function goster(id, metin) {
+        var hataId = id === "tercih-eposta" ? "tercih-hata" : id + "-hata";
+        var hata = document.getElementById(hataId);
+        hata.hidden = false;
+        hata.innerHTML = ikon + "<span></span>";
+        hata.querySelector("span").textContent = "Hata: " + metin;
+        if (id === "tercih-eposta") {
+          var grup = document.getElementById("tercih-grup");
+          grup.setAttribute("aria-invalid", "true");
+          grup.setAttribute("aria-describedby", hataId);
+          document.getElementById("tercih-eposta").setAttribute("aria-invalid", "true");
+          document.getElementById("tercih-telefon").setAttribute("aria-invalid", "true");
+        } else {
+          var el = document.getElementById(id);
+          el.setAttribute("aria-invalid", "true");
+          var ipucu = el.getAttribute("data-ipucu") || "";
+          el.setAttribute("aria-describedby", (ipucu + " " + hataId).trim());
+        }
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        ["ad", "tc", "eposta", "telefon", "konu", "mesaj", "kvkk", "tercih-eposta"].forEach(temizle);
+        durum.hidden = true;
+        var hatalar = [];
+        function ekle(id, etiket, metin) { hatalar.push({ id: id, etiket: etiket, metin: metin }); }
+
+        var ad = document.getElementById("ad").value.trim();
+        if (ad.length < 2) ekle("ad", "Ad Soyad", "Ad soyad yazın. Örnek: Ayşe Yılmaz.");
+        var tc = document.getElementById("tc").value.trim();
+        if (tc && !/^[0-9]{11}$/.test(tc)) ekle("tc", "T.C. Kimlik No", "T.C. Kimlik Numarası 11 rakam olmalı. Alanı boş da bırakabilirsiniz.");
+        var eposta = document.getElementById("eposta").value.trim();
+        if (!eposta) ekle("eposta", "E-posta", "E-posta adresini yazın. Örnek: ornek@alan.com.");
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) ekle("eposta", "E-posta", "E-posta adresi ornek@alan.com biçiminde olmalı.");
+        var tercih = document.querySelector('input[name="tercih"]:checked');
+        if (!tercih) ekle("tercih-eposta", "İletişim tercihi", "İletişim tercihini seçin: e-posta veya telefon.");
+        var tel = document.getElementById("telefon").value.trim();
+        var rakam = tel.replace(/\D/g, "");
+        if (tercih && tercih.value === "telefon" && rakam.length < 10) ekle("telefon", "Telefon", "Telefonu seçtiğiniz için bir numara yazın. Örnek: 05xx xxx xx xx.");
+        else if (tel && rakam.length < 10) ekle("telefon", "Telefon", "Telefon numarası en az 10 rakam içermeli. Örnek: 05xx xxx xx xx.");
+        if (!konu.value) ekle("konu", "Konu", "Listeden bir konu seçin.");
+        var yazi = mesaj.value.trim();
+        if (yazi.length < 10) ekle("mesaj", "Mesaj", "Mesaj en az 10 karakter olmalı. Ne sormak istediğinizi bir cümleyle yazın.");
+        if (!document.getElementById("kvkk").checked) ekle("kvkk", "KVKK", "Devam etmek için KVKK kutusunu işaretleyin.");
+
+        if (hatalar.length) {
+          hatalar.forEach(function (h) { goster(h.id, h.metin); });
+          ozet.replaceChildren();
+          var baslik = document.createElement("h3");
+          baslik.textContent = "Formda düzeltmeniz gereken yerler";
+          var giris = document.createElement("p");
+          giris.textContent = hatalar.length + " alanda düzeltme gerekiyor:";
+          var ul = document.createElement("ul");
+          hatalar.forEach(function (h) {
+            var li = document.createElement("li");
+            var a = document.createElement("a");
+            a.href = "#" + h.id;
+            a.textContent = h.etiket + ": " + h.metin;
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+          ozet.append(baslik, giris, ul);
+          ozet.hidden = false;
+          /* WCAG 3.3.1 ve 2.4.3: odak hata özetine taşınır. */
+          ozet.focus();
+          return;
+        }
+
+        ozet.hidden = true;
+        ozet.replaceChildren();
+        form.reset();
+        sayac.textContent = "0 / 1000 karakter";
+        durum.hidden = false;
+        durum.textContent = "Mesajınız alındı. Bu bir prototiptir; ileti bir sunucuya gönderilmedi. Gerekirse 444 6796 numaralı çağrı merkezini arayabilirsiniz.";
+        durum.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
