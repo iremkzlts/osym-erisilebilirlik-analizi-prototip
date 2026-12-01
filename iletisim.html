@@ -19,6 +19,16 @@
           <span class="logo-yazi">ÖSYM ana sayfa</span>
         </a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <!-- WCAG 2.5.3: görünen "Türkçe" erişilebilir adın içindedir. Yalnızca bir dil mevcut. -->
+        <div class="dil">
+          <button type="button" class="dil-btn" id="dil-btn" aria-expanded="false" aria-controls="dil-listesi"><span class="sr-only">Dil: </span>Türkçe</button>
+          <ul id="dil-listesi" hidden>
+            <li><a href="#" aria-current="true">Türkçe</a></li>
+            <li><a href="#" lang="en" hreflang="en">English</a></li>
+            <li><a href="#" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+          </ul>
+          <p id="dil-durum" class="dil-durum" role="status"></p>
+        </div>
         <form id="arama-form" class="arama" role="search" action="index.html" method="get">
           <div>
             <label for="arama">Sitede ara</label>
@@ -28,9 +38,10 @@
           <p id="arama-durum" class="arama-durum" role="status" tabindex="-1" hidden></p>
         </form>
       </div>
-      <nav id="ana-menu" class="ana-nav wrap" aria-label="Ana menü">
+      <nav id="ana-menu" class="ana-nav" aria-label="Ana menü">
         <ul>
           <li><a href="index.html#sinavlar">Sınavlar</a></li>
+          <li><a href="index.html#esinav">e-Sınav merkezleri</a></li>
           <li><a href="index.html#takvim">Sınav takvimi</a></li>
           <li><a href="index.html#aday">Aday işlemleri</a></li>
           <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
@@ -68,7 +79,8 @@
           <p>Çağrı Merkezi: <a href="tel:4446796">444 6796</a></p>
           <!-- Prototipte gösterilen e-posta örnektir; form sunucuya gitmez. -->
           <p>E-posta: <a href="mailto:bilgi@osym.gov.tr">bilgi@osym.gov.tr</a></p>
-          <div class="tablo-sarmal" tabindex="0" aria-label="Çalışma saatleri tablosu. Dar ekranda yatay kaydırılabilir.">
+          <!-- WCAG 4.1.2: role=region, aria-label'ın geçerli olması içindir. -->
+          <div class="tablo-sarmal" role="region" tabindex="0" aria-label="Çalışma saatleri tablosu. Dar ekranda yatay kaydırılabilir.">
             <table>
               <caption>Çağrı merkezi çalışma saatleri (örnek)</caption>
               <thead>
@@ -147,22 +159,20 @@
               <p class="hata" id="telefon-hata" hidden></p>
             </div>
 
-            <fieldset id="konu-grup">
-              <legend>Konu <span class="zorunlu">(zorunlu)</span></legend>
-              <div class="alan">
-                <label for="konu">Konu</label>
-                <select id="konu" name="konu" required aria-required="true" data-ipucu="konu-ipucu" aria-describedby="konu-ipucu">
-                  <option value="">Konu seçin</option>
-                  <option value="basvuru">Sınav başvurusu</option>
-                  <option value="sonuc">Sonuç ve tercih</option>
-                  <option value="engelli">Engelli aday düzenlemeleri</option>
-                  <option value="erisilebilirlik">Erişilebilirlik sorunu bildir</option>
-                  <option value="diger">Diğer</option>
-                </select>
-                <p id="konu-ipucu" class="ipucu">Listeden bir konu seçin.</p>
-                <p class="hata" id="konu-hata" hidden></p>
-              </div>
-            </fieldset>
+            <!-- WCAG 1.3.1 ve 2.5.3: tek seçim kutusu bir kez adlandırılır. -->
+            <div class="alan">
+              <label for="konu">Konu <span class="zorunlu">(zorunlu)</span></label>
+              <select id="konu" name="konu" required aria-required="true" data-ipucu="konu-ipucu" aria-describedby="konu-ipucu">
+                <option value="">Konu seçin</option>
+                <option value="basvuru">Sınav başvurusu</option>
+                <option value="sonuc">Sonuç ve tercih</option>
+                <option value="engelli">Engelli aday düzenlemeleri</option>
+                <option value="erisilebilirlik">Erişilebilirlik sorunu bildir</option>
+                <option value="diger">Diğer</option>
+              </select>
+              <p id="konu-ipucu" class="ipucu">Listeden bir konu seçin.</p>
+              <p class="hata" id="konu-hata" hidden></p>
+            </div>
 
             <fieldset id="tercih-grup">
               <legend>İletişim tercihi <span class="zorunlu">(zorunlu)</span></legend>

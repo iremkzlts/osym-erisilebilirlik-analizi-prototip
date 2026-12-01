@@ -23,6 +23,24 @@
     return n;
   }
 
+  /* WCAG 1.4.1: durum metni aria-checked / aria-pressed ile aynı anda güncellenir. */
+  function durumParcasi(acik) {
+    return '<span class="anahtar-durum">' +
+      '<span class="toggle" aria-hidden="true"><span class="toggle-top"></span></span>' +
+      '<svg class="durum-ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"' + (acik ? "" : " hidden") + '>' +
+      '<path d="M5 12 l5 5 l9-10" fill="none" stroke="currentColor" stroke-width="2.4"></path></svg>' +
+      '<span class="durum-yazi">' + (acik ? "Açık" : "Kapalı") + "</span></span>";
+  }
+  function yazDurum(btn, acik) {
+    var yazi = btn.querySelector(".durum-yazi");
+    var ikon = btn.querySelector(".durum-ikon");
+    if (yazi) yazi.textContent = acik ? "Açık" : "Kapalı";
+    if (ikon) {
+      if (acik) ikon.removeAttribute("hidden");
+      else ikon.setAttribute("hidden", "");
+    }
+  }
+
   /* WCAG 4.1.2: kayıt yoksa veya kapalıysa sayfa sessizce varsayılanla sürer. */
   function kaydet() {
     if (!dokunuldu) return;
@@ -155,7 +173,8 @@
       btn.dataset.kademe = "1";
       btn.innerHTML = '<span class="ad">' + ad + '</span><span class="durum-metin">1/3</span><span class="kademe" aria-hidden="true"><i></i><i></i><i></i></span>';
     } else {
-      btn.innerHTML = '<span class="ad">' + ad + '</span>';
+      /* WCAG 1.4.1: aria-pressed düğmesinde de Açık/Kapalı metni görünür. */
+      btn.innerHTML = '<span class="ad">' + ad + '</span>' + durumParcasi(false);
       btn.setAttribute("aria-pressed", "false");
     }
     btn.addEventListener("click", function () { tikla(anahtar, !!kademeli, ad); });
@@ -180,7 +199,8 @@
     btn.setAttribute("role", "switch");
     btn.setAttribute("aria-checked", "false");
     btn.setAttribute("aria-describedby", "profil-not-" + p[0]);
-    btn.innerHTML = "<span>" + p[1] + "</span>";
+    /* WCAG 1.4.1: anahtarın durumu metin ve onay işaretiyle de görünür. */
+    btn.innerHTML = '<span class="ad">' + p[1] + "</span>" + durumParcasi(false);
     var not = document.createElement("p");
     not.id = "profil-not-" + p[0];
     not.className = "erisim-not";
@@ -219,11 +239,16 @@
           cizgi.classList.toggle("dolu", idx < state[k]);
         });
       } else {
-        btn.setAttribute("aria-pressed", state[k] ? "true" : "false");
+        var acikAyar = !!state[k];
+        btn.setAttribute("aria-pressed", acikAyar ? "true" : "false");
+        yazDurum(btn, acikAyar);
       }
     });
     profilTanim.forEach(function (p) {
-      document.getElementById("profil-" + p[0]).setAttribute("aria-checked", profiller[p[0]] ? "true" : "false");
+      var anahtar = document.getElementById("profil-" + p[0]);
+      var acikProfil = !!profiller[p[0]];
+      anahtar.setAttribute("aria-checked", acikProfil ? "true" : "false");
+      yazDurum(anahtar, acikProfil);
     });
     kilavuz.hidden = !state.kilavuz;
     maskeUst.hidden = !state.maske;
@@ -487,5 +512,38 @@
   });
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
     window.speechSynthesis.addEventListener("voiceschanged", function () {});
+  }
+
+  /* WCAG 2.5.3 ve 4.1.2: dil düğmesinin görünen adı erişilebilir adın içindedir. Menü rolü yok. */
+  var dilBtn = document.getElementById("dil-btn");
+  var dilListe = document.getElementById("dil-listesi");
+  var dilDurum = document.getElementById("dil-durum");
+  function dilKapat(odak) {
+    if (!dilListe || dilListe.hidden) return;
+    dilListe.hidden = true;
+    dilBtn.setAttribute("aria-expanded", "false");
+    if (odak) dilBtn.focus();
+  }
+  if (dilBtn && dilListe) {
+    dilBtn.addEventListener("click", function () {
+      var acik = dilListe.hidden;
+      dilListe.hidden = !acik;
+      dilBtn.setAttribute("aria-expanded", acik ? "true" : "false");
+    });
+    dilListe.addEventListener("click", function (e) {
+      var bag = e.target.closest("a");
+      if (!bag) return;
+      e.preventDefault();
+      if (dilDurum) dilDurum.textContent = "Bu prototipte yalnızca Türkçe sürüm vardır.";
+      dilKapat(true);
+    });
+    document.addEventListener("click", function (e) {
+      if (!dilBtn.contains(e.target) && !dilListe.contains(e.target)) dilKapat(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || dilListe.hidden) return;
+      if (panel && !panel.hidden) return;
+      dilKapat(true);
+    });
   }
 })();

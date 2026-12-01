@@ -20,6 +20,16 @@
           <span class="logo-yazi">ÖSYM ana sayfa</span>
         </a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <!-- WCAG 2.5.3: görünen "Türkçe" erişilebilir adın içindedir. Yalnızca bir dil mevcut. -->
+        <div class="dil">
+          <button type="button" class="dil-btn" id="dil-btn" aria-expanded="false" aria-controls="dil-listesi"><span class="sr-only">Dil: </span>Türkçe</button>
+          <ul id="dil-listesi" hidden>
+            <li><a href="#" aria-current="true">Türkçe</a></li>
+            <li><a href="#" lang="en" hreflang="en">English</a></li>
+            <li><a href="#" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+          </ul>
+          <p id="dil-durum" class="dil-durum" role="status"></p>
+        </div>
         <form id="arama-form" class="arama" role="search" action="index.html" method="get">
           <div>
             <label for="arama">Sitede ara</label>
@@ -29,9 +39,10 @@
           <p id="arama-durum" class="arama-durum" role="status" tabindex="-1" hidden></p>
         </form>
       </div>
-      <nav id="ana-menu" class="ana-nav wrap" aria-label="Ana menü">
+      <nav id="ana-menu" class="ana-nav" aria-label="Ana menü">
         <ul>
           <li><a href="#sinavlar">Sınavlar</a></li>
+          <li><a href="#esinav">e-Sınav merkezleri</a></li>
           <li><a href="#takvim">Sınav takvimi</a></li>
           <li><a href="#aday">Aday işlemleri</a></li>
           <li><a href="iletisim.html">İletişim</a></li>
@@ -105,48 +116,49 @@
           <div class="izgara">
             <article class="kart">
               <div class="kart-ust">
-                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="10" width="32" height="26" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M16 38 h16 M24 36 v4" stroke="#F7A600" stroke-width="2"/></svg>
-                <h3>YKS</h3>
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="10" width="32" height="26" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 38 h16 M24 36 v4" stroke="#F7A600" stroke-width="2"/></svg>
+                <!-- WCAG 2.4.6: başlık kısaltmayla kalmaz. -->
+                <h3><span class="kod">YKS</span> <span class="tam-ad">Yükseköğretim Kurumları Sınavı</span></h3>
               </div>
               <p>Yükseköğretim programlarına yerleşmek için yapılan merkezi sınav.</p>
               <p><a href="#takvim">YKS tarihine git</a></p>
             </article>
             <article class="kart">
               <div class="kart-ust">
-                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="18" r="7" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M10 38 c3-8 8-11 14-11 s11 3 14 11" fill="none" stroke="#1A1A4E" stroke-width="2"/></svg>
-                <h3>KPSS</h3>
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 38 c3-8 8-11 14-11 s11 3 14 11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <h3><span class="kod">KPSS</span> <span class="tam-ad">Kamu Personel Seçme Sınavı</span></h3>
               </div>
               <p>Kamu personeli seçme sınavı.</p>
               <p><a href="#takvim">KPSS tarihine git</a></p>
             </article>
             <article class="kart">
               <div class="kart-ust">
-                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 38 V14 h18 l6 6 v18 z" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M30 14 v6 h6" stroke="#F7A600" stroke-width="2"/></svg>
-                <h3>ALES</h3>
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 38 V14 h18 l6 6 v18 z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 14 v6 h6" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3><span class="kod">ALES</span> <span class="tam-ad">Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı</span></h3>
               </div>
               <p>Lisansüstü başvurularında kullanılan akademik personel ve lisansüstü eğitimi sınavı.</p>
               <p><a href="#takvim">ALES tarihine git</a></p>
             </article>
             <article class="kart">
               <div class="kart-ust">
-                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="12" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M16 24 h16 M24 16 c4 4 4 12 0 16 M24 16 c-4 4-4 12 0 16" fill="none" stroke="#F7A600" stroke-width="2"/></svg>
-                <h3>YDS</h3>
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 24 h16 M24 16 c4 4 4 12 0 16 M24 16 c-4 4-4 12 0 16" fill="none" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3><span class="kod">YDS</span> <span class="tam-ad">Yabancı Dil Bilgisi Seviye Tespit Sınavı</span></h3>
               </div>
               <p>Yabancı dil bilgisini ölçen sınav.</p>
               <p><a href="#takvim">YDS tarihine git</a></p>
             </article>
             <article class="kart">
               <div class="kart-ust">
-                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 l10-20 l10 20" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M18 28 h12" stroke="#F7A600" stroke-width="2"/></svg>
-                <h3>DGS</h3>
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 l10-20 l10 20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 28 h12" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3><span class="kod">DGS</span> <span class="tam-ad">Dikey Geçiş Sınavı</span></h3>
               </div>
               <p>Önlisans mezunlarının lisans programlarına dikey geçiş sınavı.</p>
               <p><a href="#takvim">DGS tarihine git</a></p>
             </article>
             <article class="kart">
               <div class="kart-ust">
-                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="12" width="28" height="22" rx="2" fill="none" stroke="#1A1A4E" stroke-width="2"/><path d="M16 20 h16 M16 26 h10" stroke="#F7A600" stroke-width="2"/></svg>
-                <h3>YÖKDİL</h3>
+                <svg class="gorsel ikon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="12" width="28" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 20 h16 M16 26 h10" stroke="#F7A600" stroke-width="2"/></svg>
+                <h3><span class="kod">YÖKDİL</span> <span class="tam-ad">Yükseköğretim Kurumları Yabancı Dil Sınavı</span></h3>
               </div>
               <p>Yükseköğretim kurumları yabancı dil sınavı.</p>
               <p><a href="#takvim">YÖKDİL tarihine git</a></p>
@@ -154,11 +166,48 @@
           </div>
         </section>
 
+        <section id="esinav" aria-labelledby="esinav-baslik">
+          <h2 id="esinav-baslik">e-Sınav Merkezleri</h2>
+          <p>Adresler örnektir. Seçili sekme hem turuncu zeminle hem de kalın alt çizgi ve onay işaretiyle belli olur.</p>
+          <!-- WCAG 4.1.2: WAI-ARIA APG sekmeleri. Yalnızca seçili sekme aria-selected="true" ve tabindex="0". -->
+          <div class="sekme-liste" role="tablist" aria-labelledby="esinav-baslik">
+            <button type="button" class="sekme" role="tab" id="sekme-ankara" aria-selected="true" aria-controls="panel-ankara" tabindex="0">Ankara/Esenboğa <svg class="sekme-isaret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12 l5 5 l9-10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+            <button type="button" class="sekme" role="tab" id="sekme-istanbul" aria-selected="false" aria-controls="panel-istanbul" tabindex="-1">İstanbul <svg class="sekme-isaret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12 l5 5 l9-10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+            <button type="button" class="sekme" role="tab" id="sekme-izmir" aria-selected="false" aria-controls="panel-izmir" tabindex="-1">İzmir <svg class="sekme-isaret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12 l5 5 l9-10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+            <button type="button" class="sekme" role="tab" id="sekme-adana" aria-selected="false" aria-controls="panel-adana" tabindex="-1">Adana <svg class="sekme-isaret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12 l5 5 l9-10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+          </div>
+          <!-- Adres ve telefonlar örnektir; gerçek merkez kaydı değildir. -->
+          <div role="tabpanel" class="sekme-panel" id="panel-ankara" aria-labelledby="sekme-ankara" tabindex="0">
+            <h3>Ankara/Esenboğa e-Sınav Merkezi</h3>
+            <address>Örnek adres: Esenboğa Yolu No: 12, Akyurt, Ankara</address>
+            <p><a href="tel:03120000001">0312 000 00 01</a></p>
+            <p><a href="#">Ankara/Esenboğa merkezini haritada göster</a></p>
+          </div>
+          <div role="tabpanel" class="sekme-panel" id="panel-istanbul" aria-labelledby="sekme-istanbul" tabindex="0" hidden>
+            <h3>İstanbul e-Sınav Merkezi</h3>
+            <address>Örnek adres: Atatürk Havalimanı Caddesi No: 8, Bakırköy, İstanbul</address>
+            <p><a href="tel:02120000002">0212 000 00 02</a></p>
+            <p><a href="#">İstanbul merkezini haritada göster</a></p>
+          </div>
+          <div role="tabpanel" class="sekme-panel" id="panel-izmir" aria-labelledby="sekme-izmir" tabindex="0" hidden>
+            <h3>İzmir e-Sınav Merkezi</h3>
+            <address>Örnek adres: Adnan Menderes Bulvarı No: 4, Gaziemir, İzmir</address>
+            <p><a href="tel:02320000003">0232 000 00 03</a></p>
+            <p><a href="#">İzmir merkezini haritada göster</a></p>
+          </div>
+          <div role="tabpanel" class="sekme-panel" id="panel-adana" aria-labelledby="sekme-adana" tabindex="0" hidden>
+            <h3>Adana e-Sınav Merkezi</h3>
+            <address>Örnek adres: Turhan Cemal Beriker Bulvarı No: 20, Seyhan, Adana</address>
+            <p><a href="tel:03220000004">0322 000 00 04</a></p>
+            <p><a href="#">Adana merkezini haritada göster</a></p>
+          </div>
+        </section>
+
         <section id="takvim" aria-labelledby="takvim-baslik">
           <h2 id="takvim-baslik">Sınav takvimi</h2>
-          <p>Tarihler örnektir. Takvim etiketli bir tablo olarak verildi. Ayrı bir PDF yok; etiketsiz PDF ekran okuyucuda boş kalır.</p>
-          <!-- WCAG 1.3.1: tablo başlığı ve scope ile ilişkilendirildi. -->
-          <div class="tablo-sarmal" tabindex="0" aria-label="Sınav takvimi tablosu. Dar ekranda yatay kaydırılabilir.">
+          <p>Tarihler örnektir. Takvim etiketli bir tablo olarak verildi.</p>
+          <!-- WCAG 1.3.1: tablo başlığı ve scope ile ilişkilendirildi. role=region, aria-label'ın geçerli olması içindir. -->
+          <div class="tablo-sarmal" role="region" tabindex="0" aria-label="Sınav takvimi tablosu. Dar ekranda yatay kaydırılabilir.">
             <table>
               <caption>Örnek 2026 sınav takvimi. Resmi takvim değildir.</caption>
               <thead>
@@ -178,6 +227,9 @@
               </tbody>
             </table>
           </div>
+          <!-- WCAG 1.1.1: gerçek PDF etiketli ve PDF/UA olmalıdır. Bu bağlantı örnektir, dosya yoktur. -->
+          <p><a href="#">2026 Sınav Takvimi (PDF, 245 KB)</a></p>
+          <p>Aynı bilgi yukarıdaki tabloda HTML olarak da vardır.</p>
         </section>
 
         <section id="aday" aria-labelledby="aday-baslik">
@@ -203,7 +255,7 @@
         <section aria-labelledby="karsilastirma-baslik">
           <h2 id="karsilastirma-baslik">Bu prototipte ne değişti?</h2>
           <p>Aşağıdaki tablo, raporun örnek uygulama bölümü içindir. Otomatik denetim puanı iddia etmez.</p>
-          <div class="tablo-sarmal" tabindex="0" aria-label="Karşılaştırma tablosu. Dar ekranda yatay kaydırılabilir.">
+          <div class="tablo-sarmal" role="region" tabindex="0" aria-label="Karşılaştırma tablosu. Dar ekranda yatay kaydırılabilir.">
             <table>
               <caption>Hedeflenen erişilebilirlik iyileştirmeleri</caption>
               <thead>
@@ -218,7 +270,7 @@
                 <tr><th scope="row">Klavye</th><td>Menü, slayt ve erişilebilirlik paneli düğmeyle kullanılır. Odak çizgisi görünür.</td></tr>
                 <tr><th scope="row">Hareket</th><td>Duyuru slaytı durdurulabilir. Azaltılmış hareket tercihi slaytı kendiliğinden ilerletmez.</td></tr>
                 <tr><th scope="row">Kontrast</th><td>Metin lacivert, turuncu zemin yalnızca lacivert yazıyla kullanılır.</td></tr>
-                <tr><th scope="row">Belge</th><td>Takvim HTML tablodadır. Etiketsiz PDF bağlantısı kaldırıldı.</td></tr>
+                <tr><th scope="row">Belge</th><td>Takvim HTML tablodadır. Örnek PDF bağlantısı dosya boyunu yazar; gerçek dosya etiketli olmalıdır.</td></tr>
                 <tr><th scope="row">Görsel</th><td>Yerleşke çiziminin adı ve görünür alt yazısı vardır. Sınav ikonları dekoratiftir.</td></tr>
                 <tr><th scope="row">Ses</th><td>Sesli okuma düğmeyle başlar, duraklatılır ve durdurulur. NVDA ve VoiceOver sayfanın yapısını okur.</td></tr>
                 <tr><th scope="row">Form</th><td>İletişim sayfasında etiket, hata özeti ve düzeltme önerisi vardır.</td></tr>
@@ -293,6 +345,36 @@
         if (yasak()) durdur();
         else if (!kullaniciDurdurdu) oynat();
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-animasyon"] });
+    })();
+    /* WCAG 2.1.1: sekmeler ok tuşları, Home ve End ile seçilir. */
+    (function () {
+      var sekmeler = Array.prototype.slice.call(document.querySelectorAll('#esinav [role="tab"]'));
+      if (!sekmeler.length) return;
+      function sec(index, odak) {
+        if (index < 0) index = sekmeler.length - 1;
+        if (index >= sekmeler.length) index = 0;
+        sekmeler.forEach(function (sekme, i) {
+          var aktif = i === index;
+          sekme.setAttribute("aria-selected", aktif ? "true" : "false");
+          sekme.tabIndex = aktif ? 0 : -1;
+          var pano = document.getElementById(sekme.getAttribute("aria-controls"));
+          if (pano) pano.hidden = !aktif;
+        });
+        if (odak) sekmeler[index].focus();
+      }
+      sekmeler.forEach(function (sekme, i) {
+        sekme.addEventListener("click", function () { sec(i, false); });
+        sekme.addEventListener("keydown", function (e) {
+          var sonraki = null;
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") sonraki = i + 1;
+          else if (e.key === "ArrowLeft" || e.key === "ArrowUp") sonraki = i - 1;
+          else if (e.key === "Home") sonraki = 0;
+          else if (e.key === "End") sonraki = sekmeler.length - 1;
+          if (sonraki === null) return;
+          e.preventDefault();
+          sec(sonraki, true);
+        });
+      });
     })();
   </script>
 </body>
