@@ -392,6 +392,16 @@
       var acik = menu.classList.toggle("acik");
       menuBtn.setAttribute("aria-expanded", acik ? "true" : "false");
     });
+    /* WCAG 2.1.1: dar ekranda açılan menü Esc ile kapanır, odak düğmeye döner. */
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !menu.classList.contains("acik")) return;
+      if (panel && !panel.hidden) return;
+      var dilListe = document.getElementById("dil-listesi");
+      if (dilListe && !dilListe.hidden) return;
+      menu.classList.remove("acik");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.focus();
+    });
   }
 
   var aramaForm = document.getElementById("arama-form");

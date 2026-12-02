@@ -24,8 +24,8 @@
           <button type="button" class="dil-btn" id="dil-btn" aria-expanded="false" aria-controls="dil-listesi"><span class="sr-only">Dil: </span>Türkçe</button>
           <ul id="dil-listesi" hidden>
             <li><a href="#" aria-current="true">Türkçe <svg class="dil-tik" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12 l5 5 l9-10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></li>
-            <li><a href="#" lang="en" hreflang="en">English</a></li>
-            <li><a href="#" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+            <li><a href="#" lang="en" hreflang="en">English (prototipte yok)</a></li>
+            <li><a href="#" lang="ar" hreflang="ar" dir="rtl">العربية (prototipte yok)</a></li>
           </ul>
           <p id="dil-durum" class="dil-durum" role="status"></p>
         </div>
@@ -72,13 +72,19 @@
 
         <section aria-labelledby="bilgi-baslik">
           <h2 id="bilgi-baslik">İletişim bilgileri</h2>
+          <!-- WCAG 2.4.4: CİMER bağlantısının adı gidilen hizmeti söyler. -->
+          <p><a class="btn btn-turuncu" href="https://www.cimer.gov.tr">Bilgi Edinme (CİMER)</a></p>
           <address>
             Üniversiteler Mahallesi İhsan Doğramacı Bulvarı No:4D<br>
             06800 Bilkent Çankaya/ANKARA
           </address>
           <p>Çağrı Merkezi: <a href="tel:4446796">444 6796</a></p>
-          <!-- Prototipte gösterilen e-posta örnektir; form sunucuya gitmez. -->
-          <p>E-posta: <a href="mailto:bilgi@osym.gov.tr">bilgi@osym.gov.tr</a></p>
+          <!-- ÖSYM e-posta ile başvuru almaz. Adres açıkça örnektir. -->
+          <p>E-posta (örnek): <a href="mailto:ornek@ornek.gov.tr">ornek@ornek.gov.tr</a></p>
+          <div class="dikkat">
+            <h3>Dikkat</h3>
+            <p>Adaylar, yeniden belge çıkarılması, sınav sonuçlarının incelenmesi vb. isteklerini sınav kılavuzlarındaki <a href="https://www.osym.gov.tr/TR,2732/genel-amacli-dilekce-ornegi.html">genel amaçlı dilekçe örneğini</a> kullanarak yazılı olarak yapacaklardır. Belgegeçer ve e-posta ile yapılacak başvurular dikkate alınmayacaktır.</p>
+          </div>
           <!-- WCAG 4.1.2: role=region, aria-label'ın geçerli olması içindir. -->
           <div class="tablo-sarmal" role="region" tabindex="0" aria-label="Çalışma saatleri tablosu. Dar ekranda yatay kaydırılabilir.">
             <table>
@@ -115,8 +121,8 @@
           </figure>
           <iframe class="harita" title="ÖSYM Bilkent yerleşkesi konum haritası" src="https://www.openstreetmap.org/export/embed.html?bbox=32.735%2C39.858%2C32.762%2C39.878&amp;layer=mapnik&amp;marker=39.868%2C32.748" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="yol">
-            <h3>Yol tarifi</h3>
-            <p>Ankara Çevre Yolu üzerinde Bilkent kavşağından İhsan Doğramacı Bulvarı’na girin. Adres: Üniversiteler Mahallesi, No:4D, 06800 Bilkent, Çankaya. Toplu taşımada Bilkent ve Üniversiteler durakları kullanılır. Harita yüklenmezse bu tarif yeterlidir.</p>
+            <h3>Ulaşım</h3>
+            <p>Toplu ulaşım: EGO 110, 111 ve 175 seferleri ve Bilkent Metrosu. Harita yüklenmezse adres ve bu sefer bilgisi yeterlidir.</p>
             <p><a href="https://www.openstreetmap.org/?mlat=39.868&amp;mlon=32.748#map=16/39.868/32.748">Konumu OpenStreetMap’te aç</a></p>
           </div>
         </section>
@@ -135,13 +141,6 @@
               <input id="ad" name="ad" type="text" autocomplete="name" required aria-required="true" data-ipucu="ad-ipucu" aria-describedby="ad-ipucu">
               <p id="ad-ipucu" class="ipucu">Ad ve soyadı birlikte yazın. Örnek: Ayşe Yılmaz.</p>
               <p class="hata" id="ad-hata" hidden></p>
-            </div>
-
-            <div class="alan">
-              <label for="tc">T.C. Kimlik No</label>
-              <input id="tc" name="tc" type="text" inputmode="numeric" autocomplete="off" maxlength="11" data-ipucu="tc-ipucu" aria-describedby="tc-ipucu">
-              <p id="tc-ipucu" class="ipucu">İsteğe bağlıdır. 11 rakam. Bu prototip numarayı kaydetmez.</p>
-              <p class="hata" id="tc-hata" hidden></p>
             </div>
 
             <div class="alan">
@@ -283,15 +282,13 @@
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        ["ad", "tc", "eposta", "telefon", "konu", "mesaj", "kvkk", "tercih-eposta"].forEach(temizle);
+        ["ad", "eposta", "telefon", "konu", "mesaj", "kvkk", "tercih-eposta"].forEach(temizle);
         durum.hidden = true;
         var hatalar = [];
         function ekle(id, etiket, metin) { hatalar.push({ id: id, etiket: etiket, metin: metin }); }
 
         var ad = document.getElementById("ad").value.trim();
         if (ad.length < 2) ekle("ad", "Ad Soyad", "Ad soyad yazın. Örnek: Ayşe Yılmaz.");
-        var tc = document.getElementById("tc").value.trim();
-        if (tc && !/^[0-9]{11}$/.test(tc)) ekle("tc", "T.C. Kimlik No", "T.C. Kimlik Numarası 11 rakam olmalı. Alanı boş da bırakabilirsiniz.");
         var eposta = document.getElementById("eposta").value.trim();
         if (!eposta) ekle("eposta", "E-posta", "E-posta adresini yazın. Örnek: ornek@alan.com.");
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) ekle("eposta", "E-posta", "E-posta adresi ornek@alan.com biçiminde olmalı.");
