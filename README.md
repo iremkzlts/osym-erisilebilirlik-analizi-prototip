@@ -8,8 +8,8 @@
 
 | Sayfa | Adres |
 |---|---|
-| Ana sayfa | https://iremkzlts.github.io/osym-erisim/anasayfa/ |
-| İletişim | https://iremkzlts.github.io/osym-erisim/iletisim/ |
+| Ana sayfa | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/anasayfa/ |
+| İletişim | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/iletisim/ |
 
 ## Projenin amacı
 
@@ -96,7 +96,7 @@ Otomatik testlerin tam puan vermesi her şeyin kusursuz olduğu anlamına gelmez
 ## Dosya yapısı
 
 ```
-osym-erisim/
+osym-erisilebilirlik-analizi-prototip/
 ├── index.html              # Ana sayfaya yönlendirir
 ├── iletisim.html           # Eski adresi yeni iletişim sayfasına yönlendirir
 ├── anasayfa/
@@ -122,8 +122,8 @@ Kodda önemli erişilebilirlik kararlarının yanında ilgili WCAG başarı öl�
 Depoyu klonlayıp bir yerel sunucu başlatmak yeterlidir:
 
 ```bash
-git clone https://github.com/iremkzlts/osym-erisim.git
-cd osym-erisim
+git clone https://github.com/iremkzlts/osym-erisilebilirlik-analizi-prototip.git
+cd osym-erisilebilirlik-analizi-prototip
 python -m http.server 8000
 ```
 
