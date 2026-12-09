@@ -10,23 +10,22 @@
 <body>
   <div id="sayfa">
     <a class="skip" href="#icerik">Ana içeriğe geç</a>
-    <div class="ust-serit">
+    <nav class="ust-serit" aria-label="Hızlı bağlantılar">
       <div class="wrap">
         <p class="ust-serit-sol" style="margin:0"><a href="tel:4446796">444 OSYM (6796)</a></p>
         <ul class="ust-serit-sag">
-          <li><a href="https://www.osym.gov.tr/TR,1503/denkligi-olan-sinavlar.html" rel="noopener noreferrer">Eşdeğerlikler <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-          <li><a href="https://www.osym.gov.tr/TR,2732/genel-amacli-dilekce-ornegi.html" rel="noopener noreferrer">Dilekçe Hakkında <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-          <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">Şifremi Unuttum <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-          <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç Belgesi Doğrulama <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-          <li><a href="https://www.osym.gov.tr/TR,8782/yasakli-ve-izinli-belgeler.html" rel="noopener noreferrer">Yasaklı ve İzinli Belgeler <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://www.osym.gov.tr/TR,1503/denkligi-olan-sinavlar.html" rel="noopener noreferrer">Eşdeğerlikler <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://www.osym.gov.tr/TR,2732/genel-amacli-dilekce-ornegi.html" rel="noopener noreferrer">Dilekçe Hakkında <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">Şifremi Unuttum <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç Belgesi Doğrulama <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://www.osym.gov.tr/TR,8782/yasakli-ve-izinli-belgeler.html" rel="noopener noreferrer">Yasaklı ve İzinli Belgeler <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
         </ul>
       </div>
-    </div>
+    </nav>
     <header class="site-header">
       <div class="ust">
         <a class="logo" href="../anasayfa/">
-          <img src="../gorseller/osym-logo.png" width="42" height="42" alt="ÖSYM ana sayfa">
-          <span class="logo-yazi" aria-hidden="true">ÖSYM</span>
+          <img src="../gorseller/osym-logo.png" width="48" height="48" alt="ÖSYM ana sayfa">
           <span class="prototip-etiket">Prototip</span>
         </a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
@@ -34,23 +33,30 @@
           <ul>
             <li class="disclosure" data-disclosure>
               <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-kurumsal" id="btn-kurumsal">KURUMSAL <span aria-hidden="true">▾</span></button>
-              <ul class="disclosure-panel" id="menu-kurumsal" data-disclosure-panel hidden>
-                <li><a href="https://www.osym.gov.tr/TR,878/hakkimizda.html" rel="noopener noreferrer">Hakkımızda <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-                <li><a href="https://www.osym.gov.tr/TR,879/mevzuat.html" rel="noopener noreferrer">Mevzuat <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <div class="disclosure-panel" id="menu-kurumsal" data-disclosure-panel hidden>
+                <ul>
+                <li><a href="https://www.osym.gov.tr/TR,878/hakkimizda.html" rel="noopener noreferrer">Hakkımızda <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://www.osym.gov.tr/TR,879/mevzuat.html" rel="noopener noreferrer">Mevzuat <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
                 <li><a href="../iletisim/">İletişim</a></li>
-              </ul>
+                              </ul>
+                <p class="kapsam-not">↗ işaretli sayfalar bu prototipin inceleme kapsamı dışındadır ve ÖSYM resmî sitesinde açılır.</p>
+              </div>
             </li>
             <li class="disclosure" data-disclosure>
               <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-eislem" id="btn-eislem">E-İŞLEMLER <span aria-hidden="true">▾</span></button>
-              <ul class="disclosure-panel" id="menu-eislem" data-disclosure-panel hidden>
-                <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">Aday İşlemleri (AİS) <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">Görevli İşlemleri (GİS) <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-                <li><a href="https://sanalpos.osym.gov.tr" rel="noopener noreferrer">Ödeme İşlemleri <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-              </ul>
+              <div class="disclosure-panel" id="menu-eislem" data-disclosure-panel hidden>
+                <ul>
+                <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">Aday İşlemleri (AİS) <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">Görevli İşlemleri (GİS) <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://sanalpos.osym.gov.tr" rel="noopener noreferrer">Ödeme İşlemleri <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                              </ul>
+                <p class="kapsam-not">↗ işaretli sayfalar bu prototipin inceleme kapsamı dışındadır ve ÖSYM resmî sitesinde açılır.</p>
+              </div>
             </li>
             <li class="disclosure" data-disclosure>
               <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-sinav" id="btn-sinav">SINAVLAR <span aria-hidden="true">▾</span></button>
-              <ul class="disclosure-panel" id="menu-sinav" data-disclosure-panel hidden>
+              <div class="disclosure-panel" id="menu-sinav" data-disclosure-panel hidden>
+                <ul>
                 <li><a href="../sinav-takvimi/#takvim-yks">YKS</a></li>
                 <li><a href="../sinav-takvimi/#takvim-kpss">KPSS</a></li>
                 <li><a href="../sinav-takvimi/#takvim-ales">ALES</a></li>
@@ -59,7 +65,9 @@
                 <li><a href="../sinav-takvimi/#takvim-yokdil">YÖKDİL</a></li>
                 <li><a href="../sinav-takvimi/#takvim-ekpss">EKPSS</a></li>
                 <li><a href="../sinav-takvimi/">Sınav Takvimi</a></li>
-              </ul>
+                              </ul>
+                <p class="kapsam-not">↗ işaretli sayfalar bu prototipin inceleme kapsamı dışındadır ve ÖSYM resmî sitesinde açılır.</p>
+              </div>
             </li>
             <li><a href="../duyurular/">DUYURULAR</a></li>
             <li><a href="../iletisim/" aria-current="page">İLETİŞİM</a></li>
@@ -96,9 +104,9 @@
             </button>
             <div id="uygulama-panel" class="uygulama-panel" hidden>
               <ul>
-                <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">AİS <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">GİS <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-                <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">AİS <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">GİS <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
               </ul>
             </div>
           </div>
@@ -130,7 +138,7 @@
           <p>E-posta (örnek): <a href="mailto:ornek@ornek.gov.tr">ornek@ornek.gov.tr</a></p>
           <div class="dikkat">
             <h3>Dikkat</h3>
-            <p>Adaylar, yeniden belge çıkarılması, sınav sonuçlarının incelenmesi vb. isteklerini sınav kılavuzlarındaki <a href="https://www.osym.gov.tr/TR,2732/genel-amacli-dilekce-ornegi.html" rel="noopener noreferrer">genel amaçlı dilekçe örneğini <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a> kullanarak yazılı olarak yapacaklardır.</p>
+            <p>Adaylar, yeniden belge çıkarılması, sınav sonuçlarının incelenmesi vb. isteklerini sınav kılavuzlarındaki <a href="https://www.osym.gov.tr/TR,2732/genel-amacli-dilekce-ornegi.html" rel="noopener noreferrer">genel amaçlı dilekçe örneğini <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a> kullanarak yazılı olarak yapacaklardır.</p>
           </div>
           <div class="tablo-sarmal" role="region" tabindex="0" aria-label="Çalışma saatleri tablosu">
             <table>
@@ -239,9 +247,9 @@
           <div>
             <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">Sosyal medya</h2>
             <ul class="sosyal">
-              <li><a href="https://twitter.com/osym" rel="noopener noreferrer">ÖSYM X (Twitter) hesabı <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-              <li><a href="https://www.youtube.com/osym" rel="noopener noreferrer">ÖSYM YouTube kanalı <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-              <li><a href="https://www.instagram.com/osymkurumsal" rel="noopener noreferrer">ÖSYM Instagram hesabı <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://twitter.com/osym" rel="noopener noreferrer">ÖSYM X (Twitter) hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://www.youtube.com/osym" rel="noopener noreferrer">ÖSYM YouTube kanalı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://www.instagram.com/osymkurumsal" rel="noopener noreferrer">ÖSYM Instagram hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
             </ul>
           </div>
           <div>

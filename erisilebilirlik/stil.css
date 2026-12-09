@@ -233,8 +233,8 @@ a:hover { text-decoration-thickness: 3px; }
   font-weight: 800;
   min-height: 2.75rem;
 }
-.logo img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
-.logo-yazi { font-size: 1.25rem; letter-spacing: 0.02em; }
+.logo img { width: 3rem; height: 3rem; object-fit: contain; }
+/* .logo-yazi kaldırıldı — görselde ÖSYM var */
 .prototip-etiket {
   display: inline-block;
   margin-left: 0.25rem;
@@ -346,6 +346,11 @@ html[data-koyu="1"] .disclosure-btn[aria-expanded="true"] { background: #1c1c4a;
   border-radius: 8px;
   box-shadow: 0 10px 28px rgba(26, 26, 78, 0.22);
 }
+.disclosure-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .disclosure-panel a {
   display: flex;
   width: 100%;
@@ -448,7 +453,7 @@ h3 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.4rem; }
   z-index: 1;
   width: min(72rem, calc(100% - 2rem));
   margin-inline: auto;
-  padding: 2.5rem 0 4.5rem;
+  padding: 2.5rem 0 7.5rem;
   max-width: 40rem;
 }
 /* WCAG 1.4.3: tarih/başlık beyaz, koyu lacivert katman üzerinde */
@@ -473,9 +478,9 @@ h3 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.4rem; }
 .hero .slayt.aktif { display: block; }
 .slayt-kontroller {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   left: max(1rem, calc((100% - 72rem) / 2));
-  bottom: 1rem;
+  bottom: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -489,9 +494,9 @@ h3 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.4rem; }
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: -2rem auto 1.5rem;
+  margin: 1.5rem auto;
   position: relative;
-  z-index: 3;
+  z-index: 1;
   width: min(72rem, calc(100% - 2rem));
 }
 .hizli-kart {
@@ -524,6 +529,10 @@ html[data-koyu="1"] .hizli-kart span { color: #ffd56a; }
 
 .slayt-kutu, .kart, .kutu, .form-kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 1rem; }
 .izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.8rem; }
+.sinav-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .sinav-izgara { grid-template-columns: 1fr; }
+}
 .kart p, .kutu p { margin: 0.35rem 0 0; }
 .liste { padding-left: 1.2rem; }
 .liste li { margin: 0.45rem 0; }
@@ -708,7 +717,7 @@ html[data-koyu="1"] .tarih-rozet { background: #2a3a6a; color: #f4f4ff; }
     width: max-content;
     min-width: 14rem;
   }
-  .hizli-erisim { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+  .hizli-erisim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .duyuru-duzen { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
@@ -734,3 +743,35 @@ html[data-koyu="1"] .tarih-rozet { background: #2a3a6a; color: #f4f4ff; }
   .takvim-kartlar { display: grid; }
   .ust-serit .wrap, .ust { width: calc(100% - 1rem); }
 }
+
+/* Dış bağlantı oku + kapsam notları (WCAG 1.4.3) */
+.dis-ok {
+  display: inline;
+  margin-left: 0.2em;
+  font-weight: 700;
+  color: inherit;
+  speak: never;
+}
+.kapsam-not {
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #1A1A4E;
+  background: #fff8e8;
+  border-left: 3px solid #A84B00;
+  border-radius: 4px;
+}
+html[data-koyu="1"] .kapsam-not {
+  color: #f4f4ff;
+  background: #1c1c4a;
+  border-left-color: #ffd56a;
+}
+.disclosure-panel .kapsam-not {
+  max-width: 16rem;
+}
+.hizli-kapsam {
+  width: min(72rem, calc(100% - 2rem));
+  margin: 0.75rem auto 0;
+}
+.kart-ust .ikon { display: none; }
