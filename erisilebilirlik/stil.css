@@ -779,3 +779,81 @@ html[data-koyu="1"] .kapsam-not {
 .detay-panel { margin: 0.35rem 0; }
 .ozet-liste a.duyuru-grup, .ozet-liste #duyuru-sonuc > a, .ozet-liste #duyuru-ais > a { display:flex; flex-direction:column; align-items:flex-start; gap:0.45rem; }
 .ozet-liste a .tarih-rozet { margin-right: 0.35rem; }
+
+/* AİS giriş ve işlem takvimi */
+.yardim-metin {
+  margin: 0.75rem auto 0;
+  width: min(72rem, calc(100% - 2rem));
+  font-size: 0.92rem;
+  color: var(--metin-ikinci, #33335a);
+  line-height: 1.45;
+}
+html[data-koyu="1"] .yardim-metin { color: #d7d7f0; }
+.ais-ust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--cizgi);
+}
+.ais-marka {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--lacivert);
+}
+.ais-giris-aksiyon { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn-edevlet {
+  background: #b00020;
+  color: #fff;
+  border-color: #8a0018;
+}
+.btn-edevlet:hover, .btn-edevlet:focus-visible { filter: brightness(1.05); }
+.ais-giris-panel { margin: 0 0 1.25rem; max-width: 28rem; }
+.ais-giris-baslik { margin: 0; font-size: 1.1rem; }
+.ais-sekme-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+}
+.ais-sekme {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px 6px 0 0;
+  background: #f3f4f8;
+  color: var(--lacivert);
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.ais-sekme.aktif, .ais-sekme[aria-selected="true"] {
+  background: #ffe0b8;
+  border-color: #c45a00;
+  font-weight: 600;
+}
+html[data-koyu="1"] .ais-sekme { background: #1c1c3a; color: #f4f4ff; }
+html[data-koyu="1"] .ais-sekme.aktif { background: #4a2e00; border-color: #ffd56a; }
+.ais-filtre { margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.ais-tablo .rozet {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.rozet-yeni { background: #d7ebff; color: #0b3d6e; }
+.rozet-songun { background: #ffd6e0; color: #7a1030; }
+html[data-koyu="1"] .rozet-yeni { background: #163a5c; color: #cfe7ff; }
+html[data-koyu="1"] .rozet-songun { background: #5a1830; color: #ffd0dc; }
+@media (max-width: 40rem) {
+  .ais-ust { flex-direction: column; align-items: flex-start; }
+}
