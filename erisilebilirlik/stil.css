@@ -857,3 +857,21 @@ html[data-koyu="1"] .rozet-songun { background: #5a1830; color: #ffd0dc; }
 @media (max-width: 40rem) {
   .ais-ust { flex-direction: column; align-items: flex-start; }
 }
+
+/* Açılır menü: sade satır (sarı kutu değil) */
+.disclosure-panel .menu-aciklama {
+  margin: 0.35rem 0.35rem 0.15rem;
+  padding: 0.25rem 0.45rem 0;
+  max-width: 16rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--dil-metin);
+  opacity: 0.88;
+  border: 0;
+  background: transparent;
+}
+html[data-koyu="1"] .disclosure-panel .menu-aciklama {
+  color: #d7d7f0;
+  opacity: 0.95;
+}
