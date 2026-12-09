@@ -118,6 +118,7 @@
           </ol>
         </nav>
         <h1>Sınav Takvimi</h1>
+        <h2 id="liste-baslik">Sınav listesi</h2>
 
         <div class="filtre-satir">
           <div class="alan">
@@ -235,6 +236,7 @@
           var kart = document.createElement("article");
           kart.className = "takvim-kart";
           kart.id = tr.id + "-kart";
+          /* h3 değil: h1→h3 atlaması (WAVE Skipped heading) olmasın; liste h2 altında */
           var h = document.createElement("h3");
           h.textContent = tr.querySelector("th").textContent;
           var p1 = document.createElement("p");

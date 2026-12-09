@@ -181,10 +181,11 @@
   yukari.id = "yukari-btn";
   yukari.textContent = "↑";
   yukari.setAttribute("aria-label", "Sayfanın başına dön");
+  yukari.hidden = true;
   document.body.appendChild(yukari);
   function yukariGoster() {
-    if (window.scrollY > 400) yukari.classList.add("gorunur");
-    else yukari.classList.remove("gorunur");
+    /* hidden kullan: opacity:0 WAVE “Very low contrast” üretiyordu */
+    yukari.hidden = window.scrollY <= 400;
   }
   window.addEventListener("scroll", yukariGoster, { passive: true });
   yukariGoster();
