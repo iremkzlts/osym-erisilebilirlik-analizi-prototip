@@ -127,7 +127,13 @@
         </nav>
         <h1>Duyurular</h1>
 
-        <div class="duyuru-duzen">
+              <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
+      <div class="sayfa-dinle-kutu">
+        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
+        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
+        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
+      </div>
+<div class="duyuru-duzen">
           <figure class="duyuru-gorsel">
             <img src="../gorseller/osym-logo.png" width="240" height="240" alt="">
             <figcaption>ÖSYM duyuruları (örnek görsel)</figcaption>

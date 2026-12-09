@@ -99,7 +99,8 @@ html[data-parlaklik="3"] #sayfa {
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--sayfa-zemin); color: var(--sayfa-metin); font-family: "Segoe UI", Arial, sans-serif; overflow-wrap: break-word; }
+body { margin: 0; background: var(--sayfa-zemin); color: var(--sayfa-metin); font-family: "Segoe UI", Arial, sans-serif; overflow-wrap: break-word; padding-bottom: 7.5rem; }
+/* WCAG 2.4.11: sabit düğme içeriği örtmesin */
 /* WCAG 2.4.11: sabit erişilebilirlik + yukarı düğmeleri odağı örtmesin */
 html { scroll-padding-bottom: 7.5rem; }
 #sayfa {
@@ -1002,3 +1003,41 @@ html[data-koyu="1"] .disclosure-panel .menu-aciklama {
   color: #d7d7f0;
   opacity: 0.95;
 }
+
+/* Sayfayı dinle — en az 24×24 px (WCAG 2.5.8) */
+.sayfa-dinle-kutu { margin: 0.65rem 0 1rem; }
+.btn-sayfa-dinle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 24px;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border: 2px solid var(--lacivert);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--lacivert);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+html[data-koyu="1"] .btn-sayfa-dinle { background: #12122e; color: #f4f4ff; border-color: #ffd56a; }
+.sayfa-dinle-not { margin: 0.35rem 0 0; font-size: 0.85rem; }
+.sayfa-dinle-durum { margin: 0.25rem 0 0; min-height: 1.2em; font-size: 0.9rem; }
+/* WCAG 1.4.11: disabled pagination ≥ 3:1 UI kontrastı, not-allowed */
+.ais-sayfalama .btn:disabled,
+.ais-sayfalama button:disabled {
+  opacity: 1;
+  color: #5a5a7a;
+  background: #e8e8f0;
+  border-color: #9a9ab0;
+  cursor: not-allowed;
+}
+html[data-koyu="1"] .ais-sayfalama .btn:disabled,
+html[data-koyu="1"] .ais-sayfalama button:disabled {
+  color: #c8c8e0;
+  background: #2a2a4a;
+  border-color: #6a6a8a;
+}
+.ais-app-marka img { width: 48px; height: 48px; }
+.logo img { width: 48px; height: 48px; }

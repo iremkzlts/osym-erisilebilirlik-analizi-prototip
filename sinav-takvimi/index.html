@@ -126,7 +126,13 @@
           </ol>
         </nav>
         <h1>Sınav Takvimi</h1>
-        <h2 id="liste-baslik">Sınav listesi</h2>
+              <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
+      <div class="sayfa-dinle-kutu">
+        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
+        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
+        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
+      </div>
+<h2 id="liste-baslik">Sınav listesi</h2>
 
         <div class="filtre-satir">
           <div class="alan">

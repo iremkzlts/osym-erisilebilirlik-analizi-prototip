@@ -127,7 +127,13 @@
         </nav>
         <h1>İletişim</h1>
 
-        <section aria-labelledby="bilgi-baslik">
+              <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
+      <div class="sayfa-dinle-kutu">
+        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
+        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
+        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
+      </div>
+<section aria-labelledby="bilgi-baslik">
           <h2 id="bilgi-baslik">İletişim bilgileri</h2>
           <p><a class="btn btn-turuncu" href="https://www.cimer.gov.tr" rel="noopener noreferrer">Bilgi Edinme (CİMER) <span class="sr-only">(resmî sitede açılır)</span></a></p>
           <address>

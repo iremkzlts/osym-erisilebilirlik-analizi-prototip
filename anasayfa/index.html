@@ -125,7 +125,13 @@
         <div class="hero-katman" aria-hidden="true"></div>
         <div class="hero-icerik">
           <h1 class="hero-h1">Ölçme, Seçme ve Yerleştirme Merkezi</h1>
-          <article class="slayt aktif" data-slayt="0">
+                <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
+      <div class="sayfa-dinle-kutu">
+        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
+        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
+        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
+      </div>
+<article class="slayt aktif" data-slayt="0">
             <time datetime="2026-12-09">09.12.2026</time>
             <h2 class="slayt-baslik">e-TEP 2026/4: Sınav Sonuçları Açıklandı</h2>
             <p><a class="btn btn-lacivert" href="../duyurular/#duyuru-etep">Detay: e-TEP 2026/4 sonuçları</a></p>

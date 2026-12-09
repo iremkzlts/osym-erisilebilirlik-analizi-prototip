@@ -430,6 +430,20 @@
       b.textContent = "Okumayı duraklat";
     });
   }
+  function sesSayfaDinleSifir() {
+    document.querySelectorAll("[data-ses='sayfa-dinle']").forEach(function (b) {
+      b.replaceChildren();
+      var ikon = document.createElement("span");
+      ikon.setAttribute("aria-hidden", "true");
+      ikon.textContent = "🔊 ";
+      b.append(ikon, document.createTextNode("Sayfayı dinle"));
+    });
+  }
+  function sesSayfaDinleAktif() {
+    document.querySelectorAll("[data-ses='sayfa-dinle']").forEach(function (b) {
+      b.textContent = "Dinlemeyi durdur";
+    });
+  }
   function sesBaslat(metin) {
     sesNesli += 1;
     var benim = sesNesli;
@@ -443,7 +457,7 @@
     var sira = 0;
     function siradaki() {
       if (benim !== sesNesli) return;
-      if (sira >= parc.length) { sesYaz("Okuma bitti."); duraklatSifir(); return; }
+      if (sira >= parc.length) { sesYaz("Okuma bitti."); duraklatSifir(); sesSayfaDinleSifir(); return; }
       var u = new SpeechSynthesisUtterance(parc[sira]);
       sira += 1;
       u.lang = "tr-TR";
@@ -457,6 +471,7 @@
       window.speechSynthesis.speak(u);
     }
     sesYaz(turkceSes() ? "Okuma başladı." : "Okuma başladı. Türkçe ses yüklü değilse tarayıcının varsayılan sesi kullanılır.");
+    sesSayfaDinleAktif();
     window.setTimeout(function () { if (benim === sesNesli) siradaki(); }, 60);
   }
   document.addEventListener("click", function (e) {
@@ -464,6 +479,19 @@
     if (!btn) return;
     var tur = btn.getAttribute("data-ses");
     if (tur === "sayfa") sesBaslat(sayfaMetni());
+    if (tur === "sayfa-dinle") {
+      /* Panel "Sayfayı sesli oku" ile aynı durum; aria-pressed yok (WCAG 4.1.2) */
+      if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        sesNesli += 1;
+        window.speechSynthesis.cancel();
+        duraklatSifir();
+        sesSayfaDinleSifir();
+        sesYaz("Okuma durduruldu.");
+      } else {
+        sesBaslat(sayfaMetni());
+      }
+      return;
+    }
     if (tur === "secim") {
       var sec = "";
       try { sec = String(window.getSelection() || "").trim(); } catch (err) { sec = ""; }
@@ -489,6 +517,7 @@
       sesNesli += 1;
       if (window.speechSynthesis) window.speechSynthesis.cancel();
       duraklatSifir();
+      sesSayfaDinleSifir();
       sesYaz("Okuma durduruldu.");
     }
   });

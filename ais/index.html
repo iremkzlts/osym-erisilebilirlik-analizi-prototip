@@ -131,7 +131,7 @@
           <!-- A10: tek h1 uygulama başlığı -->
           <div class="ais-app-ust">
             <div class="ais-app-marka">
-              <img src="../gorseller/osym-logo.png" width="40" height="40" alt="">
+              <img src="../gorseller/osym-logo.png" width="48" height="48" alt="">
               <h1>Aday İşlemleri Sistemi</h1>
             </div>
             <div class="ais-giris-aksiyon" role="group" aria-label="Giriş seçenekleri">
@@ -140,6 +140,12 @@
               <button type="button" class="btn btn-lacivert" id="btn-sistem-giris" aria-expanded="false" aria-controls="sistem-giris-panel">Sisteme Giriş</button>
             </div>
           </div>
+      <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> -->
+      <div class="sayfa-dinle-kutu">
+        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
+        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
+        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
+      </div>
 
           <div id="sistem-giris-panel" class="ais-giris-panel form-kart" hidden>
             <h2 class="ais-giris-baslik">Sisteme giriş</h2>
@@ -163,16 +169,15 @@
           </div>
           <p id="edevlet-durum" role="status" tabindex="-1" hidden></p>
 
-          <div class="ais-sekme-satir">
-            <div class="ais-sekme-liste" role="tablist" aria-label="AİS bölümleri">
-              <button type="button" class="ais-sekme aktif" role="tab" id="sekme-takvim" aria-selected="true" aria-controls="panel-takvim">İşlem Takvimi</button>
-              <a class="ais-sekme" href="yu-no-talep/" id="sekme-yu">YU No Talep Formu</a>
-            </div>
-            <p class="ais-mini-konum"><a href="../anasayfa/">Ana Sayfa</a></p>
-          </div>
+          <nav class="ais-sekme-liste" aria-label="AİS sayfaları">
+            <!-- WCAG 4.1.2: sayfa gezinmesi; tab rolleri yok -->
+            <a class="ais-sekme aktif" href="index.html" aria-current="page">İşlem Takvimi</a>
+            <a class="ais-sekme" href="yu-no-talep/">YU No Talep Formu</a>
+          </nav>
 
-          <section id="panel-takvim" role="tabpanel" aria-labelledby="sekme-takvim">
-            <h2 class="ais-sayfa-baslik">Ana Sayfa</h2>
+          <section id="panel-takvim" aria-labelledby="takvim-baslik">
+            <!-- WCAG 1.3.1 / 2.4.6: h1 → h2 → h3 -->
+            <h2 class="ais-sayfa-baslik">AİS Ana Sayfa</h2>
             <h3 class="ais-bolum-baslik" id="takvim-baslik">İşlem Takvimi</h3>
 
             <div class="ais-arac-cubugu">
@@ -186,9 +191,8 @@
               <div class="ais-liste-kontrol">
                 <label for="kayit-sayisi">Kayıt listele</label>
                 <select id="kayit-sayisi">
-                  <option selected>10</option>
-                  <option>25</option>
-                  <option>50</option>
+                  <option selected value="10">10</option>
+                  <option value="25">25</option>
                 </select>
               </div>
               <div class="ais-ara">
@@ -211,64 +215,108 @@
                     <th scope="col">Detay</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
+                                <tbody id="ais-tbody">
+                  <tr data-guncel="1" data-ad="2026 - YDS/2">
                     <th scope="row">2026 - YDS/2 <span class="rozet rozet-yeni">Yeni</span></th>
                     <td>Cevap Kağıdı Görüntüleme</td>
                     <td><time datetime="2026-12-07">07.12.2026</time></td>
                     <td>09.12.2026 – 23.12.2026</td>
                     <td>Görüntüleme Başladı</td>
                     <td>
-                      <!-- A1, A9, A3: button + aria-expanded; turuncu zemin + lacivert yazı ≥ 4,5:1 -->
-                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="yds" aria-expanded="false" aria-controls="detay-yds" id="btn-yds" aria-label="2026 - YDS/2 detayı">Detay</button>
+                      <!-- WCAG 2.5.3: görünen ad erişilebilir adla aynı kelimeyle başlar -->
+                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="yds" aria-expanded="false" aria-controls="detay-yds" id="btn-yds">Detay<span class="sr-only">: 2026-YDS/2</span></button>
                     </td>
                   </tr>
-                  <tr id="detay-yds" hidden>
+                  <tr id="detay-yds" class="detay-satir" hidden>
                     <td colspan="6"><p class="detay-panel">Cevap kâğıdı görüntüleme dönemi açıktır. Bu satır örnektir; gerçek belge gösterilmez.</p></td>
                   </tr>
-                  <tr>
+                  <tr data-guncel="1" data-ad="2026 - İcra">
                     <th scope="row">2026 - İcra</th>
                     <td>Temel Soru Kitapçığı Görüntüleme</td>
                     <td><time datetime="2026-11-30">30.11.2026</time></td>
                     <td>02.12.2026 – 16.12.2026</td>
                     <td>Devam Ediyor</td>
                     <td>
-                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="icra" aria-expanded="false" aria-controls="detay-icra" id="btn-icra" aria-label="2026 - İcra detayı">Detay</button>
+                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="icra" aria-expanded="false" aria-controls="detay-icra" id="btn-icra">Detay<span class="sr-only">: 2026-İcra</span></button>
                     </td>
                   </tr>
-                  <tr id="detay-icra" hidden>
+                  <tr id="detay-icra" class="detay-satir" hidden>
                     <td colspan="6"><p class="detay-panel">Temel soru kitapçığı görüntüleme devam ediyor. Örnek kayıttır.</p></td>
                   </tr>
-                  <tr>
+                  <tr data-guncel="1" data-ad="2026 - ALES/3">
                     <th scope="row">2026 - ALES/3 <span class="rozet rozet-songun">Son Gün</span></th>
                     <td>Temel Soru Kitapçığı Görüntüleme</td>
                     <td><time datetime="2026-11-16">16.11.2026</time></td>
                     <td>18.11.2026 – 09.12.2026</td>
                     <td>Devam Ediyor</td>
                     <td>
-                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="ales" aria-expanded="false" aria-controls="detay-ales" id="btn-ales" aria-label="2026 - ALES/3 detayı">Detay</button>
+                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="ales" aria-expanded="false" aria-controls="detay-ales" id="btn-ales">Detay<span class="sr-only">: 2026-ALES/3</span></button>
                     </td>
                   </tr>
-                  <tr id="detay-ales" hidden>
+                  <tr id="detay-ales" class="detay-satir" hidden>
                     <td colspan="6"><p class="detay-panel">Son gün uyarısı örnektir. Gerçek süre resmi AİS’te duyurulur.</p></td>
+                  </tr>
+                  <tr data-guncel="0" data-ad="2025 - YDS/1" hidden>
+                    <th scope="row">2025 - YDS/1</th>
+                    <td>Sonuç Görüntüleme</td>
+                    <td><time datetime="2025-04-12">12.04.2025</time></td>
+                    <td>15.04.2025 – 30.04.2025</td>
+                    <td>Tamamlandı</td>
+                    <td>
+                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="yds1" aria-expanded="false" aria-controls="detay-yds1" id="btn-yds1">Detay<span class="sr-only">: 2025-YDS/1</span></button>
+                    </td>
+                  </tr>
+                  <tr id="detay-yds1" class="detay-satir" hidden>
+                    <td colspan="6"><p class="detay-panel">Geçmiş işlem örneği. Resmi sonuç bu prototipte gösterilmez.</p></td>
+                  </tr>
+                  <tr data-guncel="0" data-ad="2025 - ALES/2" hidden>
+                    <th scope="row">2025 - ALES/2</th>
+                    <td>Başvuru</td>
+                    <td><time datetime="2025-05-10">10.05.2025</time></td>
+                    <td>01.03.2025 – 20.03.2025</td>
+                    <td>Kapandı</td>
+                    <td>
+                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="ales2" aria-expanded="false" aria-controls="detay-ales2" id="btn-ales2">Detay<span class="sr-only">: 2025-ALES/2</span></button>
+                    </td>
+                  </tr>
+                  <tr id="detay-ales2" class="detay-satir" hidden>
+                    <td colspan="6"><p class="detay-panel">Geçmiş başvuru dönemi örneğidir.</p></td>
+                  </tr>
+                  <tr data-guncel="0" data-ad="2024 - KPSS" hidden>
+                    <th scope="row">2024 - KPSS Lisans</th>
+                    <td>Tercih</td>
+                    <td><time datetime="2024-09-01">01.09.2024</time></td>
+                    <td>10.09.2024 – 20.09.2024</td>
+                    <td>Kapandı</td>
+                    <td>
+                      <button type="button" class="btn btn-turuncu detay-btn" data-detay="kpss" aria-expanded="false" aria-controls="detay-kpss" id="btn-kpss">Detay<span class="sr-only">: 2024-KPSS</span></button>
+                    </td>
+                  </tr>
+                  <tr id="detay-kpss" class="detay-satir" hidden>
+                    <td colspan="6"><p class="detay-panel">Geçmiş tercih işlemi örneğidir.</p></td>
+                  </tr>
+                  <tr id="ais-bos" hidden>
+                    <td colspan="6">Aramanızla eşleşen işlem bulunamadı.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <div class="ais-tablo-alt">
-              <p class="ipucu">3 kayıttan 3’ü 1. sayfada listeleniyor.</p>
+              <!-- WCAG 4.1.3: süzme sonucu durum mesajı -->
+              <p id="ais-ozet" class="ipucu" role="status">3 kayıttan 3’ü 1. sayfada listeleniyor.</p>
               <nav class="ais-sayfalama" aria-label="İşlem takvimi sayfalama">
-                <button type="button" class="btn btn-cizgili" disabled aria-label="İlk sayfa">«</button>
-                <button type="button" class="btn btn-cizgili" disabled aria-label="Önceki sayfa">‹</button>
-                <a class="ais-sayfa-aktif" href="index.html" aria-current="page">1</a>
-                <button type="button" class="btn btn-cizgili" disabled aria-label="Sonraki sayfa">›</button>
-                <button type="button" class="btn btn-cizgili" disabled aria-label="Son sayfa">»</button>
+                <button type="button" class="btn btn-cizgili" id="sayfa-ilk" disabled aria-label="İlk sayfa">«</button>
+                <button type="button" class="btn btn-cizgili" id="sayfa-once" disabled aria-label="Önceki sayfa">‹</button>
+                <span class="ais-sayfa-aktif" aria-current="page">1</span>
+                <button type="button" class="btn btn-cizgili" id="sayfa-sonra" disabled aria-label="Sonraki sayfa">›</button>
+                <button type="button" class="btn btn-cizgili" id="sayfa-son" disabled aria-label="Son sayfa">»</button>
               </nav>
             </div>
           </section>
         </div>
       </div>
     </main>
+
 <footer class="site-footer">
       <div class="wrap">
         <div class="footer-ust">
@@ -302,6 +350,7 @@
         <p class="footer-uyari">Bu sayfa ders projesi için hazırlanmış bir prototiptir, resmî ÖSYM sitesi değildir.</p>
       </div>
     </footer>
+
   </div>
   <script src="../erisilebilirlik/chrome.js"></script>
   <script src="../erisilebilirlik/erisilebilirlik.js"></script>
@@ -361,12 +410,70 @@
 
       document.querySelectorAll(".detay-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var panel = document.getElementById(btn.getAttribute("aria-controls"));
+          var p = document.getElementById(btn.getAttribute("aria-controls"));
           var acik = btn.getAttribute("aria-expanded") === "true";
           btn.setAttribute("aria-expanded", acik ? "false" : "true");
-          if (panel) panel.hidden = acik;
+          if (p) p.hidden = acik;
         });
       });
+
+      var tip = document.getElementById("islem-tipi");
+      var kayit = document.getElementById("kayit-sayisi");
+      var ara = document.getElementById("ais-ara");
+      var ozet = document.getElementById("ais-ozet");
+      var bos = document.getElementById("ais-bos");
+      var sayfaNo = 1;
+
+      function satirlar() {
+        return Array.prototype.slice.call(document.querySelectorAll("#ais-tbody > tr[data-ad]"));
+      }
+      function eslesen() {
+        var q = (ara.value || "").trim().toLowerCase();
+        var guncelMi = tip.selectedIndex === 0;
+        return satirlar().filter(function (tr) {
+          var g = tr.getAttribute("data-guncel") === "1";
+          if (guncelMi && !g) return false;
+          if (!q) return true;
+          return (tr.getAttribute("data-ad") || "").toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      function uygulaTablo() {
+        var hepsi = eslesen();
+        var limit = parseInt(kayit.value, 10) || 10;
+        var toplamSayfa = Math.max(1, Math.ceil(hepsi.length / limit) || 1);
+        if (sayfaNo > toplamSayfa) sayfaNo = toplamSayfa;
+        var bas = (sayfaNo - 1) * limit;
+        var gorunen = hepsi.slice(bas, bas + limit);
+        satirlar().forEach(function (tr) { tr.hidden = true; });
+        document.querySelectorAll("#ais-tbody > tr.detay-satir").forEach(function (tr) { tr.hidden = true; });
+        document.querySelectorAll(".detay-btn").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+        gorunen.forEach(function (tr) { tr.hidden = false; });
+        bos.hidden = hepsi.length !== 0;
+        var goster = gorunen.length;
+        ozet.textContent = hepsi.length
+          ? (hepsi.length + " kayıttan " + goster + "’i " + sayfaNo + ". sayfada listeleniyor.")
+          : "0 kayıttan 0’ı listeleniyor.";
+        var pasifIlk = sayfaNo <= 1;
+        var pasifSon = sayfaNo >= toplamSayfa || hepsi.length === 0;
+        document.getElementById("sayfa-ilk").disabled = pasifIlk;
+        document.getElementById("sayfa-once").disabled = pasifIlk;
+        document.getElementById("sayfa-sonra").disabled = pasifSon;
+        document.getElementById("sayfa-son").disabled = pasifSon;
+        var aktif = document.querySelector(".ais-sayfa-aktif");
+        if (aktif) aktif.textContent = String(sayfaNo);
+      }
+      tip.addEventListener("change", function () { sayfaNo = 1; uygulaTablo(); });
+      kayit.addEventListener("change", function () { sayfaNo = 1; uygulaTablo(); });
+      ara.addEventListener("input", function () { sayfaNo = 1; uygulaTablo(); });
+      document.getElementById("sayfa-ilk").addEventListener("click", function () { sayfaNo = 1; uygulaTablo(); });
+      document.getElementById("sayfa-once").addEventListener("click", function () { if (sayfaNo > 1) { sayfaNo -= 1; uygulaTablo(); } });
+      document.getElementById("sayfa-sonra").addEventListener("click", function () { sayfaNo += 1; uygulaTablo(); });
+      document.getElementById("sayfa-son").addEventListener("click", function () {
+        var limit = parseInt(kayit.value, 10) || 10;
+        sayfaNo = Math.max(1, Math.ceil(eslesen().length / limit) || 1);
+        uygulaTablo();
+      });
+      uygulaTablo();
     })();
   </script>
 </body>
