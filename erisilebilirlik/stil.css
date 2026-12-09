@@ -20,7 +20,8 @@
   --dil-metin: #1A1A4E;
   --dil-cerceve: #1A1A4E;
   --dil-hover: #f3f4fb;
-  --hero-katman: rgba(14, 15, 77, 0.72);
+  /* WCAG 1.4.3: beyaz hero metni için koyu lacivert katman (≥4,5:1) */
+  --hero-katman: rgba(10, 12, 48, 0.78);
   --satir: 1.5;
   --harf: normal;
   --kelime: normal;
@@ -446,8 +447,23 @@ h3 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.4rem; }
   max-width: 40rem;
 }
 /* WCAG 1.4.3: tarih/başlık beyaz, koyu lacivert katman üzerinde */
+/* Tek görünür h1; slayt başlıkları h2 (WAVE Possible heading giderildi) */
+.hero-h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 1.3;
+}
 .hero time { display: block; font-weight: 700; margin-bottom: 0.5rem; color: #ffffff; }
-.hero .slayt-baslik { margin: 0 0 1rem; font-size: clamp(1.4rem, 3vw, 2rem); color: #ffffff; line-height: 1.25; }
+.hero .slayt-baslik {
+  margin: 0 0 1rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
 .hero .slayt { display: none; }
 .hero .slayt.aktif { display: block; }
 .slayt-kontroller {

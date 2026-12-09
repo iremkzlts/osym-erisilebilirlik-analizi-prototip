@@ -111,29 +111,30 @@
         <p class="wrap">Bu sayfa Dijital Erişilebilirlik dersi için hazırlanmış bir prototiptir. Resmi ÖSYM sitesi değildir, başvuru almaz ve kişisel sonuç göstermez.</p>
       </div>
 
-      <!-- WCAG 1.1.1: foto dekoratif arka plan; WCAG 2.2.2: slayt açılışta durmuş -->
+      <!-- WCAG 1.1.1: foto dekoratif CSS background; WCAG 2.2.2: slayt açılışta durmuş -->
+      <!-- WAVE: gizli p.slayt-baslik “Possible heading” veriyordu → görünür h1 + gerçek h2 -->
       <section class="hero" aria-roledescription="carousel" aria-label="Duyuru slaytı">
         <div class="hero-katman" aria-hidden="true"></div>
         <div class="hero-icerik">
-          <h1 class="sr-only">Ölçme, Seçme ve Yerleştirme Merkezi</h1>
+          <h1 class="hero-h1">Ölçme, Seçme ve Yerleştirme Merkezi</h1>
           <article class="slayt aktif" data-slayt="0">
             <time datetime="2026-12-09">09.12.2026</time>
-            <p class="slayt-baslik">e-TEP 2026/4: Sınav Sonuçları Açıklandı</p>
+            <h2 class="slayt-baslik">e-TEP 2026/4: Sınav Sonuçları Açıklandı</h2>
             <p><a class="btn btn-lacivert" href="../duyurular/#duyuru-etep">Detay: e-TEP 2026/4 sonuçları</a></p>
           </article>
           <article class="slayt" data-slayt="1" hidden>
             <time datetime="2026-12-08">08.12.2026</time>
-            <p class="slayt-baslik">2026-YDS/2: Sınav Sonuçları Açıklandı</p>
+            <h2 class="slayt-baslik">2026-YDS/2: Sınav Sonuçları Açıklandı</h2>
             <p><a class="btn btn-lacivert" href="../duyurular/#duyuru-yds">Detay: 2026-YDS/2 sonuçları</a></p>
           </article>
           <article class="slayt" data-slayt="2" hidden>
             <time datetime="2026-12-03">03.12.2026</time>
-            <p class="slayt-baslik">2026-TUS 2. Dönem: Ek Yerleştirme Sonuçları Açıklandı</p>
+            <h2 class="slayt-baslik">2026-TUS 2. Dönem: Ek Yerleştirme Sonuçları Açıklandı</h2>
             <p><a class="btn btn-lacivert" href="../duyurular/#duyuru-tus">Detay: 2026-TUS ek yerleştirme sonuçları</a></p>
           </article>
           <article class="slayt" data-slayt="3" hidden>
             <time datetime="2026-12-01">01.12.2026</time>
-            <p class="slayt-baslik">2027-Kaymakamlık Sınavı: Başvuruların Alınması</p>
+            <h2 class="slayt-baslik">2027-Kaymakamlık Sınavı: Başvuruların Alınması</h2>
             <p><a class="btn btn-lacivert" href="../duyurular/#duyuru-kaymakamlik">Detay: 2027-Kaymakamlık başvuruları</a></p>
           </article>
         </div>
