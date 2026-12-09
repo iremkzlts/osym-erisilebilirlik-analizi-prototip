@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÖSYM prototipi | Sınav Takvimi</title>
+  <link rel="stylesheet" href="../erisilebilirlik/stil.css">
+  <link rel="stylesheet" href="../erisilebilirlik/erisilebilirlik.css">
+</head>
+<body>
+  <div id="sayfa">
+    <a class="skip" href="#icerik">Ana içeriğe geç</a>
+    <div class="ust-serit">
+      <div class="wrap">
+        <p class="ust-serit-sol" style="margin:0"><a href="tel:4446796">444 OSYM (6796)</a></p>
+        <ul class="ust-serit-sag">
+          <li><a href="https://www.osym.gov.tr/TR,1503/denkligi-olan-sinavlar.html" rel="noopener noreferrer">Eşdeğerlikler <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://www.osym.gov.tr/TR,2732/genel-amacli-dilekce-ornegi.html" rel="noopener noreferrer">Dilekçe Hakkında <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">Şifremi Unuttum <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç Belgesi Doğrulama <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://www.osym.gov.tr/TR,8782/yasakli-ve-izinli-belgeler.html" rel="noopener noreferrer">Yasaklı ve İzinli Belgeler <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="ust">
+        <a class="logo" href="../anasayfa/">
+          <img src="../gorseller/osym-logo.png" width="42" height="42" alt="ÖSYM ana sayfa">
+          <span class="logo-yazi" aria-hidden="true">ÖSYM</span>
+          <span class="prototip-etiket">Prototip</span>
+        </a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <nav id="ana-menu" class="ana-nav" aria-label="Ana menü">
+          <ul>
+            <li class="disclosure" data-disclosure>
+              <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-kurumsal" id="btn-kurumsal">KURUMSAL <span aria-hidden="true">▾</span></button>
+              <ul class="disclosure-panel" id="menu-kurumsal" data-disclosure-panel hidden>
+                <li><a href="https://www.osym.gov.tr/TR,878/hakkimizda.html" rel="noopener noreferrer">Hakkımızda <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://www.osym.gov.tr/TR,879/mevzuat.html" rel="noopener noreferrer">Mevzuat <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="../iletisim/">İletişim</a></li>
+              </ul>
+            </li>
+            <li class="disclosure" data-disclosure>
+              <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-eislem" id="btn-eislem">E-İŞLEMLER <span aria-hidden="true">▾</span></button>
+              <ul class="disclosure-panel" id="menu-eislem" data-disclosure-panel hidden>
+                <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">Aday İşlemleri (AİS) <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">Görevli İşlemleri (GİS) <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://sanalpos.osym.gov.tr" rel="noopener noreferrer">Ödeme İşlemleri <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              </ul>
+            </li>
+            <li class="disclosure" data-disclosure>
+              <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-sinav" id="btn-sinav">SINAVLAR <span aria-hidden="true">▾</span></button>
+              <ul class="disclosure-panel" id="menu-sinav" data-disclosure-panel hidden>
+                <li><a href="../sinav-takvimi/#takvim-yks">YKS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-kpss">KPSS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-ales">ALES</a></li>
+                <li><a href="../sinav-takvimi/#takvim-yds">YDS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-dgs">DGS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-yokdil">YÖKDİL</a></li>
+                <li><a href="../sinav-takvimi/#takvim-ekpss">EKPSS</a></li>
+                <li><a href="../sinav-takvimi/">Sınav Takvimi</a></li>
+              </ul>
+            </li>
+            <li><a href="../duyurular/">DUYURULAR</a></li>
+            <li><a href="../iletisim/">İLETİŞİM</a></li>
+          </ul>
+        </nav>
+        <div class="araclar">
+          <div class="dil">
+            <button type="button" class="dil-btn" id="dil-btn" aria-expanded="false" aria-controls="dil-listesi"><span class="sr-only">Dil: </span>Türkçe</button>
+            <ul id="dil-listesi" hidden>
+              <li><span aria-current="true">Türkçe</span></li>
+              <li><span class="dil-yok" lang="en">English (prototipte yok)</span></li>
+              <li><span class="dil-yok" lang="ar" dir="rtl">العربية (prototipte yok)</span></li>
+            </ul>
+            <p id="dil-durum" class="dil-durum" role="status"></p>
+          </div>
+          <div style="position:relative">
+            <button type="button" class="ikon-btn" id="ara-btn" aria-expanded="false" aria-controls="ara-panel" aria-label="Arama">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 l5 5" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <div id="ara-panel" class="arama-panel" hidden>
+              <form id="arama-form" class="arama" role="search" action="../anasayfa/" method="get">
+                <div>
+                  <label for="arama">Sitede ara</label>
+                  <input id="arama" name="q" type="search" autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-turuncu">Ara</button>
+                <p id="arama-durum" class="arama-durum" role="status" tabindex="-1" hidden></p>
+              </form>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button type="button" class="ikon-btn" id="uygulama-btn" aria-expanded="false" aria-controls="uygulama-panel" aria-label="Uygulamalar">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="12" cy="6" r="2" fill="currentColor"/><circle cx="18" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="12" r="2" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="12" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg>
+            </button>
+            <div id="uygulama-panel" class="uygulama-panel" hidden>
+              <ul>
+                <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">AİS <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">GİS <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              </ul>
+            </div>
+          </div>
+          <a class="btn btn-takvim" href="../sinav-takvimi/">Sınav Takvimi</a>
+        </div>
+      </div>
+    </header>
+    <main id="icerik">
+      <div class="prototip">
+        <p class="wrap">Tarihler örnektir. Resmi takvim için osym.gov.tr kullanılmalıdır.</p>
+      </div>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Konum">
+          <ol>
+            <li><a href="../anasayfa/">Ana Sayfa</a></li>
+            <li><a href="index.html" aria-current="page">Sınav Takvimi</a></li>
+          </ol>
+        </nav>
+        <h1>Sınav Takvimi</h1>
+
+        <div class="filtre-satir">
+          <div class="alan">
+            <label for="yil-filtre">Yıl</label>
+            <select id="yil-filtre">
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+          <div class="alan">
+            <label for="tur-filtre">Sınav türü</label>
+            <select id="tur-filtre">
+              <option value="tumu" selected>Tümü</option>
+              <option value="yks">YKS</option>
+              <option value="kpss">KPSS</option>
+              <option value="ales">ALES</option>
+              <option value="yds">YDS</option>
+              <option value="dgs">DGS</option>
+              <option value="yokdil">YÖKDİL</option>
+              <option value="ekpss">EKPSS</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-cizgili" id="yazdir-btn">Yazdır</button>
+        </div>
+        <p id="filtre-durum" role="status">2026 takviminde 7 sınav listeleniyor.</p>
+
+        <div class="tablo-sarmal takvim-masaüstü" role="region" tabindex="0" aria-label="Sınav takvimi tablosu">
+          <table id="takvim-tablo">
+            <caption>Örnek 2026–2027 sınav takvimi. Resmi takvim değildir.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sınav</th>
+                <th scope="col">Başvuru</th>
+                <th scope="col">Sınav tarihi</th>
+                <th scope="col">Yıl</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="takvim-yks" data-tur="yks" data-yil="2026"><th scope="row" tabindex="-1">YKS</th><td>1–15 Şubat 2026</td><td>20 Haziran 2026</td><td>2026</td></tr>
+              <tr id="takvim-kpss" data-tur="kpss" data-yil="2026"><th scope="row" tabindex="-1">KPSS</th><td>1–20 Mart 2026</td><td>5 Temmuz 2026</td><td>2026</td></tr>
+              <tr id="takvim-ales" data-tur="ales" data-yil="2026"><th scope="row" tabindex="-1">ALES</th><td>1–12 Nisan 2026</td><td>10 Mayıs 2026</td><td>2026</td></tr>
+              <tr id="takvim-yds" data-tur="yds" data-yil="2026"><th scope="row" tabindex="-1">YDS</th><td>1–18 Nisan 2026</td><td>14 Haziran 2026</td><td>2026</td></tr>
+              <tr id="takvim-dgs" data-tur="dgs" data-yil="2026"><th scope="row" tabindex="-1">DGS</th><td>1–15 Mayıs 2026</td><td>12 Temmuz 2026</td><td>2026</td></tr>
+              <tr id="takvim-yokdil" data-tur="yokdil" data-yil="2026"><th scope="row" tabindex="-1">YÖKDİL</th><td>1–10 Mart 2026</td><td>26 Nisan 2026</td><td>2026</td></tr>
+              <tr id="takvim-ekpss" data-tur="ekpss" data-yil="2026"><th scope="row" tabindex="-1">EKPSS</th><td>1–20 Nisan 2026</td><td>24 Mayıs 2026</td><td>2026</td></tr>
+              <tr id="takvim-yks-2027" data-tur="yks" data-yil="2027"><th scope="row" tabindex="-1">YKS</th><td>1–15 Şubat 2027</td><td>19 Haziran 2027</td><td>2027</td></tr>
+              <tr id="takvim-ekpss-2027" data-tur="ekpss" data-yil="2027"><th scope="row" tabindex="-1">EKPSS</th><td>1–20 Nisan 2027</td><td>23 Mayıs 2027</td><td>2027</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="takvim-kartlar" id="takvim-kartlar" aria-label="Sınav takvimi kart görünümü"></div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-ust">
+          <div>
+            <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">İletişim</h2>
+            <address style="font-style:normal">
+              Üniversiteler Mahallesi İhsan Doğramacı Bulvarı No:4D<br>
+              06800 Bilkent Çankaya/ANKARA
+            </address>
+            <p>Telefon: <a href="tel:4446796">444 6796</a></p>
+          </div>
+          <div>
+            <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">Sosyal medya</h2>
+            <ul class="sosyal">
+              <li><a href="https://twitter.com/osym" rel="noopener noreferrer">ÖSYM X (Twitter) hesabı <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://www.youtube.com/osym" rel="noopener noreferrer">ÖSYM YouTube kanalı <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://www.instagram.com/osymkurumsal" rel="noopener noreferrer">ÖSYM Instagram hesabı <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">Sayfalar</h2>
+            <ul>
+              <li><a href="../anasayfa/">Ana Sayfa</a></li>
+              <li><a href="../duyurular/">Duyurular</a></li>
+              <li><a href="../sinav-takvimi/">Sınav Takvimi</a></li>
+              <li><a href="../iletisim/">İletişim</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-uyari">Bu sayfa ders projesi için hazırlanmış bir prototiptir, resmî ÖSYM sitesi değildir.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="../erisilebilirlik/chrome.js"></script>
+  <script src="../erisilebilirlik/erisilebilirlik.js"></script>
+  <script>
+    (function () {
+      var yil = document.getElementById("yil-filtre");
+      var tur = document.getElementById("tur-filtre");
+      var durum = document.getElementById("filtre-durum");
+      var satirlar = Array.prototype.slice.call(document.querySelectorAll("#takvim-tablo tbody tr"));
+      var kartlar = document.getElementById("takvim-kartlar");
+
+      function filtrele() {
+        var say = 0;
+        satirlar.forEach(function (tr) {
+          var okYil = tr.getAttribute("data-yil") === yil.value;
+          var okTur = tur.value === "tumu" || tr.getAttribute("data-tur") === tur.value;
+          var goster = okYil && okTur;
+          tr.hidden = !goster;
+          if (goster) say += 1;
+        });
+        durum.textContent = yil.value + " takviminde " + say + " sınav listeleniyor.";
+        kartlariKur();
+      }
+
+      function kartlariKur() {
+        kartlar.replaceChildren();
+        satirlar.forEach(function (tr) {
+          if (tr.hidden) return;
+          var kart = document.createElement("article");
+          kart.className = "takvim-kart";
+          kart.id = tr.id + "-kart";
+          var h = document.createElement("h3");
+          h.textContent = tr.querySelector("th").textContent;
+          var p1 = document.createElement("p");
+          p1.textContent = "Başvuru: " + tr.children[1].textContent;
+          var p2 = document.createElement("p");
+          p2.textContent = "Sınav tarihi: " + tr.children[2].textContent;
+          kart.append(h, p1, p2);
+          kartlar.appendChild(kart);
+        });
+      }
+
+      yil.addEventListener("change", filtrele);
+      tur.addEventListener("change", filtrele);
+      document.getElementById("yazdir-btn").addEventListener("click", function () { window.print(); });
+
+      function hashOdak() {
+        var id = (location.hash || "").replace(/^#/, "");
+        if (!id) return;
+        var tr = document.getElementById(id);
+        if (!tr) return;
+        var hedefYil = tr.getAttribute("data-yil");
+        var hedefTur = tr.getAttribute("data-tur");
+        if (hedefYil) yil.value = hedefYil;
+        tur.value = "tumu";
+        filtrele();
+        satirlar.forEach(function (s) { s.classList.remove("satir-vurgu"); });
+        tr.classList.add("satir-vurgu");
+        var th = tr.querySelector("th");
+        if (th) { th.tabIndex = -1; th.focus(); }
+        tr.scrollIntoView({ block: "center" });
+      }
+
+      window.addEventListener("hashchange", hashOdak);
+      filtrele();
+      hashOdak();
+    })();
+  </script>
+</body>
+</html>

@@ -385,35 +385,7 @@
   hesapla();
   uygula();
 
-  var menuBtn = document.getElementById("menu-btn");
-  var menu = document.getElementById("ana-menu");
-  if (menuBtn && menu) {
-    menuBtn.addEventListener("click", function () {
-      var acik = menu.classList.toggle("acik");
-      menuBtn.setAttribute("aria-expanded", acik ? "true" : "false");
-    });
-    /* WCAG 2.1.1: dar ekranda açılan menü Esc ile kapanır, odak düğmeye döner. */
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || !menu.classList.contains("acik")) return;
-      if (panel && !panel.hidden) return;
-      var dilListe = document.getElementById("dil-listesi");
-      if (dilListe && !dilListe.hidden) return;
-      menu.classList.remove("acik");
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.focus();
-    });
-  }
-
-  var aramaForm = document.getElementById("arama-form");
-  if (aramaForm) {
-    aramaForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var kutu = document.getElementById("arama-durum");
-      kutu.hidden = false;
-      kutu.textContent = "Arama bu prototipte sonuç üretmez. Duyurular ve sınav takvimi ana sayfada listelenir.";
-      kutu.focus();
-    });
-  }
+/* Menü, dil, arama: erisilebilirlik/chrome.js */
 
   /* WCAG 2.2.2: ses kendiliğinden başlamaz; duraklat ve durdur her zaman vardır. */
   var sesNesli = 0;
@@ -523,37 +495,5 @@
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
     window.speechSynthesis.addEventListener("voiceschanged", function () {});
   }
-
-  /* WCAG 2.5.3 ve 4.1.2: dil düğmesinin görünen adı erişilebilir adın içindedir. Menü rolü yok. */
-  var dilBtn = document.getElementById("dil-btn");
-  var dilListe = document.getElementById("dil-listesi");
-  var dilDurum = document.getElementById("dil-durum");
-  function dilKapat(odak) {
-    if (!dilListe || dilListe.hidden) return;
-    dilListe.hidden = true;
-    dilBtn.setAttribute("aria-expanded", "false");
-    if (odak) dilBtn.focus();
-  }
-  if (dilBtn && dilListe) {
-    dilBtn.addEventListener("click", function () {
-      var acik = dilListe.hidden;
-      dilListe.hidden = !acik;
-      dilBtn.setAttribute("aria-expanded", acik ? "true" : "false");
-    });
-    dilListe.addEventListener("click", function (e) {
-      var bag = e.target.closest("a");
-      if (!bag) return;
-      e.preventDefault();
-      if (dilDurum) dilDurum.textContent = "Bu prototipte yalnızca Türkçe sürüm vardır.";
-      dilKapat(true);
-    });
-    document.addEventListener("click", function (e) {
-      if (!dilBtn.contains(e.target) && !dilListe.contains(e.target)) dilKapat(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || dilListe.hidden) return;
-      if (panel && !panel.hidden) return;
-      dilKapat(true);
-    });
-  }
 })();
+
