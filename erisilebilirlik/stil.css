@@ -232,9 +232,10 @@ a:hover { text-decoration-thickness: 3px; }
   color: var(--header-metin);
   text-decoration: none;
   font-weight: 800;
-  min-height: 2.75rem;
+  min-height: 44px;
+  min-width: 44px;
 }
-.logo img { width: 3rem; height: 3rem; object-fit: contain; }
+.logo img { width: 56px; height: 56px; object-fit: contain; }
 /* .logo-yazi kaldırıldı — görselde ÖSYM var */
 .prototip-etiket {
   display: inline-block;
@@ -1013,7 +1014,7 @@ html[data-koyu="1"] .ais-sayfalama button:disabled {
   border-color: #6a6a8a;
 }
 .ais-app-marka img { width: 48px; height: 48px; }
-.logo img { width: 48px; height: 48px; }
+.logo img { width: 56px; height: 56px; }
 
 /* Orijinal ÖSYM’ye yakın duyuru kartları */
 .duyuru-arac {
