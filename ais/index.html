@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÖSYM prototipi | Aday İşlemleri Sistemi</title>
+  <link rel="stylesheet" href="../erisilebilirlik/stil.css">
+  <link rel="stylesheet" href="../erisilebilirlik/erisilebilirlik.css">
+</head>
+<body>
+  <div id="sayfa">
+<a class="skip" href="#icerik">Ana içeriğe geç</a>
+    <nav class="ust-serit" aria-label="Hızlı bağlantılar">
+      <div class="wrap">
+        <p class="ust-serit-sol" style="margin:0"><a href="tel:4446796">444 OSYM (6796)</a></p>
+        <ul class="ust-serit-sag">
+          <li><a href="../kapsam-disi/?sayfa=Eşdeğerlikler">Eşdeğerlikler</a></li>
+          <li><a href="../kapsam-disi/?sayfa=Dilekçe Hakkında">Dilekçe Hakkında</a></li>
+          <li><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">Şifremi Unuttum <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç Belgesi Doğrulama <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+          <li><a href="../kapsam-disi/?sayfa=Yasaklı ve İzinli Belgeler">Yasaklı ve İzinli Belgeler</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header class="site-header">
+      <div class="ust">
+        <a class="logo" href="../anasayfa/">
+          <img src="../gorseller/osym-logo.png" width="48" height="48" alt="ÖSYM ana sayfa">
+          <span class="prototip-etiket">Prototip</span>
+        </a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <nav id="ana-menu" class="ana-nav" aria-label="Ana menü">
+          <ul>
+            <li class="disclosure" data-disclosure>
+              <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-kurumsal" id="btn-kurumsal">KURUMSAL <span aria-hidden="true">▾</span></button>
+              <div class="disclosure-panel" id="menu-kurumsal" data-disclosure-panel hidden>
+                <ul>
+                <li><a href="../kapsam-disi/?sayfa=Hakkımızda">Hakkımızda</a></li>
+                <li><a href="../kapsam-disi/?sayfa=Mevzuat">Mevzuat</a></li>
+                <li><a href="../iletisim/">İletişim</a></li>
+                              </ul>
+                <p class="kapsam-not">↗ işaretli sayfalar ÖSYM resmî sitesinde açılır; prototipte bulunmayan bazı sayfalar ise bir bilgi sayfası açar.</p>
+              </div>
+            </li>
+            <li class="disclosure" data-disclosure>
+              <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-eislem" id="btn-eislem">E-İŞLEMLER <span aria-hidden="true">▾</span></button>
+              <div class="disclosure-panel" id="menu-eislem" data-disclosure-panel hidden>
+                <ul>
+                <li><a href="index.html" aria-current="page">Aday İşlemleri (AİS)</a></li>
+                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">Görevli İşlemleri (GİS) <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://sanalpos.osym.gov.tr" rel="noopener noreferrer">Ödeme İşlemleri <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                              </ul>
+                <p class="kapsam-not">↗ işaretli sayfalar ÖSYM resmî sitesinde açılır; prototipte bulunmayan bazı sayfalar ise bir bilgi sayfası açar.</p>
+              </div>
+            </li>
+            <li class="disclosure" data-disclosure>
+              <button type="button" class="disclosure-btn" data-disclosure-btn aria-expanded="false" aria-controls="menu-sinav" id="btn-sinav">SINAVLAR <span aria-hidden="true">▾</span></button>
+              <div class="disclosure-panel" id="menu-sinav" data-disclosure-panel hidden>
+                <ul>
+                <li><a href="../sinav-takvimi/#takvim-yks">YKS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-kpss">KPSS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-ales">ALES</a></li>
+                <li><a href="../sinav-takvimi/#takvim-yds">YDS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-dgs">DGS</a></li>
+                <li><a href="../sinav-takvimi/#takvim-yokdil">YÖKDİL</a></li>
+                <li><a href="../sinav-takvimi/#takvim-ekpss">EKPSS</a></li>
+                <li><a href="../sinav-takvimi/">Sınav Takvimi</a></li>
+                              </ul>
+                <p class="kapsam-not">Bu menüdeki sınav bağlantıları ve Sınav Takvimi bu erişilebilirlik incelemesinin kapsamı dışındadır.</p>
+              </div>
+            </li>
+            <li><a href="../duyurular/">DUYURULAR</a></li>
+            <li><a href="../iletisim/">İLETİŞİM</a></li>
+          </ul>
+        </nav>
+        <div class="araclar">
+          <div class="dil">
+            <button type="button" class="dil-btn" id="dil-btn" aria-expanded="false" aria-controls="dil-listesi"><span class="sr-only">Dil: </span>Türkçe</button>
+            <ul id="dil-listesi" hidden>
+              <li><span aria-current="true">Türkçe</span></li>
+              <li><span class="dil-yok" lang="en">English (prototipte yok)</span></li>
+              <li><span class="dil-yok" lang="ar" dir="rtl">العربية (prototipte yok)</span></li>
+            </ul>
+            <p id="dil-durum" class="dil-durum" role="status"></p>
+          </div>
+          <div style="position:relative">
+            <button type="button" class="ikon-btn" id="ara-btn" aria-expanded="false" aria-controls="ara-panel" aria-label="Arama">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 l5 5" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <div id="ara-panel" class="arama-panel" hidden>
+              <form id="arama-form" class="arama" role="search" action="../anasayfa/" method="get">
+                <div>
+                  <label for="arama">Sitede ara</label>
+                  <input id="arama" name="q" type="search" autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-turuncu">Ara</button>
+                <p id="arama-durum" class="arama-durum" role="status" tabindex="-1" hidden></p>
+              </form>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button type="button" class="ikon-btn" id="uygulama-btn" aria-expanded="false" aria-controls="uygulama-panel" aria-label="Uygulamalar">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="12" cy="6" r="2" fill="currentColor"/><circle cx="18" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="12" r="2" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="12" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg>
+            </button>
+            <div id="uygulama-panel" class="uygulama-panel" hidden>
+              <ul>
+                <li><a href="index.html" aria-current="page">AİS</a></li>
+                <li><a href="https://gis.osym.gov.tr" rel="noopener noreferrer">GİS <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+                <li><a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">Sonuç <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              </ul>
+            </div>
+          </div>
+          <a class="btn btn-takvim" href="../sinav-takvimi/">Sınav Takvimi</a>
+        </div>
+      </div>
+    </header>
+    <main id="icerik">
+      <!-- A11, A12: skip + main -->
+      <div class="prototip">
+        <p class="wrap">Bu sayfa Dijital Erişilebilirlik dersi için hazırlanmış bir AİS prototipidir. Resmi ÖSYM AİS’i değildir; giriş ve ödeme yapılmaz.</p>
+      </div>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Konum">
+          <ol>
+            <li><a href="../anasayfa/">Ana Sayfa</a></li>
+            <li><a href="index.html" aria-current="page">Aday İşlemleri</a></li>
+          </ol>
+        </nav>
+        <!-- A10: tek h1, sıralı başlık -->
+        <h1>Aday İşlemleri Sistemi</h1>
+
+        <div class="dikkat" role="region" aria-labelledby="guvenlik-baslik">
+          <h2 id="guvenlik-baslik" style="font-size:1.05rem;margin:0 0 0.4rem">Aday girişi</h2>
+          <p>Aday girişi güvenlik nedeniyle bu prototipe alınmamıştır. Giriş için ÖSYM resmî AİS’i kullanın.</p>
+          <p><a href="https://ais.osym.gov.tr" rel="noopener noreferrer">ais.osym.gov.tr <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(resmî sitede açılır)</span></a></p>
+        </div>
+
+        <section aria-labelledby="basvuru-baslik" style="margin-top:1.5rem">
+          <h2 id="basvuru-baslik">Başvurusu devam eden sınavlar</h2>
+          <!-- A13, A14: tablo-sarmal ile %200’de kesilmesin; 320px taşma yok (WCAG 1.4.10) -->
+          <div class="tablo-sarmal" role="region" tabindex="0" aria-label="Başvurusu devam eden sınavlar tablosu">
+            <table>
+              <caption>Örnek başvurusu devam eden sınavlar</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Sınav adı</th>
+                  <th scope="col">Başvuru tarihleri</th>
+                  <th scope="col">İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">2027-YKS</th>
+                <td>01.01.2027 – 20.02.2027</td>
+                <td>
+                  <!-- A1, A9: gerçek button; aria-expanded; erişilebilir ad sınavı içerir (WCAG 2.1.1, 2.4.4, 4.1.2) -->
+                  <!-- A3: kontrast ≥ 4,5:1 (btn-lacivert) -->
+                  <button type="button" class="btn btn-lacivert detay-btn" data-detay="yks" aria-expanded="false" aria-controls="detay-yks" id="btn-yks" aria-label="2027-YKS detayı">
+                    Detay
+                  </button>
+                </td>
+              </tr>
+              <tr id="detay-yks" hidden>
+                <td colspan="3"><p class="detay-panel">Başvuru devam ediyor. Tercih dönemi sonra açılacaktır.</p></td>
+              </tr>
+              <tr>
+                <th scope="row">2027-ALES/1</th>
+                <td>10.02.2027 – 28.02.2027</td>
+                <td>
+                  <!-- A1, A9: gerçek button; aria-expanded; erişilebilir ad sınavı içerir (WCAG 2.1.1, 2.4.4, 4.1.2) -->
+                  <!-- A3: kontrast ≥ 4,5:1 (btn-lacivert) -->
+                  <button type="button" class="btn btn-lacivert detay-btn" data-detay="ales" aria-expanded="false" aria-controls="detay-ales" id="btn-ales" aria-label="2027-ALES/1 detayı">
+                    Detay
+                  </button>
+                </td>
+              </tr>
+              <tr id="detay-ales" hidden>
+                <td colspan="3"><p class="detay-panel">Başvuru devam ediyor. Sınav ücreti ödeme ekranı AİS’tedir.</p></td>
+              </tr>
+              <tr>
+                <th scope="row">e-YDS 2027/1</th>
+                <td>05.03.2027 – 15.03.2027</td>
+                <td>
+                  <!-- A1, A9: gerçek button; aria-expanded; erişilebilir ad sınavı içerir (WCAG 2.1.1, 2.4.4, 4.1.2) -->
+                  <!-- A3: kontrast ≥ 4,5:1 (btn-lacivert) -->
+                  <button type="button" class="btn btn-lacivert detay-btn" data-detay="eyds" aria-expanded="false" aria-controls="detay-eyds" id="btn-eyds" aria-label="e-YDS 2027/1 detayı">
+                    Detay
+                  </button>
+                </td>
+              </tr>
+              <tr id="detay-eyds" hidden>
+                <td colspan="3"><p class="detay-panel">Elektronik sınav oturumu seçimi zorunludur.</p></td>
+              </tr>
+              <tr>
+                <th scope="row">2027-KPSS Lisans</th>
+                <td>01.04.2027 – 30.04.2027</td>
+                <td>
+                  <!-- A1, A9: gerçek button; aria-expanded; erişilebilir ad sınavı içerir (WCAG 2.1.1, 2.4.4, 4.1.2) -->
+                  <!-- A3: kontrast ≥ 4,5:1 (btn-lacivert) -->
+                  <button type="button" class="btn btn-lacivert detay-btn" data-detay="kpss" aria-expanded="false" aria-controls="detay-kpss" id="btn-kpss" aria-label="2027-KPSS Lisans detayı">
+                    Detay
+                  </button>
+                </td>
+              </tr>
+              <tr id="detay-kpss" hidden>
+                <td colspan="3"><p class="detay-panel">Lisans düzeyinde genel yetenek ve genel kültür oturumları.</p></td>
+              </tr>
+              <tr>
+                <th scope="row">2027-EKPSS</th>
+                <td>15.04.2027 – 10.05.2027</td>
+                <td>
+                  <!-- A1, A9: gerçek button; aria-expanded; erişilebilir ad sınavı içerir (WCAG 2.1.1, 2.4.4, 4.1.2) -->
+                  <!-- A3: kontrast ≥ 4,5:1 (btn-lacivert) -->
+                  <button type="button" class="btn btn-lacivert detay-btn" data-detay="ekpss" aria-expanded="false" aria-controls="detay-ekpss" id="btn-ekpss" aria-label="2027-EKPSS detayı">
+                    Detay
+                  </button>
+                </td>
+              </tr>
+              <tr id="detay-ekpss" hidden>
+                <td colspan="3"><p class="detay-panel">Engelli aday düzenleme talepleri başvuru sırasında alınır.</p></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p style="margin-top:1.5rem"><a href="yu-no-talep/">Yabancı uyruklu adaylar için YU No Talep Formu</a></p>
+      </div>
+    </main>
+<footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-ust">
+          <div>
+            <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">İletişim</h2>
+            <address style="font-style:normal">
+              Üniversiteler Mahallesi İhsan Doğramacı Bulvarı No:4D<br>
+              06800 Bilkent Çankaya/ANKARA
+            </address>
+            <p>Telefon: <a href="tel:4446796">444 6796</a></p>
+          </div>
+          <div>
+            <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">Sosyal medya</h2>
+            <ul class="sosyal">
+              <li><a href="https://twitter.com/osym" rel="noopener noreferrer">ÖSYM X (Twitter) hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://www.youtube.com/osym" rel="noopener noreferrer">ÖSYM YouTube kanalı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://www.instagram.com/osymkurumsal" rel="noopener noreferrer">ÖSYM Instagram hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">Sayfalar</h2>
+            <ul>
+              <li><a href="../anasayfa/">Ana Sayfa</a></li>
+              <li><a href="../duyurular/">Duyurular</a></li>
+              <li><a href="index.html" aria-current="page">Aday İşlemleri</a></li>
+              <li><a href="../sinav-takvimi/">Sınav Takvimi</a></li>
+              <li><a href="../iletisim/">İletişim</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-uyari">Bu sayfa ders projesi için hazırlanmış bir prototiptir, resmî ÖSYM sitesi değildir.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="../erisilebilirlik/chrome.js"></script>
+  <script src="../erisilebilirlik/erisilebilirlik.js"></script>
+  <script>
+    (function () {
+      // A1: aria-expanded ile satır altı bilgi (WCAG 2.1.1, 4.1.2)
+      document.querySelectorAll(".detay-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var panel = document.getElementById(btn.getAttribute("aria-controls"));
+          var acik = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", acik ? "false" : "true");
+          if (panel) panel.hidden = acik;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

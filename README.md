@@ -13,6 +13,8 @@
 | Sınav Takvimi | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/sinav-takvimi/ |
 | İletişim | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/iletisim/ |
 | Kapsam dışı | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/kapsam-disi/ |
+| Aday İşlemleri (AİS) | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/ais/ |
+| YU No Talep | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/ais/yu-no-talep/ |
 
 Kök adres (`/`) ana sayfaya yönlendirir.
 
@@ -23,6 +25,7 @@ Dört sayfa ortak üst şerit, ana menü (KURUMSAL / E-İŞLEMLER / SINAVLAR aç
 - **Ana sayfa:** Durmuş duyuru hero’su, hızlı erişim kartları, sınavlar (EKPSS dahil), e-Sınav sekmeleri, son 3 sınav / duyuru özeti
 - **Duyurular:** Ortak chrome + breadcrumb
 - **Sınav Takvimi:** caption/`scope`’lu tablo, EKPSS satırı, yıl/tür süzgeci, hash odak, 320 px kart görünümü, yazdır
+- **AİS:** başvuru tablosu + güvenlik kutusu; YU No Talep formu
 - **İletişim:** erişilebilir form (etiket, hata özeti, `autocomplete`), konum, CİMER
 
 ## Erişilebilirlik menüsü
@@ -41,6 +44,8 @@ osym-erisilebilirlik-analizi-prototip/
 ├── sinav-takvimi/index.html
 ├── iletisim/index.html
 ├── kapsam-disi/index.html
+├── ais/index.html
+├── ais/yu-no-talep/index.html
 ├── gorseller/
 │   ├── osym-logo.png
 │   └── yerleske.jpg

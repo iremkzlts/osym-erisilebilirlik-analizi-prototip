@@ -775,3 +775,7 @@ html[data-koyu="1"] .kapsam-not {
   margin: 0.75rem auto 0;
 }
 .kart-ust .ikon { display: none; }
+/* AİS detay satırı */
+.detay-panel { margin: 0.35rem 0; }
+.ozet-liste a.duyuru-grup, .ozet-liste #duyuru-sonuc > a, .ozet-liste #duyuru-ais > a { display:flex; flex-direction:column; align-items:flex-start; gap:0.45rem; }
+.ozet-liste a .tarih-rozet { margin-right: 0.35rem; }
