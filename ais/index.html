@@ -422,18 +422,23 @@
       function satirlar() {
         return Array.prototype.slice.call(document.querySelectorAll("#ais-tbody > tr[data-ad]"));
       }
-      function eslesen() {
-        var q = (ara.value || "").trim().toLowerCase();
+      /* Süzmeden önceki havuz: işlem tipi (ara yok) */
+      function tipSatirlari() {
         var guncelMi = tip.selectedIndex === 0;
         return satirlar().filter(function (tr) {
-          var g = tr.getAttribute("data-guncel") === "1";
-          if (guncelMi && !g) return false;
+          return !guncelMi || tr.getAttribute("data-guncel") === "1";
+        });
+      }
+      function eslesen() {
+        var q = (ara.value || "").trim().toLowerCase();
+        return tipSatirlari().filter(function (tr) {
           if (!q) return true;
           return (tr.getAttribute("data-ad") || "").toLowerCase().indexOf(q) !== -1;
         });
       }
       function uygulaTablo() {
         var hepsi = eslesen();
+        var toplamOnce = tipSatirlari().length;
         var limit = parseInt(kayit.value, 10) || 10;
         var toplamSayfa = Math.max(1, Math.ceil(hepsi.length / limit) || 1);
         if (sayfaNo > toplamSayfa) sayfaNo = toplamSayfa;
@@ -445,9 +450,9 @@
         gorunen.forEach(function (tr) { tr.hidden = false; });
         bos.hidden = hepsi.length !== 0;
         var goster = gorunen.length;
-        /* WCAG 4.1.3: durum cümlesi ek bağlam istemez */
+        /* WCAG 4.1.3: toplam = süzmeden önceki satır sayısı */
         ozet.textContent = hepsi.length
-          ? ("Toplam " + hepsi.length + " kayıttan " + goster + " kayıt listeleniyor.")
+          ? ("Toplam " + toplamOnce + " kayıttan " + goster + " kayıt listeleniyor.")
           : "Aramanızla eşleşen işlem bulunamadı.";
         var pasifIlk = sayfaNo <= 1;
         var pasifSon = sayfaNo >= toplamSayfa || hepsi.length === 0;

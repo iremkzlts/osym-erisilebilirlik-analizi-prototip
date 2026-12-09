@@ -110,9 +110,10 @@
 .erisim-not, .erisim-kisayol, .erisim-durum { margin: 0.25rem 0 0; color: #1A1A4E; }
 .erisim-durum { font-weight: 700; min-height: 1.3em; }
 .grup { display: grid; gap: 0.45rem; }
-.izgara { display: grid; grid-template-columns: 1fr; gap: 0.45rem; }
+/* Yalnız erişilebilirlik paneli; .sinav-izgara / sayfa .izgara ezilmesin */
+.erisim-icerik .izgara { display: grid; grid-template-columns: 1fr; gap: 0.45rem; }
 @container (min-width: 340px) {
-  .izgara { grid-template-columns: 1fr 1fr; }
+  .erisim-icerik .izgara { grid-template-columns: 1fr 1fr; }
 }
 .durum-metin { margin-left: auto; font-weight: 700; }
 .kademe { display: flex; gap: 3px; flex-basis: 100%; }
