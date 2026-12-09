@@ -12,6 +12,7 @@
 | Duyurular | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/duyurular/ |
 | Sınav Takvimi | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/sinav-takvimi/ |
 | İletişim | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/iletisim/ |
+| Kapsam dışı | https://iremkzlts.github.io/osym-erisilebilirlik-analizi-prototip/kapsam-disi/ |
 
 Kök adres (`/`) ana sayfaya yönlendirir.
 
@@ -20,7 +21,7 @@ Kök adres (`/`) ana sayfaya yönlendirir.
 Dört sayfa ortak üst şerit, ana menü (KURUMSAL / E-İŞLEMLER / SINAVLAR açılır menüleri, DUYURULAR, İLETİŞİM) ve alt bilgiyi paylaşır. Menü bağlantıları sayfa içi çapa değil, göreli sayfa yollarıdır (`../duyurular/` gibi).
 
 - **Ana sayfa:** Durmuş duyuru hero’su, hızlı erişim kartları, sınavlar (EKPSS dahil), e-Sınav sekmeleri, son 3 sınav / duyuru özeti
-- **Duyurular:** Elif Uyar’ın erişilebilir Duyurular prototipinden uyarlanmıştır; ortak chrome + breadcrumb
+- **Duyurular:** Ortak chrome + breadcrumb
 - **Sınav Takvimi:** caption/`scope`’lu tablo, EKPSS satırı, yıl/tür süzgeci, hash odak, 320 px kart görünümü, yazdır
 - **İletişim:** erişilebilir form (etiket, hata özeti, `autocomplete`), konum, CİMER
 
@@ -39,6 +40,7 @@ osym-erisilebilirlik-analizi-prototip/
 ├── duyurular/index.html
 ├── sinav-takvimi/index.html
 ├── iletisim/index.html
+├── kapsam-disi/index.html
 ├── gorseller/
 │   ├── osym-logo.png
 │   └── yerleske.jpg
