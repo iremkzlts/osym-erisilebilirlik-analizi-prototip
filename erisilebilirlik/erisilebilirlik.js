@@ -184,7 +184,7 @@
   var profilTanim = [
     ["nobet", "Nöbet Güvenli Profil", "Animasyonu durdurur, otomatik slaytı keser ve doygunluğu azaltır."],
     ["kisitli", "Kısıtlı Görme Profili", "Metin boyutunu bir kademe büyütür, kontrastı ve odak çizgisini güçlendirir."],
-    ["gorme", "Görme Engelli Profili", "Ekran okuyucunun yerini tutmaz. NVDA, VoiceOver veya sayfadaki Sesli okuma düğmelerini kullanın."],
+    ["gorme", "Görme Engelli Profili", "Ekran okuyucunun yerini tutmaz. NVDA, VoiceOver veya bu menüdeki Sesli okuma bölümünü kullanın."],
     ["disleksi", "Disleksi Profili", "Harf ve satır aralığını açar, metni sola hizalar, okuma kılavuzunu açar."],
     ["yasli", "Yaşlılık Profili", "Metni ve satır aralığını büyütür, imleci büyütür, bağlantıları vurgular."],
     ["dehb", "DEHB/Odak Profili", "Animasyonu durdurur ve okuma maskesini açar."]
