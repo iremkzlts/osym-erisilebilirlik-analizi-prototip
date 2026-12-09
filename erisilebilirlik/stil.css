@@ -531,8 +531,12 @@ html[data-koyu="1"] .hizli-kart span { color: #ffd56a; }
 
 .slayt-kutu, .kart, .kutu, .form-kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 1rem; }
 .izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.8rem; }
+/* WCAG 1.4.10: sınav kartları 3 / 2 / 1 sütun */
 .sinav-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 900px) {
+@media (max-width: 959px) {
+  .sinav-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
   .sinav-izgara { grid-template-columns: 1fr; }
 }
 .kart p, .kutu p { margin: 0.35rem 0 0; }
@@ -634,11 +638,17 @@ html[data-koyu="1"] .tarih-rozet { background: #2a3a6a; color: #f4f4ff; }
   margin: 1rem 0;
 }
 .filtre-satir .alan { min-width: min(100%, 12rem); }
+/* WCAG 1.4.10 / 1.3.1: ≥640 tablo; <640 kart; display:none ile çift okuma yok */
 .takvim-kartlar {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  display: none;
+  grid-template-columns: 1fr;
   gap: 0.85rem;
   margin: 0 0 1.25rem;
+}
+.takvim-masaüstü { display: block; }
+@media (max-width: 639px) {
+  .takvim-masaüstü { display: none; }
+  .takvim-kartlar { display: grid; }
 }
 .takvim-kart {
   border: 1px solid var(--cizgi);
@@ -734,11 +744,10 @@ html[data-koyu="1"] .tarih-rozet { background: #2a3a6a; color: #f4f4ff; }
   #sayfa { padding-bottom: 6rem; }
   .yukari-btn { right: 3.6rem; bottom: 3.6rem; }
 }
-/* %400 yakınlaştırmada da kart görünümü */
+/* WCAG 1.4.10: dar / %400 yakınlaştırma — taşmayı kes */
 @media (max-width: 320px), (max-height: 320px) {
-  .takvim-masaüstü { display: none; }
-  .takvim-kartlar { display: grid; }
   .ust-serit .wrap, .ust { width: calc(100% - 1rem); }
+  .ais-uygulama, .ais-kutu, .ais-sekme-liste, .ais-tablo { max-width: 100%; }
 }
 
 /* Dış bağlantı oku + kapsam notları (WCAG 1.4.3) */
@@ -1158,4 +1167,73 @@ html[data-koyu="1"] #takvim-tablo thead th {
   .duyuru-kart { grid-template-columns: 1fr auto; }
   .duyuru-tarih { grid-column: 1 / -1; }
   .iletisim-duzen { grid-template-columns: 1fr; }
+}
+
+/* WCAG 1.4.10: AİS işlem takvimi <640px kart satırları */
+.ais-takvim-masaüstü { max-width: 100%; }
+@media (max-width: 639px) {
+  .ais-takvim-masaüstü { overflow-x: visible; }
+  .ais-tablo thead { display: none; }
+  .ais-tablo, .ais-tablo tbody, .ais-tablo tr[data-ad], .ais-tablo th, .ais-tablo td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .ais-tablo tr[data-ad] {
+    margin: 0 0 0.75rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--cizgi);
+    border-radius: 10px;
+    background: var(--kart);
+  }
+  .ais-tablo tr[data-ad] th {
+    border: 0;
+    background: transparent;
+    padding: 0 0 0.45rem;
+    font-size: 1.05rem;
+    color: var(--lacivert);
+  }
+  .ais-tablo tr[data-ad] td {
+    border: 0;
+    border-top: 1px solid var(--cizgi);
+    padding: 0.4rem 0;
+  }
+  .ais-tablo tr[data-ad] td[data-label]:not([data-label=""])::before {
+    content: attr(data-label) " ";
+    font-weight: 700;
+    color: var(--dil-metin);
+  }
+  .ais-tablo tr.detay-satir td {
+    display: block;
+    border: 0;
+    padding: 0.35rem 0.85rem 0.75rem;
+  }
+  .ais-tablo tr.detay-satir {
+    display: block;
+    margin: -0.55rem 0 0.75rem;
+    border: 1px solid var(--cizgi);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    background: var(--kart);
+  }
+  .ais-tablo #ais-bos td { display: block; border: 0; }
+  /* WCAG 1.4.10: 320px yatay kaydırma olmasın */
+  .ais-uygulama, .ais-kutu, .ais-arac-cubugu, .ais-sekme-liste {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .ais-sekme { max-width: 100%; }
+}
+/* WCAG 1.4.10: AİS 320px’te sayfa yatay kaydırma istemesin */
+@media (max-width: 320px) {
+  .ais-uygulama {
+    overflow-x: hidden;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+  .ais-kutu, .ais-arac-cubugu, .ais-tablo-alt, .ais-sekme-satir {
+    max-width: 100%;
+    min-width: 0;
+  }
 }

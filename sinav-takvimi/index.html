@@ -152,10 +152,10 @@
         </div>
         <p id="filtre-durum" role="status">2026 takviminde 7 sınav listeleniyor.</p>
 
+        <!-- WCAG 1.4.10 / 1.3.1: <640px kart; ≥640px yalnızca tablo (çift okuma yok) -->
         <div class="takvim-kartlar" id="takvim-kartlar" aria-label="Sınav takvimi kart görünümü"></div>
 
-        <h2 id="tablo-baslik">Tablo görünümü</h2>
-        <div class="tablo-sarmal" role="region" tabindex="0" aria-labelledby="tablo-baslik">
+        <div class="tablo-sarmal takvim-masaüstü" role="region" tabindex="0" aria-label="Sınav takvimi tablosu">
           <table id="takvim-tablo">
             <caption>Örnek 2026–2027 sınav takvimi. Resmi takvim değildir.</caption>
             <thead>
@@ -195,9 +195,9 @@
           <div>
             <h2 style="font-size:1.05rem;margin:0 0 0.4rem;color:inherit">Sosyal medya</h2>
             <ul class="sosyal">
-              <li><a href="https://twitter.com/osym" rel="noopener noreferrer">ÖSYM X (Twitter) hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-              <li><a href="https://www.youtube.com/osym" rel="noopener noreferrer">ÖSYM YouTube kanalı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
-              <li><a href="https://www.instagram.com/osymkurumsal" rel="noopener noreferrer">ÖSYM Instagram hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span></a></li>
+              <li><a href="https://twitter.com/osym" rel="noopener noreferrer">ÖSYM X (Twitter) hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(dış sitede açılır)</span></a></li>
+              <li><a href="https://www.youtube.com/osym" rel="noopener noreferrer">ÖSYM YouTube kanalı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(dış sitede açılır)</span></a></li>
+              <li><a href="https://www.instagram.com/osymkurumsal" rel="noopener noreferrer">ÖSYM Instagram hesabı <span class="dis-ok" aria-hidden="true">↗</span> <span class="sr-only">(dış sitede açılır)</span></a></li>
             </ul>
           </div>
           <div>
@@ -240,25 +240,33 @@
         kartlariKur();
       }
 
+      /* WCAG 1.3.1: kısaltma + açık ad tek başlıkta; çift tekrar yok */
+      var tamAd = {
+        yks: "Yükseköğretim Kurumları Sınavı",
+        kpss: "Kamu Personel Seçme Sınavı",
+        ales: "Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı",
+        yds: "Yabancı Dil Bilgisi Seviye Tespit Sınavı",
+        dgs: "Dikey Geçiş Sınavı",
+        yokdil: "Yükseköğretim Kurumları Yabancı Dil Sınavı",
+        ekpss: "Engelli Kamu Personeli Seçme Sınavı"
+      };
       function kartlariKur() {
         kartlar.replaceChildren();
         satirlar.forEach(function (tr) {
           if (tr.hidden) return;
           var kod = tr.querySelector("th").textContent;
+          var tur = tr.getAttribute("data-tur") || "";
           var kart = document.createElement("article");
           kart.className = "takvim-kart";
           kart.id = tr.id + "-kart";
-          var kodEl = document.createElement("p");
-          kodEl.className = "takvim-kod";
-          kodEl.textContent = kod;
           var h = document.createElement("h2");
           h.className = "takvim-kart-baslik";
-          h.textContent = kod;
+          h.textContent = kod + " – " + (tamAd[tur] || kod);
           var p1 = document.createElement("p");
           p1.textContent = "Başvuru: " + tr.children[1].textContent;
           var p2 = document.createElement("p");
-          p2.innerHTML = '<span class="takvim-etiket">Sınav Tarihi:</span> ' + tr.children[2].textContent;
-          kart.append(kodEl, h, p1, p2);
+          p2.textContent = "Sınav tarihi: " + tr.children[2].textContent;
+          kart.append(h, p1, p2);
           kartlar.appendChild(kart);
         });
       }
