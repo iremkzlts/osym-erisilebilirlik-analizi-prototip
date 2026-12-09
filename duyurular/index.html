@@ -125,46 +125,77 @@
             <li><a href="index.html" aria-current="page">Duyurular</a></li>
           </ol>
         </nav>
-        <h1>Duyurular</h1>
+                <h1>Duyurular</h1>
 
-              <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
-      <div class="sayfa-dinle-kutu">
-        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
-        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
-        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
-      </div>
-<div class="duyuru-duzen">
-          <figure class="duyuru-gorsel">
-            <img src="../gorseller/osym-logo.png" width="240" height="240" alt="">
-            <figcaption>ÖSYM duyuruları (örnek görsel)</figcaption>
-          </figure>
-          <div>
-                        <ul class="ozet-liste">
-              <!-- WAVE Redundant link: bitişik aynı URL tek <a> içinde birleştirildi; ↗ aria-hidden -->
-              <li id="duyuru-sonuc"><span id="duyuru-etep"></span><span id="duyuru-yds"></span><span id="duyuru-tus"></span>
-                <a href="https://sonuc.osym.gov.tr" rel="noopener noreferrer">
-                  <span class="tarih-rozet"><time datetime="2026-12-09">09.12.2026</time></span>
-                  e-TEP 2026/4: Sınav Sonuçları Açıklandı
-                  <span class="tarih-rozet"><time datetime="2026-12-08">08.12.2026</time></span>
-                  2026-YDS/2: Sınav Sonuçları Açıklandı
-                  <span class="tarih-rozet"><time datetime="2026-12-03">03.12.2026</time></span>
-                  2026-TUS 2. Dönem: Ek Yerleştirme Sonuçları Açıklandı
-                  <span class="dis-ok" aria-hidden="true">↗</span>
-                  <span class="sr-only">(ÖSYM resmî sitesinde açılır)</span>
-                </a>
-              </li>
-              <li id="duyuru-ais"><span id="duyuru-eyds"></span><span id="duyuru-kaymakamlik"></span><span id="duyuru-icra"></span>
-                <a href="../ais/">
-                  <span class="tarih-rozet"><time datetime="2026-12-02">02.12.2026</time></span>
-                  e-YDS 2026/12 (İngilizce): Başvuruların Alınması
-                  <span class="tarih-rozet"><time datetime="2026-12-01">01.12.2026</time></span>
-                  2027-Kaymakamlık Sınavı: Başvuruların Alınması
-                  <span class="tarih-rozet"><time datetime="2026-11-30">30.11.2026</time></span>
-                  2026-İcra: Sınava Giriş Belgeleri Erişime Açıldı
-                </a>
-              </li>
-            </ul>
+        <div class="duyuru-arac">
+          <div class="alan">
+            <label for="duyuru-yil">Yıl</label>
+            <select id="duyuru-yil">
+              <option value="2026" selected>2026</option>
+            </select>
           </div>
+          <div class="alan">
+            <label for="duyuru-ara">Anahtar kelime</label>
+            <input id="duyuru-ara" type="search" autocomplete="off">
+          </div>
+        </div>
+        <p id="duyuru-durum" class="ipucu" role="status">2026 duyuruları listeleniyor.</p>
+
+        <div class="duyuru-duzen">
+          <ul class="duyuru-kart-liste">
+            <!-- Tek bağlantı / kart: WAVE redundant yok; ↗ dekoratif (WCAG 1.3.1, 2.4.4) -->
+            <li id="duyuru-etep">
+              <a class="duyuru-kart" href="https://sonuc.osym.gov.tr#etep-2026-4" rel="noopener noreferrer">
+                <time class="duyuru-tarih" datetime="2026-12-09">9 Aralık 2026</time>
+                <span class="duyuru-metin">e-TEP 2026/4: Sınav Sonuçları Açıklandı <span class="dis-ok" aria-hidden="true">↗</span><span class="sr-only"> (ÖSYM resmî sitesinde açılır)</span></span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li id="duyuru-yds">
+              <a class="duyuru-kart" href="https://sonuc.osym.gov.tr#yds-2026-2" rel="noopener noreferrer">
+                <time class="duyuru-tarih" datetime="2026-12-08">8 Aralık 2026</time>
+                <span class="duyuru-metin">2026-YDS/2: Sınav Sonuçları Açıklandı <span class="dis-ok" aria-hidden="true">↗</span><span class="sr-only"> (ÖSYM resmî sitesinde açılır)</span></span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li id="duyuru-tus">
+              <a class="duyuru-kart" href="https://sonuc.osym.gov.tr#tus-2026-2" rel="noopener noreferrer">
+                <time class="duyuru-tarih" datetime="2026-12-03">3 Aralık 2026</time>
+                <span class="duyuru-metin">2026-TUS 2. Dönem: Ek Yerleştirme Sonuçları Açıklandı <span class="dis-ok" aria-hidden="true">↗</span><span class="sr-only"> (ÖSYM resmî sitesinde açılır)</span></span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li id="duyuru-eyds">
+              <a class="duyuru-kart" href="../ais/#eyds">
+                <time class="duyuru-tarih" datetime="2026-12-02">2 Aralık 2026</time>
+                <span class="duyuru-metin">e-YDS 2026/12 (İngilizce): Başvuruların Alınması</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li id="duyuru-kaymakamlik">
+              <a class="duyuru-kart" href="../ais/#kaymakamlik">
+                <time class="duyuru-tarih" datetime="2026-12-01">1 Aralık 2026</time>
+                <span class="duyuru-metin">2027-Kaymakamlık Sınavı: Başvuruların Alınması</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li id="duyuru-icra">
+              <a class="duyuru-kart" href="../ais/#icra">
+                <time class="duyuru-tarih" datetime="2026-11-30">30 Kasım 2026</time>
+                <span class="duyuru-metin">2026-İcra: Sınava Giriş Belgeleri Erişime Açıldı</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+          </ul>
+          <aside class="yan-menu" aria-labelledby="yan-menu-baslik">
+            <h2 id="yan-menu-baslik">Menü</h2>
+            <ul>
+              <li><a href="index.html" aria-current="page">Duyurular</a></li>
+              <li><a href="../kapsam-disi/?sayfa=Kılavuzlar">Kılavuzlar</a></li>
+              <li><a href="../kapsam-disi/?sayfa=Raporlar">Raporlar</a></li>
+              <li><a href="../kapsam-disi/?sayfa=Dokümanlar">Dokümanlar</a></li>
+            </ul>
+          </aside>
         </div>
       </div>
     </main>
@@ -204,5 +235,27 @@
   </div>
   <script src="../erisilebilirlik/chrome.js"></script>
   <script src="../erisilebilirlik/erisilebilirlik.js"></script>
+  <script>
+    (function () {
+      var ara = document.getElementById("duyuru-ara");
+      var durum = document.getElementById("duyuru-durum");
+      var kartlar = Array.prototype.slice.call(document.querySelectorAll(".duyuru-kart-liste > li"));
+      if (!ara || !durum) return;
+      function filtrele() {
+        var q = (ara.value || "").trim().toLocaleLowerCase("tr");
+        var say = 0;
+        kartlar.forEach(function (li) {
+          var metin = (li.textContent || "").toLocaleLowerCase("tr");
+          var goster = !q || metin.indexOf(q) !== -1;
+          li.hidden = !goster;
+          if (goster) say += 1;
+        });
+        durum.textContent = q
+          ? (say + " duyuru eşleşti.")
+          : "2026 duyuruları listeleniyor.";
+      }
+      ara.addEventListener("input", filtrele);
+    })();
+  </script>
 </body>
 </html>

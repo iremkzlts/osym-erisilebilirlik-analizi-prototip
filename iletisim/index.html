@@ -126,14 +126,8 @@
           </ol>
         </nav>
         <h1>İletişim</h1>
-
-              <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
-      <div class="sayfa-dinle-kutu">
-        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
-        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
-        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
-      </div>
-<section aria-labelledby="bilgi-baslik">
+<div class="iletisim-duzen">
+        <section aria-labelledby="bilgi-baslik" class="iletisim-sol">
           <h2 id="bilgi-baslik">İletişim bilgileri</h2>
           <p><a class="btn btn-turuncu" href="https://www.cimer.gov.tr" rel="noopener noreferrer">Bilgi Edinme (CİMER) <span class="sr-only">(resmî sitede açılır)</span></a></p>
           <address>
@@ -161,7 +155,7 @@
           </div>
         </section>
 
-        <section aria-labelledby="konum-baslik">
+        <section aria-labelledby="konum-baslik" class="iletisim-sag">
           <h2 id="konum-baslik">Konum</h2>
           <iframe class="harita" title="ÖSYM Bilkent yerleşkesi konum haritası" src="https://www.openstreetmap.org/export/embed.html?bbox=32.735%2C39.858%2C32.762%2C39.878&amp;layer=mapnik&amp;marker=39.868%2C32.748" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="yol">
@@ -170,8 +164,9 @@
             <p><a href="https://www.openstreetmap.org/?mlat=39.868&amp;mlon=32.748#map=16/39.868/32.748" rel="noopener noreferrer">Konumu OpenStreetMap’te aç (yeni sekmede açılır)</a></p>
           </div>
         </section>
+        </div>
 
-        <section aria-labelledby="form-baslik">
+        <section aria-labelledby="form-baslik" class="iletisim-form-bolum">
           <h2 id="form-baslik">Bize yazın</h2>
           <p><a href="index.html?konu=erisilebilirlik">Erişilebilirlik geri bildirimi</a> konuyu “Erişilebilirlik sorunu bildir” olarak seçer. JavaScript kapalıysa formu göndermek yerine üstteki çağrı merkezi numarasını kullanın.</p>
           <form id="iletisim-form" class="form-kart" action="index.html" method="post" novalidate>

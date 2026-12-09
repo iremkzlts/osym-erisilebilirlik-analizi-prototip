@@ -125,14 +125,7 @@
             <li><a href="index.html" aria-current="page">Sınav Takvimi</a></li>
           </ol>
         </nav>
-        <h1>Sınav Takvimi</h1>
-              <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
-      <div class="sayfa-dinle-kutu">
-        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
-        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
-        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
-      </div>
-<h2 id="liste-baslik">Sınav listesi</h2>
+        <h1 id="liste-baslik">2026 Sınav Takvimi</h1>
 
         <div class="filtre-satir">
           <div class="alan">
@@ -145,7 +138,7 @@
           <div class="alan">
             <label for="tur-filtre">Sınav türü</label>
             <select id="tur-filtre">
-              <option value="tumu" selected>Tümü</option>
+              <option value="tumu" selected>Tüm Sınavlar</option>
               <option value="yks">YKS</option>
               <option value="kpss">KPSS</option>
               <option value="ales">ALES</option>
@@ -159,7 +152,10 @@
         </div>
         <p id="filtre-durum" role="status">2026 takviminde 7 sınav listeleniyor.</p>
 
-        <div class="tablo-sarmal takvim-masaüstü" role="region" tabindex="0" aria-label="Sınav takvimi tablosu">
+        <div class="takvim-kartlar" id="takvim-kartlar" aria-label="Sınav takvimi kart görünümü"></div>
+
+        <h2 id="tablo-baslik">Tablo görünümü</h2>
+        <div class="tablo-sarmal" role="region" tabindex="0" aria-labelledby="tablo-baslik">
           <table id="takvim-tablo">
             <caption>Örnek 2026–2027 sınav takvimi. Resmi takvim değildir.</caption>
             <thead>
@@ -183,8 +179,6 @@
             </tbody>
           </table>
         </div>
-
-        <div class="takvim-kartlar" id="takvim-kartlar" aria-label="Sınav takvimi kart görünümü"></div>
       </div>
     </main>
     <footer class="site-footer">
@@ -241,6 +235,8 @@
           if (goster) say += 1;
         });
         durum.textContent = yil.value + " takviminde " + say + " sınav listeleniyor.";
+        var baslik = document.getElementById("liste-baslik");
+        if (baslik) baslik.textContent = yil.value + " Sınav Takvimi";
         kartlariKur();
       }
 
@@ -248,17 +244,21 @@
         kartlar.replaceChildren();
         satirlar.forEach(function (tr) {
           if (tr.hidden) return;
+          var kod = tr.querySelector("th").textContent;
           var kart = document.createElement("article");
           kart.className = "takvim-kart";
           kart.id = tr.id + "-kart";
-          /* h3 değil: h1→h3 atlaması (WAVE Skipped heading) olmasın; liste h2 altında */
-          var h = document.createElement("h3");
-          h.textContent = tr.querySelector("th").textContent;
+          var kodEl = document.createElement("p");
+          kodEl.className = "takvim-kod";
+          kodEl.textContent = kod;
+          var h = document.createElement("h2");
+          h.className = "takvim-kart-baslik";
+          h.textContent = kod;
           var p1 = document.createElement("p");
           p1.textContent = "Başvuru: " + tr.children[1].textContent;
           var p2 = document.createElement("p");
-          p2.textContent = "Sınav tarihi: " + tr.children[2].textContent;
-          kart.append(h, p1, p2);
+          p2.innerHTML = '<span class="takvim-etiket">Sınav Tarihi:</span> ' + tr.children[2].textContent;
+          kart.append(kodEl, h, p1, p2);
           kartlar.appendChild(kart);
         });
       }

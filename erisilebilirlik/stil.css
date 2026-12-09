@@ -633,31 +633,33 @@ html[data-koyu="1"] .tarih-rozet { background: #2a3a6a; color: #f4f4ff; }
   margin: 1rem 0;
 }
 .filtre-satir .alan { min-width: min(100%, 12rem); }
-.takvim-kartlar { display: none; gap: 0.75rem; }
+.takvim-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.85rem;
+  margin: 0 0 1.25rem;
+}
 .takvim-kart {
   border: 1px solid var(--cizgi);
-  border-radius: 8px;
-  padding: 0.85rem;
-  background: var(--kart);
-}
-.takvim-kart h3 { margin: 0 0 0.35rem; color: var(--turuncu-metin); }
-/* Kart başlıkları h2 “Sınav listesi” altında h3 — seviye atlanmaz */
-
-.duyuru-duzen {
-  display: grid;
-  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-.duyuru-gorsel {
-  margin: 0;
   border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--cizgi);
-  background: #eef0f8;
+  padding: 1rem 1.05rem;
+  background: var(--kart);
+  box-shadow: 0 1px 0 rgba(26, 26, 78, 0.06);
 }
-.duyuru-gorsel img { display: block; width: 100%; height: auto; }
-.duyuru-gorsel figcaption { padding: 0.5rem 0.7rem; font-weight: 650; }
+.takvim-kod {
+  margin: 0 0 0.2rem;
+  color: var(--turuncu-metin);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.takvim-kart-baslik {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  color: var(--lacivert);
+}
+.takvim-etiket { color: var(--dil-metin); font-weight: 600; }
+.takvim-kart p { margin: 0.2rem 0; }
+
 
 .sekme-liste { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; width: 100%; min-width: 0; }
 .sekme {
@@ -730,13 +732,6 @@ html[data-koyu="1"] .tarih-rozet { background: #2a3a6a; color: #f4f4ff; }
   html { scroll-padding-bottom: 6rem; }
   #sayfa { padding-bottom: 6rem; }
   .yukari-btn { right: 3.6rem; bottom: 3.6rem; }
-  /* WCAG 1.4.10 / ST14: tablo kart görünümü */
-  .takvim-masaüstü { display: none; }
-  .takvim-kartlar { display: grid; }
-}
-@media (min-width: 481px) {
-  .takvim-masaüstü { display: block; }
-  .takvim-kartlar { display: none; }
 }
 /* %400 yakınlaştırmada da kart görünümü */
 @media (max-width: 320px), (max-height: 320px) {
@@ -778,8 +773,6 @@ html[data-koyu="1"] .kapsam-not {
 .kart-ust .ikon { display: none; }
 /* AİS detay satırı */
 .detay-panel { margin: 0.35rem 0; }
-.ozet-liste a.duyuru-grup, .ozet-liste #duyuru-sonuc > a, .ozet-liste #duyuru-ais > a { display:flex; flex-direction:column; align-items:flex-start; gap:0.45rem; }
-.ozet-liste a .tarih-rozet { margin-right: 0.35rem; }
 
 /* AİS uygulama kabuğu — ÖSYM AİS’e yakın erişilebilir görünüm */
 .yardim-metin {
@@ -1004,26 +997,6 @@ html[data-koyu="1"] .disclosure-panel .menu-aciklama {
   opacity: 0.95;
 }
 
-/* Sayfayı dinle — en az 24×24 px (WCAG 2.5.8) */
-.sayfa-dinle-kutu { margin: 0.65rem 0 1rem; }
-.btn-sayfa-dinle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-width: 24px;
-  min-height: 44px;
-  padding: 0.4rem 0.85rem;
-  border: 2px solid var(--lacivert);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--lacivert);
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-html[data-koyu="1"] .btn-sayfa-dinle { background: #12122e; color: #f4f4ff; border-color: #ffd56a; }
-.sayfa-dinle-not { margin: 0.35rem 0 0; font-size: 0.85rem; }
-.sayfa-dinle-durum { margin: 0.25rem 0 0; min-height: 1.2em; font-size: 0.9rem; }
 /* WCAG 1.4.11: disabled pagination ≥ 3:1 UI kontrastı, not-allowed */
 .ais-sayfalama .btn:disabled,
 .ais-sayfalama button:disabled {
@@ -1041,3 +1014,147 @@ html[data-koyu="1"] .ais-sayfalama button:disabled {
 }
 .ais-app-marka img { width: 48px; height: 48px; }
 .logo img { width: 48px; height: 48px; }
+
+/* Orijinal ÖSYM’ye yakın duyuru kartları */
+.duyuru-arac {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: end;
+  margin: 0 0 0.85rem;
+}
+.duyuru-duzen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+}
+.duyuru-kart-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.duyuru-kart {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 2.5rem;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 1px solid #f0c48a;
+  border-left: 4px solid var(--turuncu-zemin);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+}
+html[data-koyu="1"] .duyuru-kart {
+  background: #16163a;
+  border-color: #6a4a10;
+  border-left-color: #ffd56a;
+}
+.duyuru-kart:hover, .duyuru-kart:focus-visible {
+  background: #fff8ee;
+  outline: 3px solid var(--lacivert);
+  outline-offset: 2px;
+}
+html[data-koyu="1"] .duyuru-kart:hover,
+html[data-koyu="1"] .duyuru-kart:focus-visible { background: #22224a; }
+.duyuru-tarih {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--turuncu-metin);
+  line-height: 1.25;
+}
+html[data-koyu="1"] .duyuru-tarih { color: #ffd56a; }
+.duyuru-metin { font-weight: 650; color: var(--lacivert); }
+html[data-koyu="1"] .duyuru-metin { color: #f4f4ff; }
+.duyuru-ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--turuncu-zemin);
+  color: var(--lacivert);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.yan-menu {
+  background: #fff;
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  padding: 0.85rem 1rem 1rem;
+}
+html[data-koyu="1"] .yan-menu { background: #16163a; }
+.yan-menu h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--turuncu-zemin);
+}
+.yan-menu ul { list-style: none; margin: 0; padding: 0; }
+.yan-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0.35rem 0.15rem;
+  color: var(--lacivert);
+  text-decoration: none;
+  font-weight: 650;
+  border-bottom: 1px solid var(--cizgi);
+}
+.yan-menu a::after { content: "›"; color: var(--turuncu-metin); font-weight: 800; }
+.yan-menu a[aria-current="page"] { color: var(--turuncu-metin); }
+
+/* İletişim iki sütun */
+.iletisim-duzen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+  margin-bottom: 1.5rem;
+}
+.iletisim-sol h2, .iletisim-sag h2, .iletisim-form-bolum h2 {
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--turuncu-zemin);
+}
+.iletisim-form-bolum .form-kart {
+  border-top: 3px solid var(--turuncu-zemin);
+}
+
+/* Sınav takvimi araç çubuğu */
+.filtre-satir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: end;
+  padding: 0.85rem 1rem;
+  margin: 0 0 1rem;
+  background: #fff8ee;
+  border: 1px solid #f0c48a;
+  border-radius: 8px;
+}
+html[data-koyu="1"] .filtre-satir {
+  background: #2a2208;
+  border-color: #6a4a10;
+}
+#takvim-tablo thead th {
+  background: #1A1A4E;
+  color: #fff;
+}
+html[data-koyu="1"] #takvim-tablo thead th {
+  background: #0e0e28;
+  color: #ffd56a;
+}
+
+@media (max-width: 52rem) {
+  .duyuru-duzen { grid-template-columns: 1fr; }
+  .duyuru-kart { grid-template-columns: 1fr auto; }
+  .duyuru-tarih { grid-column: 1 / -1; }
+  .iletisim-duzen { grid-template-columns: 1fr; }
+}

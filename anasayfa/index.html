@@ -125,12 +125,6 @@
         <div class="hero-katman" aria-hidden="true"></div>
         <div class="hero-icerik">
           <h1 class="hero-h1">Ölçme, Seçme ve Yerleştirme Merkezi</h1>
-                <!-- WCAG 2.2.2: ses kendiliğinden başlamaz; yalnızca <main> (WCAG) -->
-      <div class="sayfa-dinle-kutu">
-        <button type="button" class="btn-sayfa-dinle" data-ses="sayfa-dinle"><span aria-hidden="true">🔊</span> Sayfayı dinle</button>
-        <p class="ipucu sayfa-dinle-not">Ekran okuyucunun yerini tutmaz.</p>
-        <p data-ses-durum role="status" class="sayfa-dinle-durum"></p>
-      </div>
 <article class="slayt aktif" data-slayt="0">
             <time datetime="2026-12-09">09.12.2026</time>
             <h2 class="slayt-baslik">e-TEP 2026/4: Sınav Sonuçları Açıklandı</h2>
@@ -236,20 +230,56 @@
         <section aria-labelledby="yaklasan-baslik">
           <h2 id="yaklasan-baslik">Yaklaşan sınavlar</h2>
           <p>Ana sayfada tam takvim yok; son üç tarih aşağıdadır.</p>
-          <ul class="ozet-liste">
-            <li><span class="tarih-rozet"><time datetime="2026-04-26">26.04.2026</time></span> <a href="../sinav-takvimi/#takvim-yokdil">YÖKDİL</a></li>
-            <li><span class="tarih-rozet"><time datetime="2026-05-10">10.05.2026</time></span> <a href="../sinav-takvimi/#takvim-ales">ALES</a></li>
-            <li><span class="tarih-rozet"><time datetime="2026-05-24">24.05.2026</time></span> <a href="../sinav-takvimi/#takvim-ekpss">EKPSS</a></li>
+          <ul class="duyuru-kart-liste">
+            <li>
+              <a class="duyuru-kart" href="../sinav-takvimi/#takvim-yokdil">
+                <time class="duyuru-tarih" datetime="2026-04-26">26 Nisan 2026</time>
+                <span class="duyuru-metin">YÖKDİL</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li>
+              <a class="duyuru-kart" href="../sinav-takvimi/#takvim-ales">
+                <time class="duyuru-tarih" datetime="2026-05-10">10 Mayıs 2026</time>
+                <span class="duyuru-metin">ALES</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li>
+              <a class="duyuru-kart" href="../sinav-takvimi/#takvim-ekpss">
+                <time class="duyuru-tarih" datetime="2026-05-24">24 Mayıs 2026</time>
+                <span class="duyuru-metin">EKPSS</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
           </ul>
           <p><a class="btn btn-lacivert" href="../sinav-takvimi/">Tüm sınav takvimi</a></p>
         </section>
 
         <section aria-labelledby="duyuru-ozet-baslik">
           <h2 id="duyuru-ozet-baslik">Duyurular</h2>
-          <ul class="ozet-liste">
-            <li><span class="tarih-rozet"><time datetime="2026-12-09">09.12.2026</time></span> <a href="../duyurular/#duyuru-etep">e-TEP 2026/4: Sınav Sonuçları Açıklandı</a></li>
-            <li><span class="tarih-rozet"><time datetime="2026-12-08">08.12.2026</time></span> <a href="../duyurular/#duyuru-yds">2026-YDS/2: Sınav Sonuçları Açıklandı</a></li>
-            <li><span class="tarih-rozet"><time datetime="2026-12-03">03.12.2026</time></span> <a href="../duyurular/#duyuru-tus">2026-TUS 2. Dönem: Ek Yerleştirme Sonuçları</a></li>
+          <ul class="duyuru-kart-liste">
+            <li>
+              <a class="duyuru-kart" href="../duyurular/#duyuru-etep">
+                <time class="duyuru-tarih" datetime="2026-12-09">9 Aralık 2026</time>
+                <span class="duyuru-metin">e-TEP 2026/4: Sınav Sonuçları Açıklandı</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li>
+              <a class="duyuru-kart" href="../duyurular/#duyuru-yds">
+                <time class="duyuru-tarih" datetime="2026-12-08">8 Aralık 2026</time>
+                <span class="duyuru-metin">2026-YDS/2: Sınav Sonuçları Açıklandı</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
+            <li>
+              <a class="duyuru-kart" href="../duyurular/#duyuru-tus">
+                <time class="duyuru-tarih" datetime="2026-12-03">3 Aralık 2026</time>
+                <span class="duyuru-metin">2026-TUS 2. Dönem: Ek Yerleştirme Sonuçları</span>
+                <span class="duyuru-ok" aria-hidden="true">›</span>
+              </a>
+            </li>
           </ul>
           <p><a class="btn btn-lacivert" href="../duyurular/">Tüm duyurular</a></p>
         </section>
