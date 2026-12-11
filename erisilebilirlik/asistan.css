@@ -59,6 +59,11 @@
   overflow: hidden;
 }
 .asistan-panel[hidden] { display: none !important; }
+.asistan-panel--buyuk {
+  width: min(32rem, calc(100vw - 1rem));
+  max-height: min(36rem, calc(100vh - 4.5rem));
+  bottom: 3.5rem;
+}
 .asistan-ust {
   display: flex;
   align-items: center;
@@ -89,6 +94,7 @@
   flex: 0 0 auto;
 }
 .asistan-kucult,
+.asistan-geri,
 .asistan-kapat {
   min-width: 44px;
   min-height: 44px;
@@ -98,15 +104,21 @@
   background: #1A1A4E;
   color: #ffd56a;
   font: inherit;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
 }
 .asistan-kucult:hover,
 .asistan-kucult:focus-visible,
+.asistan-geri:hover,
+.asistan-geri:focus-visible,
 .asistan-kapat:hover,
 .asistan-kapat:focus-visible {
+  background: #ffd56a;
+  color: #1A1A4E;
+}
+.asistan-geri[aria-pressed="true"] {
   background: #ffd56a;
   color: #1A1A4E;
 }
