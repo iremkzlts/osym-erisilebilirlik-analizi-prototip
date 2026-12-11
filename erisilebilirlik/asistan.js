@@ -332,6 +332,7 @@
   var asistanUtter = null;
   var ttsIzin = false;
   var ttsDurdurSayac = null;
+  var sesliYanitAcik = true;
 
   function utterTemizle(u) {
     if (!u) return;
@@ -386,28 +387,41 @@
 
   function asistanKonus(metin) {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return;
+    if (!sesliYanitAcik) return;
     var temiz = String(metin || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     if (!temiz) return;
-    ttsDurdur();
+    /* Önceki konuşmayı kes; flush döngüsünü yeni speak için bırakma */
+    if (ttsDurdurSayac) {
+      clearTimeout(ttsDurdurSayac);
+      ttsDurdurSayac = null;
+    }
+    utterTemizle(asistanUtter);
+    asistanUtter = null;
+    try { window.speechSynthesis.cancel(); } catch (e0) { /* */ }
     ttsIzin = true;
     try {
+      var sesler = window.speechSynthesis.getVoices() || [];
+      var tr = null;
+      var i;
+      for (i = 0; i < sesler.length; i++) {
+        if (/^tr/i.test(sesler[i].lang || "")) { tr = sesler[i]; break; }
+      }
       asistanUtter = new SpeechSynthesisUtterance(temiz);
       asistanUtter.lang = "tr-TR";
       asistanUtter.rate = 1;
+      if (tr) asistanUtter.voice = tr;
       asistanUtter.onend = function () {
         if (asistanUtter === this) asistanUtter = null;
       };
       asistanUtter.onerror = function () {
         if (asistanUtter === this) asistanUtter = null;
       };
-      /* Konuşma başlamadan panel kapanırsa speak etme */
-      if (!ttsIzin) {
+      if (!ttsIzin || !sesliYanitAcik) {
         utterTemizle(asistanUtter);
         asistanUtter = null;
         return;
       }
       window.speechSynthesis.speak(asistanUtter);
-      /* Hâlâ izin yoksa (kapat tıklandı) hemen kes */
       setTimeout(function () {
         if (!ttsIzin) ttsDurdur();
       }, 0);
@@ -445,9 +459,14 @@
     '<div class="asistan-sohbet" id="asistan-sohbet" aria-live="polite" aria-relevant="additions"></div>' +
     '<p class="asistan-durum" id="asistan-durum" role="status"></p>' +
     '<div class="asistan-ornek" id="asistan-ornek" role="group" aria-label="Örnek sorular"></div>' +
+    '<div class="asistan-ses-satir">' +
+    '<button type="button" class="asistan-sesli-toggle" id="asistan-sesli" aria-pressed="true" aria-label="Sesli yanıt açık">' +
+    "Sesli yanıt: açık</button>" +
+    '<p class="asistan-ses-ipucu">Cevaplar varsayılan olarak sesli okunur. Kapat / küçült sesi durdurur.</p>' +
+    "</div>" +
     '<form class="asistan-alt" id="asistan-form" action="#" method="get">' +
     '<label class="sr-only" for="asistan-input">Sorunuz</label>' +
-    '<input id="asistan-input" type="text" autocomplete="off" placeholder="Sorunuzu yazın… (mikrofon isteğe bağlı)">' +
+    '<input id="asistan-input" type="text" autocomplete="off" placeholder="Sorunuzu yazın…">' +
     '<button type="button" class="dinle" id="asistan-mic" aria-pressed="false" aria-label="Mikrofonla soru söyle (isteğe bağlı)">Mikrofon</button>' +
     '<button type="submit" id="asistan-gonder" aria-label="Soruyu gönder">Gönder</button>' +
     "</form></div>";
@@ -472,6 +491,7 @@
   var kucultBtn = document.getElementById("asistan-kucult");
   var geriBtn = document.getElementById("asistan-geri");
   var baslik = document.getElementById("asistan-baslik");
+  var sesliBtn = document.getElementById("asistan-sesli");
   var panelBuyuk = false;
 
   function durumYaz(t) { durum.textContent = t || ""; }
@@ -480,6 +500,19 @@
     dinlemeyiDurdur();
     ttsDurdur();
   }
+
+  function sesliToggleGuncelle() {
+    sesliBtn.setAttribute("aria-pressed", sesliYanitAcik ? "true" : "false");
+    sesliBtn.setAttribute("aria-label", sesliYanitAcik ? "Sesli yanıt açık" : "Sesli yanıt kapalı");
+    sesliBtn.textContent = sesliYanitAcik ? "Sesli yanıt: açık" : "Sesli yanıt: kapalı";
+  }
+  sesliBtn.addEventListener("click", function () {
+    sesliYanitAcik = !sesliYanitAcik;
+    sesliToggleGuncelle();
+    if (!sesliYanitAcik) ttsDurdur();
+    durumYaz(sesliYanitAcik ? "Sesli yanıt açıldı." : "Sesli yanıt kapatıldı.");
+  });
+  sesliToggleGuncelle();
 
   function mesajEkle(kim, html) {
     var p = document.createElement("p");
@@ -491,14 +524,14 @@
     return p;
   }
 
-  function sor(metin, sesli) {
+  function sor(metin) {
     var q = String(metin || "").trim();
     if (!q) return;
     mesajEkle("user", q);
     var c = cevapBul(q);
     mesajEkle("bot", c);
-    /* Chip/yazı birincil; TTS isteğe bağlı (sesli===true) */
-    if (sesli === true) asistanKonus(c);
+    /* Chip/yazı: TTS varsayılan açık; ×/−/Escape ttsDurdur ile kesilir */
+    if (sesliYanitAcik) asistanKonus(c);
     else ttsDurdur();
     durumYaz("");
   }
@@ -582,8 +615,7 @@
     e.preventDefault();
     var q = input.value;
     input.value = "";
-    /* Yazılı soru: TTS kapalı (arka planda konuşma riski yok); metin cevap yeterli */
-    sor(q, false);
+    sor(q);
   });
 
   var ornekSorular = [
@@ -599,9 +631,9 @@
     b.className = "asistan-chip";
     b.textContent = o;
     b.addEventListener("click", function () {
-      medyaDurdur();
+      dinlemeyiDurdur();
       input.value = "";
-      sor(o, false);
+      sor(o);
       input.focus();
     });
     ornekKutu.appendChild(b);
@@ -609,8 +641,8 @@
 
   mesajEkle("bot",
     "Merhaba! Ben temsilci asistanıyım (ödev prototipi). " +
-    "Öneri düğmelerine tıklayın veya yazıp Gönder’e basın — ses zorunlu değil. " +
-    "Tarayıcı ses tanıması (mikrofon) Google’a bağlıdır; network hatası normal olabilir.");
+    "Öneri düğmesine tıklayın veya yazıp Gönder’e basın; cevaplar sesli okunur (Sesli yanıt ile kapatabilirsiniz). " +
+    "Mikrofon Chrome’da Google ses tanımasına bağlıdır; network hatası olursa chip/yazı kullanın.");
 
   var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
@@ -626,6 +658,7 @@
       clearTimeout(dinleZamanlayici);
       dinleZamanlayici = null;
     }
+    if (typeof micStreamKapat === "function") micStreamKapat();
     if (recognition) {
       try { recognition.abort(); } catch (e1) {
         try { recognition.stop(); } catch (e2) { /* */ }
@@ -634,19 +667,47 @@
   }
 
   function sttMesajNetwork() {
-    durumYaz("Tarayıcı ses tanıma şu an çalışmıyor; chip veya yazı kullanın.");
+    durumYaz("Tarayıcı ses tanıma şu an çalışmıyor (Chrome Google’a bağlanır; network hatası sık görülür). Chip veya yazı kullanın — cevaplar yine sesli okunur.");
   }
 
-  function sttBaslat() {
+  var micStream = null;
+  function micStreamKapat() {
+    if (!micStream) return;
+    try {
+      micStream.getTracks().forEach(function (t) { t.stop(); });
+    } catch (e) { /* */ }
+    micStream = null;
+  }
+
+  function recognitionBaslat() {
     if (!recognition) return;
-    micManuelDurdur = false;
-    input.value = "";
     try {
       recognition.start();
     } catch (e) {
       sttMesajNetwork();
       micBtn.setAttribute("aria-pressed", "false");
       dinliyor = false;
+      micStreamKapat();
+    }
+  }
+
+  function sttBaslat() {
+    if (!recognition) return;
+    micManuelDurdur = false;
+    input.value = "";
+    durumYaz("Mikrofon izni isteniyor…");
+    /* Önce getUserMedia ile izin / cihaz; Web Speech yine Google’a gider */
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        micStream = stream;
+        recognitionBaslat();
+      }).catch(function () {
+        durumYaz("Mikrofon izni yok veya cihaz yok. Chip veya yazı kullanın.");
+        micBtn.setAttribute("aria-pressed", "false");
+        dinliyor = false;
+      });
+    } else {
+      recognitionBaslat();
     }
   }
 
@@ -654,37 +715,41 @@
     recognition = new Recognition();
     recognition.lang = "tr-TR";
     recognition.interimResults = true;
-    recognition.maxAlternatives = 3;
-    recognition.continuous = false;
+    recognition.maxAlternatives = 5;
+    recognition.continuous = true;
 
     recognition.onstart = function () {
       dinliyor = true;
       micBtn.setAttribute("aria-pressed", "true");
-      durumYaz("Dinleniyor… Metin gelmezse chip veya yazı kullanın.");
+      durumYaz("Dinleniyor (tr-TR)… Konuşun; metin kutuda birikir. Gelmezse chip/yazı kullanın.");
       if (dinleZamanlayici) clearTimeout(dinleZamanlayici);
-      /* Metin gelmeden uzun süre “Dinleniyor”da kalmasın */
       dinleZamanlayici = setTimeout(function () {
         if (!dinliyor) return;
-        if (input.value.trim()) return;
+        if (input.value.trim()) {
+          try { recognition.stop(); } catch (e) { /* */ }
+          return;
+        }
         dinlemeyiDurdur();
-        durumYaz("Ses algılanamadı veya tanıma yanıt vermedi. Chip veya yazı kullanın.");
-      }, 5000);
+        micStreamKapat();
+        durumYaz("Ses tanıma metin üretmedi. Chip veya yazı kullanın (cevaplar sesli okunur).");
+      }, 6000);
     };
     recognition.onerror = function (ev) {
       var kod = ev && ev.error;
+      if (kod === "aborted") return;
+      /* continuous modda no-speech ara sıra gelir; erken kesme */
+      if (kod === "no-speech" && input.value.trim()) return;
       dinliyor = false;
       micBtn.setAttribute("aria-pressed", "false");
+      micStreamKapat();
       if (dinleZamanlayici) {
         clearTimeout(dinleZamanlayici);
         dinleZamanlayici = null;
       }
-      if (kod === "aborted") return;
       if (kod === "not-allowed") {
         durumYaz("Mikrofon izni yok. Chip veya yazı kullanın.");
       } else if (kod === "no-speech") {
         durumYaz("Ses algılanamadı. Chip veya yazı kullanın.");
-      } else if (kod === "network") {
-        sttMesajNetwork();
       } else {
         sttMesajNetwork();
       }
@@ -692,6 +757,7 @@
     recognition.onend = function () {
       dinliyor = false;
       micBtn.setAttribute("aria-pressed", "false");
+      micStreamKapat();
       if (dinleZamanlayici) {
         clearTimeout(dinleZamanlayici);
         dinleZamanlayici = null;
@@ -702,8 +768,7 @@
         input.focus();
         input.select();
       } else if (!panel.hidden) {
-        /* Boş bitti: network/sessizlik sonrası net yönlendirme */
-        durumYaz("Tarayıcı ses tanıma şu an çalışmıyor; chip veya yazı kullanın.");
+        sttMesajNetwork();
       }
     };
     recognition.onresult = function (ev) {
@@ -719,12 +784,11 @@
         }
       }
       if (finalChunk.trim()) {
-        if (dinleZamanlayici) {
-          clearTimeout(dinleZamanlayici);
-          dinleZamanlayici = null;
-        }
+        input.value = (input.value && !interim ? input.value + " " : "") + finalChunk.trim();
         input.value = finalChunk.trim();
-        durumYaz("Tanıma: «" + input.value + "». Düzeltilip Gönderilebilir.");
+        durumYaz("Tanıma: «" + input.value + "». Gönder’e basabilir veya konuşmaya devam edebilirsiniz.");
+        /* İlk final’dan sonra dinlemeyi bitir — kullanıcı düzeltsin */
+        try { recognition.stop(); } catch (e) { /* */ }
       } else if (interim) {
         input.value = interim;
         durumYaz("Dinleniyor: «" + interim + "»…");
@@ -735,6 +799,7 @@
       if (!recognition) return;
       if (dinliyor) {
         dinlemeyiDurdur();
+        micStreamKapat();
         durumYaz(input.value.trim()
           ? "Dinleme durdu. Metni düzeltip Gönder’e basın."
           : "Dinleme durdu. Chip veya yazı kullanın.");
@@ -745,6 +810,11 @@
   } else {
     micBtn.disabled = true;
     micBtn.setAttribute("aria-label", "Mikrofon bu tarayıcıda yok");
-    durumYaz("Ses tanıma yok; chip veya yazı kullanın.");
+    durumYaz("Ses tanıma yok; chip veya yazı kullanın — cevaplar sesli okunur.");
+  }
+
+  /* Türkçe ses listesi geç yüklenebilir */
+  if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
+    window.speechSynthesis.addEventListener("voiceschanged", function () {});
   }
 })();

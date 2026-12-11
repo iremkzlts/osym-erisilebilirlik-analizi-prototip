@@ -125,6 +125,34 @@
 .asistan-chip {
   text-align: left;
 }
+.asistan-ses-satir {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.35rem 0.75rem 0.5rem;
+  background: #f6f7fb;
+  border-top: 1px solid #c9cbe0;
+}
+.asistan-sesli-toggle {
+  min-height: 44px;
+  justify-self: start;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid #1A1A4E;
+  border-radius: 6px;
+  background: #F7A600;
+  color: #1A1A4E;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.asistan-sesli-toggle[aria-pressed="false"] {
+  background: #e8e8f0;
+  color: #1A1A4E;
+}
+.asistan-ses-ipucu {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #3a3a5c;
+}
 .asistan-sohbet {
   flex: 1;
   overflow-y: auto;
