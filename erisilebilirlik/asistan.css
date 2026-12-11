@@ -153,6 +153,65 @@
   font-size: 0.78rem;
   color: #3a3a5c;
 }
+.asistan-api {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem 0.55rem;
+  background: #eef0f8;
+  border-top: 1px solid #c9cbe0;
+}
+.asistan-api label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1A1A4E;
+}
+.asistan-api-satir {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.35rem;
+  align-items: stretch;
+}
+.asistan-api input[type="password"] {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.35rem 0.5rem;
+  border: 2px solid #1A1A4E;
+  border-radius: 6px;
+  font: inherit;
+  color: #1A1A4E;
+  background: #fff;
+}
+.asistan-api-satir button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 0.65rem;
+  border: 2px solid #1A1A4E;
+  border-radius: 6px;
+  background: #F7A600;
+  color: #1A1A4E;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.asistan-api-sil {
+  background: #fff !important;
+}
+.asistan-api-yardim,
+.asistan-api-durum {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #1A1A4E;
+}
+.asistan-api-yardim a {
+  color: #0B57D0;
+  font-weight: 700;
+}
+.asistan-api-durum { font-weight: 650; }
+@media (max-width: 480px) {
+  .asistan-api-satir { grid-template-columns: 1fr 1fr; }
+  .asistan-api-satir input { grid-column: 1 / -1; }
+}
 .asistan-sohbet {
   flex: 1;
   overflow-y: auto;
