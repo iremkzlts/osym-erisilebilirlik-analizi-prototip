@@ -130,6 +130,7 @@
   overflow: hidden;
   line-height: 0;
   position: relative;
+  background: #E3E9F2;
 }
 .tid-video-altyazi {
   margin: 0;
@@ -143,7 +144,7 @@
 .tid-dialog .tid-video-altyazi { color: #ffffff; }
 .tid-dialog .tid-figur {
   display: block;
-  max-height: 240px;
+  max-height: 200px;
   width: auto;
   margin: 0 auto;
 }

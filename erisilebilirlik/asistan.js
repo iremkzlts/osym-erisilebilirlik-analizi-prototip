@@ -1394,6 +1394,10 @@
   }
   window.osymTidAc = tidAc;
 
+  function tidDialogBasaAl() {
+    if (tidDialog) tidDialog.scrollTop = 0;
+  }
+
   function tidBaslatProto() {
     /* Gerçek kamera AÇILMAZ — getUserMedia çağrılmaz */
     tidAksiyon.hidden = true;
@@ -1401,9 +1405,11 @@
     tidVideoAlanKaldir();
     tidSt1.textContent = L("Tercüman bağlanıyor…", "Connecting to interpreter…");
     tidSt2.textContent = L("Prototip: gerçek görüşme yapılmaz", "Prototype: no real call takes place");
+    tidDialogBasaAl();
 
     if (!window.osymTid || typeof window.osymTid.figur !== "function") {
       tidBitir.focus();
+      tidDialogBasaAl();
       return;
     }
 
@@ -1438,9 +1444,15 @@
       } else {
         tidAltyaziTimer = setInterval(yazAlty, 3800);
       }
+      /* Başlık görünsün; odak Bitir’de kalsın */
       tidBitir.focus();
+      tidDialogBasaAl();
+      requestAnimationFrame(function () {
+        tidDialogBasaAl();
+        tidBitir.focus();
+      });
     }, 1600);
-    tidBaglar.push(t);
+    tidTimerlar.push(t);
   }
 
   tidBtn.addEventListener("click", tidAc);
