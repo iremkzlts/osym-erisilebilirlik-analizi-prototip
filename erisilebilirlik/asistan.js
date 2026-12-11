@@ -1425,9 +1425,9 @@
         if (!cumleler.length || !alty) return;
         var c = cumleler[tidBagIdx % cumleler.length];
         alty.textContent = dil() === "en" ? c[1] : c[0];
-        tidAltIdx += 1;
+        tidBagIdx += 1;
       }
-      tidAltIdx = 0;
+      tidBagIdx = 0;
       yazAlty();
       if (window.osymTid.hareketAzalt && window.osymTid.hareketAzalt()) {
         try {
