@@ -1,8 +1,9 @@
-/* Sol alt canlı destek asistanı — ödev prototipi */
+/* Sol alt canlı destek asistanı — ödev prototipi; WCAG odak/kontrast */
 .asistan-kok {
   font-family: "Segoe UI", Arial, sans-serif;
   letter-spacing: normal;
   line-height: 1.4;
+  color: #1A1A4E;
 }
 .asistan-ac {
   position: fixed;
@@ -11,7 +12,7 @@
   bottom: 0.75rem;
   min-width: 44px;
   min-height: 44px;
-  padding: 0.45rem 0.85rem;
+  padding: 0.4rem 0.75rem 0.4rem 0.45rem;
   border-radius: 999px;
   border: 2px solid #1A1A4E;
   background: #1A1A4E;
@@ -21,7 +22,15 @@
   font-size: 0.9rem;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(26, 26, 78, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
+.asistan-ac .asistan-avatar {
+  flex: 0 0 auto;
+  display: block;
+}
+.asistan-ac-yazi { white-space: nowrap; }
 .asistan-ac[aria-expanded="true"] {
   background: #F7A600;
   color: #1A1A4E;
@@ -30,9 +39,9 @@
   position: fixed;
   z-index: 79;
   left: 0.75rem;
-  bottom: 3.6rem;
+  bottom: 3.75rem;
   width: min(22rem, calc(100vw - 1.5rem));
-  max-height: min(26rem, calc(100vh - 5.5rem));
+  max-height: min(28rem, calc(100vh - 5.5rem));
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -42,31 +51,41 @@
   box-shadow: 0 10px 28px rgba(26, 26, 78, 0.22);
   overflow: hidden;
 }
-.asistan-panel[hidden] { display: none; }
+.asistan-panel[hidden] { display: none !important; }
 .asistan-ust {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.7rem;
+  gap: 0.45rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.65rem;
   background: #1A1A4E;
-  color: #fff;
+  color: #ffffff;
 }
+.asistan-ust .asistan-avatar { flex: 0 0 auto; }
 .asistan-ust h2 {
   margin: 0;
   flex: 1;
+  min-width: 0;
   font-size: 1rem;
   font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
 }
 .asistan-kapat {
   min-width: 44px;
   min-height: 44px;
+  padding: 0.35rem 0.65rem;
   border: 2px solid #ffd56a;
   border-radius: 6px;
-  background: transparent;
+  background: #1A1A4E;
   color: #ffd56a;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+.asistan-kapat:hover,
+.asistan-kapat:focus-visible {
+  background: #ffd56a;
+  color: #1A1A4E;
 }
 .asistan-sohbet {
   flex: 1;
@@ -75,6 +94,7 @@
   display: grid;
   gap: 0.55rem;
   background: #f6f7fb;
+  min-height: 8rem;
 }
 .asistan-msg {
   margin: 0;
@@ -82,18 +102,24 @@
   border-radius: 8px;
   max-width: 95%;
   font-size: 0.92rem;
+  color: #1A1A4E;
 }
 .asistan-msg.bot {
-  background: #fff;
-  border: 1px solid #c9cbe0;
+  background: #ffffff;
+  border: 1px solid #5a5a7a;
   justify-self: start;
 }
 .asistan-msg.user {
   background: #ffe2b5;
-  border: 1px solid #c45a00;
+  border: 1px solid #8a3a00;
+  color: #1A1A4E;
   justify-self: end;
 }
-.asistan-msg a { color: #0B57D0; font-weight: 650; }
+.asistan-msg a {
+  color: #0B57D0;
+  font-weight: 700;
+  text-decoration: underline;
+}
 .asistan-ornek {
   display: flex;
   flex-wrap: wrap;
@@ -103,13 +129,14 @@
 }
 .asistan-ornek button {
   min-height: 36px;
-  padding: 0.25rem 0.55rem;
-  border: 1px solid #1A1A4E;
+  padding: 0.3rem 0.55rem;
+  border: 2px solid #1A1A4E;
   border-radius: 999px;
-  background: #fff;
+  background: #ffffff;
   color: #1A1A4E;
   font: inherit;
   font-size: 0.78rem;
+  font-weight: 650;
   cursor: pointer;
 }
 .asistan-alt {
@@ -117,8 +144,9 @@
   grid-template-columns: 1fr auto auto;
   gap: 0.35rem;
   padding: 0.55rem;
-  border-top: 1px solid #c9cbe0;
-  background: #fff;
+  border-top: 2px solid #1A1A4E;
+  background: #ffffff;
+  align-items: stretch;
 }
 .asistan-alt input[type="text"] {
   min-height: 44px;
@@ -128,10 +156,17 @@
   border: 2px solid #1A1A4E;
   border-radius: 6px;
   font: inherit;
+  color: #1A1A4E;
+  background: #ffffff;
+}
+.asistan-alt input[type="text"]::placeholder {
+  color: #4a4a6a;
+  opacity: 1;
 }
 .asistan-alt button {
   min-width: 44px;
   min-height: 44px;
+  padding: 0.35rem 0.55rem;
   border-radius: 6px;
   border: 2px solid #1A1A4E;
   background: #F7A600;
@@ -142,22 +177,38 @@
 }
 .asistan-alt button.dinle[aria-pressed="true"] {
   background: #9b001c;
-  color: #fff;
+  color: #ffffff;
   border-color: #6e0014;
+}
+.asistan-alt button:disabled {
+  opacity: 1;
+  color: #5a5a7a;
+  background: #e8e8f0;
+  border-color: #9a9ab0;
+  cursor: not-allowed;
 }
 .asistan-durum {
   margin: 0;
   padding: 0 0.75rem 0.45rem;
-  font-size: 0.8rem;
-  color: #3a3a5c;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #1A1A4E;
   background: #f6f7fb;
-  min-height: 1.1em;
+  min-height: 1.2em;
 }
 .asistan-kok :focus-visible {
   outline: 3px solid #0B57D0;
   outline-offset: 2px;
 }
 @media (max-width: 480px) {
-  .asistan-ac { left: 8px; bottom: 8px; font-size: 0.82rem; }
-  .asistan-panel { left: 8px; bottom: 3.4rem; }
+  .asistan-ac {
+    left: 8px;
+    bottom: 8px;
+    font-size: 0.82rem;
+    padding-right: 0.65rem;
+  }
+  .asistan-panel {
+    left: 8px;
+    bottom: 3.5rem;
+  }
 }

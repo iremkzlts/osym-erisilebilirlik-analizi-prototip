@@ -1,4 +1,4 @@
-/* Canlı destek asistanı — FAQ + Web Speech (STT/TTS). Erişilebilirlik panel TTS’ini değiştirmez. */
+/* Canlı destek asistanı — FAQ + Web Speech. Erişilebilirlik panel TTS’ine dokunmaz. */
 (function () {
   "use strict";
   if (document.getElementById("asistan-kok")) return;
@@ -20,200 +20,364 @@
   }
   var kok = siteKok();
 
-  /* Prototip takvim / SSS — anahtar kelime eşleştirme (API yok) */
-  var faq = [
-    {
-      anahtar: ["yks başvuru", "yks basvuru", "yks nasıl", "yks nasil", "yks'ye nasıl", "yks ye nasıl", "yükseköğretim başvuru"],
-      cevap: function () {
-        return "YKS başvurusu için Aday İşlemleri (AİS) üzerinden giriş yapılır. Bu prototipte örnek AİS sayfası var: " +
-          bag("ais/", "Aday İşlemleri") +
-          ". Resmî başvuru tarihleri için " + bag("sinav-takvimi/", "Sınav Takvimi") +
-          " sayfasına bakın. (Bu bir ders prototipidir; gerçek başvuru almaz.)";
-      }
-    },
-    {
-      anahtar: ["yks tarihi", "yks ne zaman", "yks sınav", "yks sinav", "yks tarih"],
-      cevap: function () {
-        return "Örnek takvime göre YKS 2026 sınav tarihi 20 Haziran 2026; başvuru 1–15 Şubat 2026. Ayrıntı: " +
-          bag("sinav-takvimi/#takvim-yks", "YKS takvim satırı") + ".";
-      }
-    },
-    {
-      anahtar: ["kpss tarihi", "kpss ne zaman", "kpss sınav", "kpss sinav"],
-      cevap: function () {
-        return "Örnek takvime göre KPSS 2026 sınav tarihi 5 Temmuz 2026; başvuru 1–20 Mart 2026. " +
-          bag("sinav-takvimi/#takvim-kpss", "KPSS takvim satırı");
-      }
-    },
-    {
-      anahtar: ["ales tarihi", "ales ne zaman"],
-      cevap: function () {
-        return "Örnek takvime göre ALES 2026 sınav tarihi 10 Mayıs 2026; başvuru 1–12 Nisan 2026. " +
-          bag("sinav-takvimi/#takvim-ales", "ALES takvim satırı");
-      }
-    },
-    {
-      anahtar: ["yds tarihi", "yds ne zaman", "e-yds", "eyds"],
-      cevap: function () {
-        return "Örnek takvime göre YDS 2026 sınav tarihi 14 Haziran 2026; başvuru 1–18 Nisan 2026. " +
-          bag("sinav-takvimi/#takvim-yds", "YDS takvim satırı") +
-          ". e-YDS duyuruları için " + bag("duyurular/", "Duyurular") + " sayfasına bakabilirsiniz.";
-      }
-    },
-    {
-      anahtar: ["dgs tarihi", "dgs ne zaman"],
-      cevap: function () {
-        return "Örnek takvime göre DGS 2026 sınav tarihi 12 Temmuz 2026; başvuru 1–15 Mayıs 2026. " +
-          bag("sinav-takvimi/#takvim-dgs", "DGS takvim satırı");
-      }
-    },
-    {
-      anahtar: ["yökdil", "yokdil", "yökdil tarihi", "yokdil tarihi"],
-      cevap: function () {
-        return "Örnek takvime göre YÖKDİL 2026 sınav tarihi 26 Nisan 2026; başvuru 1–10 Mart 2026. " +
-          bag("sinav-takvimi/#takvim-yokdil", "YÖKDİL takvim satırı");
-      }
-    },
-    {
-      anahtar: ["ekpss tarihi", "ekpss ne zaman", "engelli kamu"],
-      cevap: function () {
-        return "Örnek takvime göre EKPSS 2026 sınav tarihi 24 Mayıs 2026; başvuru 1–20 Nisan 2026. " +
-          bag("sinav-takvimi/#takvim-ekpss", "EKPSS takvim satırı");
-      }
-    },
-    {
-      anahtar: ["sınav tarihi", "sinav tarihi", "sınav takvim", "sinav takvim", "takvim", "ne zaman sınav", "hangi sınav"],
-      cevap: function () {
-        return "Sınav tarihleri " + bag("sinav-takvimi/", "Sınav Takvimi") +
-          " sayfasında listelenir (örnek 2026–2027). Hangi sınavı sorduğunuzu yazarsanız (YKS, KPSS, ALES…) daha net cevaplarım.";
-      }
-    },
-    {
-      anahtar: ["ais", "aday işlem", "aday islem", "giriş", "giris", "şifre", "sifre", "yu no", "yu-no"],
-      cevap: function () {
-        return "Aday İşlemleri Sistemi (AİS) prototipi: " + bag("ais/", "AİS Ana Sayfa") +
-          ". YU No talebi örneği: " + bag("ais/yu-no-talep/", "YU No Talep Formu") +
-          ". Gerçek giriş ve şifre işlemleri bu ders prototipinde yoktur.";
-      }
-    },
-    {
-      anahtar: ["duyuru", "sonuç", "sonuc", "açıklandı", "aciklandi", "e-tep", "etep"],
-      cevap: function () {
-        return "Güncel örnek duyurular " + bag("duyurular/", "Duyurular") +
-          " sayfasında. Sonuç açıklama bağlantıları prototipte örnek amaçlıdır.";
-      }
-    },
-    {
-      anahtar: ["iletişim", "iletisim", "telefon", "adres", "çağrı", "cagri", "cimer", "yazın", "yazin"],
-      cevap: function () {
-        return "İletişim için " + bag("iletisim/", "İletişim") +
-          " sayfasına bakın. Çağrı merkezi örneği: 444 6796. Adres Bilkent / Ankara (prototip metni).";
-      }
-    },
-    {
-      anahtar: ["erişilebilir", "erisilebilir", "sesli oku", "ekran okuyucu", "nvda", "kontrast"],
-      cevap: function () {
-        return "Sağ alttaki sarı erişilebilirlik yuvarlağından yazı boyutu, kontrast ve sesli okuma açılır. " +
-          "Ekran okuyucunun yerini tutmaz; NVDA veya VoiceOver kullanın.";
-      }
-    },
-    {
-      anahtar: ["merhaba", "selam", "hey", "günaydın", "iyi günler"],
-      cevap: function () {
-        return "Merhaba! Ben bu ÖSYM erişilebilirlik prototipinin basit destek asistanıyım. " +
-          "YKS başvurusu, sınav tarihleri, AİS, duyurular veya iletişim hakkında sorabilirsiniz.";
-      }
-    },
-    {
-      anahtar: ["yardım", "yardim", "ne yapabilirsin", "ne biliyorsun"],
-      cevap: function () {
-        return "Site içeriğinden kısa cevap verebilirim: YKS/KPSS/ALES vb. örnek tarihler, AİS, duyurular, iletişim. " +
-          "Mikrofonla da sorabilirsiniz. Bilmediğim konuda ilgili sayfaya yönlendiririm.";
-      }
-    }
-  ];
-
   function bag(rel, metin) {
     return '<a href="' + kok + rel + '">' + metin + "</a>";
   }
 
+  /* Küçük harf, i/ı birleştirme, noktalama temizliği, STT bozulmaları */
   function normalize(s) {
-    return String(s || "")
-      .toLocaleLowerCase("tr")
-      .replace(/İ/g, "i")
-      .replace(/I/g, "ı")
-      .normalize("NFC")
-      .trim();
+    var t = String(s || "");
+    t = t.replace(/İ/g, "i").replace(/I/g, "i");
+    try { t = t.toLocaleLowerCase("tr"); } catch (e) { t = t.toLowerCase(); }
+    t = t
+      .replace(/ı/g, "i")
+      .replace(/ğ/g, "g")
+      .replace(/ü/g, "u")
+      .replace(/ş/g, "s")
+      .replace(/ö/g, "o")
+      .replace(/ç/g, "c")
+      .replace(/â/g, "a")
+      .replace(/î/g, "i")
+      .replace(/û/g, "u");
+    /* sık STT bozulmaları */
+    t = t
+      .replace(/\bye\s*ke\s*es\b/g, "yks")
+      .replace(/\by\s*k\s*s\b/g, "yks")
+      .replace(/\ba\s*y\s*t\b/g, "ayt")
+      .replace(/\bt\s*y\s*t\b/g, "tyt")
+      .replace(/\ba\s*i\s*s\b/g, "ais")
+      .replace(/\byu\s*no\b/g, "yuno")
+      .replace(/\byu\s*numar\w*/g, "yuno");
+    t = t.replace(/[^\p{L}\p{N}\s]/gu, " ");
+    t = t.replace(/\s+/g, " ").trim();
+    return t;
+  }
+
+  function tokenler(s) {
+    return normalize(s).split(" ").filter(function (w) { return w.length > 1; });
+  }
+
+  var faq = [
+    {
+      id: "yks-basvuru",
+      anahtar: [
+        "yks basvuru", "yks basvurusu", "yks basvurusunu", "yks nasil", "yks nasil yap",
+        "yks ye nasil", "yks e nasil", "yuksekogretim basvuru", "tyt basvuru", "ayt basvuru",
+        "yks basvurusunu nasil yapabilirim", "nasil basvuru yaparim", "basvuru adim",
+        "yks kayit", "yks basvuru adimlari", "tyt ayt basvuru"
+      ],
+      kelime: ["yks", "tyt", "ayt", "basvuru", "basvurusu", "nasil", "yapabilirim", "adim"],
+      cevap: function () {
+        return "<strong>YKS / TYT / AYT başvurusu (prototip özeti):</strong> " +
+          "1) " + bag("ais/", "Aday İşlemleri (AİS)") + " sayfasına gidin. " +
+          "2) T.C. kimlik ve şifre ile giriş yapın (bu prototipte gerçek giriş yoktur). " +
+          "3) İlgili sınav dönemini seçip başvuru formunu doldurun. " +
+          "4) Ödeme ve onay adımları resmî AİS’tedir; burada örneklenmez. " +
+          "Tarihler için " + bag("sinav-takvimi/#takvim-yks", "YKS takvimi") + "ne bakın.";
+      }
+    },
+    {
+      id: "yks-tarih",
+      anahtar: ["yks tarihi", "yks ne zaman", "yks sinav", "yks sinavi", "yks tarih", "tyt ne zaman", "ayt ne zaman"],
+      kelime: ["yks", "tyt", "ayt", "tarih", "ne", "zaman", "sinav"],
+      cevap: function () {
+        return "Örnek takvim: <strong>YKS 2026</strong> sınavı 20 Haziran 2026; başvuru 1–15 Şubat 2026. " +
+          bag("sinav-takvimi/#takvim-yks", "YKS satırına git") + ".";
+      }
+    },
+    {
+      id: "kpss",
+      anahtar: ["kpss tarihi", "kpss ne zaman", "kpss sinav", "kpss basvuru"],
+      kelime: ["kpss", "tarih", "zaman", "basvuru"],
+      cevap: function () {
+        return "Örnek: KPSS 2026 sınavı 5 Temmuz 2026; başvuru 1–20 Mart 2026. " +
+          bag("sinav-takvimi/#takvim-kpss", "KPSS takvimi");
+      }
+    },
+    {
+      id: "ales",
+      anahtar: ["ales tarihi", "ales ne zaman", "ales basvuru"],
+      kelime: ["ales", "tarih", "zaman"],
+      cevap: function () {
+        return "Örnek: ALES 2026 sınavı 10 Mayıs 2026; başvuru 1–12 Nisan 2026. " +
+          bag("sinav-takvimi/#takvim-ales", "ALES takvimi");
+      }
+    },
+    {
+      id: "yds",
+      anahtar: ["yds tarihi", "yds ne zaman", "e yds", "eyds", "e-yds"],
+      kelime: ["yds", "eyds", "tarih", "zaman"],
+      cevap: function () {
+        return "Örnek: YDS 2026 sınavı 14 Haziran 2026; başvuru 1–18 Nisan 2026. " +
+          bag("sinav-takvimi/#takvim-yds", "YDS takvimi") + ". Duyurular: " + bag("duyurular/", "Duyurular") + ".";
+      }
+    },
+    {
+      id: "dgs",
+      anahtar: ["dgs tarihi", "dgs ne zaman", "dgs basvuru"],
+      kelime: ["dgs", "tarih", "zaman"],
+      cevap: function () {
+        return "Örnek: DGS 2026 sınavı 12 Temmuz 2026; başvuru 1–15 Mayıs 2026. " +
+          bag("sinav-takvimi/#takvim-dgs", "DGS takvimi");
+      }
+    },
+    {
+      id: "yokdil",
+      anahtar: ["yokdil", "yokdil tarihi", "yok dil"],
+      kelime: ["yokdil", "tarih"],
+      cevap: function () {
+        return "Örnek: YÖKDİL 2026 sınavı 26 Nisan 2026; başvuru 1–10 Mart 2026. " +
+          bag("sinav-takvimi/#takvim-yokdil", "YÖKDİL takvimi");
+      }
+    },
+    {
+      id: "ekpss",
+      anahtar: ["ekpss", "ekpss tarihi", "engelli kamu", "engelli sinav"],
+      kelime: ["ekpss", "engelli"],
+      cevap: function () {
+        return "Örnek: EKPSS 2026 sınavı 24 Mayıs 2026; başvuru 1–20 Nisan 2026. " +
+          bag("sinav-takvimi/#takvim-ekpss", "EKPSS takvimi");
+      }
+    },
+    {
+      id: "takvim",
+      anahtar: ["sinav takvim", "sinav tarihi", "takvim", "hangi sinav", "ne zaman sinav", "sinavlar ne zaman"],
+      kelime: ["takvim", "sinav", "tarih"],
+      cevap: function () {
+        return "Tüm örnek tarihler " + bag("sinav-takvimi/", "Sınav Takvimi") +
+          " sayfasında. YKS, KPSS, ALES gibi sınav adını söyleyin; tek sınav için net tarih vereyim.";
+      }
+    },
+    {
+      id: "sonuc",
+      anahtar: ["sinav sonucu", "sonuc ne zaman", "sonuclar aciklandi", "sonuc aciklama", "yerlestirme sonucu"],
+      kelime: ["sonuc", "aciklandi", "yerlestirme"],
+      cevap: function () {
+        return "Örnek sonuç duyuruları " + bag("duyurular/", "Duyurular") +
+          " sayfasında. Resmî sonuç için ÖSYM Sonuç sistemine gidilir; bu prototip gerçek sonuç göstermez. " +
+          "Sonuç belgesi doğrulama bu ödevde " + bag("kapsam-disi/?sayfa=Sonuç Belgesi Doğrulama", "kapsam dışı bilgi sayfası") + "na yönlenir.";
+      }
+    },
+    {
+      id: "ais",
+      anahtar: ["ais", "aday islem", "aday islemleri", "ais nedir", "ais giris", "ais e gir", "sisteme gir"],
+      kelime: ["ais", "aday", "islem", "giris"],
+      cevap: function () {
+        return "AİS = Aday İşlemleri Sistemi. Prototip: " + bag("ais/", "AİS Ana Sayfa") +
+          ". Giriş paneli örnek T.C. / şifre alanları içerir; veri gönderilmez. İşlem takvimi tablosu aynı sayfadadır.";
+      }
+    },
+    {
+      id: "yuno",
+      anahtar: ["yu no", "yuno", "yu numarasi", "yu no talep", "yabanci uyruk"],
+      kelime: ["yuno", "yu", "numara", "talep", "yabanci"],
+      cevap: function () {
+        return "YU No talebi örneği: " + bag("ais/yu-no-talep/", "YU No Talep Formu") +
+          ". Form bu prototipte sunucuya gitmez; yalnızca erişilebilirlik örneğidir.";
+      }
+    },
+    {
+      id: "sifre",
+      anahtar: ["sifremi unuttum", "sifre unuttum", "sifre yenile", "parola"],
+      kelime: ["sifre", "parola", "unuttum"],
+      cevap: function () {
+        return "Şifre sıfırlama bu prototipte incelenmedi. " +
+          bag("kapsam-disi/?sayfa=Şifremi Unuttum", "Şifremi Unuttum (kapsam dışı)") +
+          " bilgi sayfasına bakın. Resmî işlem AİS’tedir.";
+      }
+    },
+    {
+      id: "duyuru",
+      anahtar: ["duyuru", "duyurular", "e tep", "etep", "haber"],
+      kelime: ["duyuru", "etep", "haber"],
+      cevap: function () {
+        return "Örnek duyurular: " + bag("duyurular/", "Duyurular") +
+          " (e-TEP, YDS, TUS vb.). Ana sayfa slaytında da özet vardır.";
+      }
+    },
+    {
+      id: "iletisim",
+      anahtar: ["iletisim", "telefon", "adres", "cagri merkezi", "cimer", "bize yazin", "mail", "eposta"],
+      kelime: ["iletisim", "telefon", "adres", "cimer", "cagri"],
+      cevap: function () {
+        return bag("iletisim/", "İletişim") + " sayfasında adres, 444 6796 çağrı merkezi, harita ve örnek form vardır. " +
+          "CİMER bağlantısı da oradadır. Bu prototip formu sunucuya göndermez.";
+      }
+    },
+    {
+      id: "erisim",
+      anahtar: [
+        "erisilebilirlik", "erisilebilir menu", "sesli oku", "ekran okuyucu", "nvda", "voiceover",
+        "kontrast", "yazi boyutu", "sari yuvarlak", "erisim paneli"
+      ],
+      kelime: ["erisilebilirlik", "sesli", "nvda", "kontrast", "yuvarlak"],
+      cevap: function () {
+        return "Sağ alttaki <strong>sarı erişilebilirlik</strong> düğmesini açın. " +
+          "Yazı boyutu, kontrast, odak ve «Sayfayı sesli oku» oradadır. " +
+          "Ekran okuyucunun yerini tutmaz; NVDA veya VoiceOver kullanın. " +
+          "Bu sol alttaki asistan ayrı bir ödev özelliğidir.";
+      }
+    },
+    {
+      id: "kapsam",
+      anahtar: [
+        "kapsam disi", "gorevli islem", "odeme islem", "esdegerlik", "dilekce",
+        "yasakli belge", "hakkimizda", "mevzuat"
+      ],
+      kelime: ["kapsam", "gorevli", "odeme", "esdegerlik", "dilekce", "mevzuat"],
+      cevap: function () {
+        return "Bazı menü linkleri (Görevli İşlemleri, Ödeme, Eşdeğerlikler, Dilekçe vb.) bu ödevde " +
+          bag("kapsam-disi/", "kapsam dışı bilgi sayfası") +
+          "na gider; işlev incelenmemiştir.";
+      }
+    },
+    {
+      id: "anasayfa",
+      anahtar: ["ana sayfa", "anasayfa", "siteye don", "basa don"],
+      kelime: ["anasayfa", "ana", "sayfa"],
+      cevap: function () {
+        return "Ana sayfa: " + bag("anasayfa/", "ÖSYM prototip ana sayfa") +
+          ". Sol üst logoya tıklayınca da oraya dönersiniz.";
+      }
+    },
+    {
+      id: "merhaba",
+      anahtar: ["merhaba", "selam", "gunaydin", "iyi gunler", "hey"],
+      kelime: ["merhaba", "selam"],
+      cevap: function () {
+        return "Merhaba! YKS/TYT/AYT başvurusu, sınav tarihleri, sonuç, AİS, YU No, duyurular, iletişim veya erişilebilirlik menüsü hakkında sorabilirsiniz.";
+      }
+    },
+    {
+      id: "yardim",
+      anahtar: ["yardim", "ne yapabilirsin", "ne biliyorsun", "komutlar"],
+      kelime: ["yardim", "yapabilirsin"],
+      cevap: function () {
+        return "Anahtar kelime ile cevaplarım (API yok). Mikrofonla sorun; tanıma metni kutuya yazılır, düzeltebilirsiniz. " +
+          "Bilmezsem ilgili sayfaya yönlendiririm.";
+      }
+    }
+  ];
+
+  function skorHesapla(soruNorm, madde) {
+    var skor = 0;
+    var i, a, toks, j, k;
+    for (i = 0; i < madde.anahtar.length; i++) {
+      a = normalize(madde.anahtar[i]);
+      if (!a) continue;
+      if (soruNorm === a) skor += 100;
+      else if (soruNorm.indexOf(a) !== -1) skor += 40 + a.length;
+      else if (a.indexOf(soruNorm) !== -1 && soruNorm.length >= 8) skor += 20;
+      /* kısmi: anahtar sözcüklerinin çoğu soruda */
+      toks = a.split(" ");
+      var hit = 0;
+      for (j = 0; j < toks.length; j++) {
+        if (toks[j].length > 2 && soruNorm.indexOf(toks[j]) !== -1) hit++;
+      }
+      if (toks.length && hit / toks.length >= 0.6) skor += 15 * hit;
+    }
+    if (madde.kelime) {
+      for (k = 0; k < madde.kelime.length; k++) {
+        if (soruNorm.indexOf(normalize(madde.kelime[k])) !== -1) skor += 8;
+      }
+    }
+    return skor;
   }
 
   function cevapBul(soru) {
     var n = normalize(soru);
-    if (!n) return "Bir soru yazın veya örneklerden birini seçin.";
-    var i, j, madde, skor, enIyi = null, enSkor = 0;
+    if (!n) return "Bir soru yazın, mikrofonla söyleyin veya örneklerden seçin.";
+    var enIyi = null;
+    var enSkor = 0;
+    var i, s;
     for (i = 0; i < faq.length; i++) {
-      madde = faq[i];
-      skor = 0;
-      for (j = 0; j < madde.anahtar.length; j++) {
-        if (n.indexOf(normalize(madde.anahtar[j])) !== -1) skor += madde.anahtar[j].length;
-      }
-      if (skor > enSkor) {
-        enSkor = skor;
-        enIyi = madde;
+      s = skorHesapla(n, faq[i]);
+      if (s > enSkor) {
+        enSkor = s;
+        enIyi = faq[i];
       }
     }
-    if (enIyi && enSkor > 0) return enIyi.cevap();
-    return "Bunu net bilmiyorum. " +
+    if (enIyi && enSkor >= 12) return enIyi.cevap();
+    return "Bunu net bilmiyorum. Şu sayfalara bakın: " +
       bag("sinav-takvimi/", "Sınav Takvimi") + ", " +
-      bag("ais/", "Aday İşlemleri") + ", " +
-      bag("duyurular/", "Duyurular") + " veya " +
-      bag("iletisim/", "İletişim") + " sayfalarına bakabilirsiniz. " +
-      "Örneğin: «YKS başvurusunu nasıl yapabilirim?» veya «YKS sınav tarihi ne zaman?»";
+      bag("ais/", "AİS") + ", " +
+      bag("duyurular/", "Duyurular") + ", " +
+      bag("iletisim/", "İletişim") + ". " +
+      "Örnek: «YKS başvurusunu nasıl yapabilirim?» veya «YKS sınav tarihi ne zaman?»";
   }
 
-  /* Asistan TTS — erişilebilirlik panel koduna dokunmaz; tarayıcı sentezini paylaşır */
+  /* Tek SpeechRecognitionResult içinden FAQ’ye en uygun alternatifi seç */
+  function enIyiTanima(result) {
+    var adaylar = [];
+    var j, alt, metin, skor, bestFaq;
+    if (!result || !result.length) return "";
+    try {
+      for (j = 0; j < result.length; j++) {
+        alt = result[j];
+        metin = (alt && alt.transcript) || "";
+        if (!metin) continue;
+        bestFaq = 0;
+        faq.forEach(function (m) {
+          var sc = skorHesapla(normalize(metin), m);
+          if (sc > bestFaq) bestFaq = sc;
+        });
+        skor = bestFaq + (typeof alt.confidence === "number" ? alt.confidence * 10 : 0);
+        adaylar.push({ metin: metin, skor: skor });
+      }
+    } catch (e) { /* */ }
+    adaylar.sort(function (a, b) { return b.skor - a.skor; });
+    return adaylar.length ? adaylar[0].metin : "";
+  }
+
   var asistanUtter = null;
   function asistanKonus(metin) {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return;
     var temiz = String(metin || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     if (!temiz) return;
     try {
-      if (asistanUtter && window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-      }
+      if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
       asistanUtter = new SpeechSynthesisUtterance(temiz);
       asistanUtter.lang = "tr-TR";
       asistanUtter.rate = 1;
       window.speechSynthesis.speak(asistanUtter);
-    } catch (e) { /* sessiz */ }
+    } catch (e) { /* */ }
   }
+
+  var avatarSvg =
+    '<svg class="asistan-avatar" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">' +
+    '<circle cx="24" cy="24" r="22" fill="#F7A600" stroke="#1A1A4E" stroke-width="2"/>' +
+    '<circle cx="24" cy="18" r="8" fill="#1A1A4E"/>' +
+    '<path d="M10 38c2-8 8-12 14-12s12 4 14 12" fill="none" stroke="#1A1A4E" stroke-width="2.5" stroke-linecap="round"/>' +
+    "</svg>";
 
   var kokEl = document.createElement("div");
   kokEl.id = "asistan-kok";
   kokEl.className = "asistan-kok";
   kokEl.innerHTML =
-    '<button type="button" class="asistan-ac" id="asistan-ac" aria-expanded="false" aria-controls="asistan-panel">' +
-    "Canlı destek</button>" +
+    '<button type="button" class="asistan-ac" id="asistan-ac" aria-expanded="false" aria-controls="asistan-panel" aria-haspopup="dialog" aria-label="Canlı destek asistanını aç">' +
+    avatarSvg +
+    '<span class="asistan-ac-yazi">Canlı destek</span></button>' +
     '<div class="asistan-panel" id="asistan-panel" role="dialog" aria-modal="false" aria-labelledby="asistan-baslik" hidden>' +
     '<div class="asistan-ust">' +
+    avatarSvg +
     '<h2 id="asistan-baslik" tabindex="-1">Canlı destek asistanı</h2>' +
-    '<button type="button" class="asistan-kapat" id="asistan-kapat" aria-label="Asistanı kapat">×</button>' +
+    '<button type="button" class="asistan-kapat" id="asistan-kapat" aria-label="Asistan panelini kapat">Kapat</button>' +
     "</div>" +
-    '<div class="asistan-sohbet" id="asistan-sohbet" aria-live="polite"></div>' +
+    '<div class="asistan-sohbet" id="asistan-sohbet" aria-live="polite" aria-relevant="additions"></div>' +
     '<p class="asistan-durum" id="asistan-durum" role="status"></p>' +
-    '<div class="asistan-ornek" id="asistan-ornek"></div>' +
+    '<div class="asistan-ornek" id="asistan-ornek" role="group" aria-label="Örnek sorular"></div>' +
     '<form class="asistan-alt" id="asistan-form" action="#" method="get">' +
-    '<label class="sr-only" for="asistan-input">Sorunuz</label>' +
-    '<input id="asistan-input" type="text" autocomplete="off" placeholder="Sorunuzu yazın…">' +
-    '<button type="button" class="dinle" id="asistan-mic" aria-pressed="false" title="Mikrofonla sor">🎤</button>' +
-    '<button type="submit" id="asistan-gonder" title="Gönder">Gönder</button>' +
+    '<label class="sr-only" for="asistan-input">Sorunuz veya ses tanıma metni</label>' +
+    '<input id="asistan-input" type="text" autocomplete="off" placeholder="Sorunuzu yazın veya mikrofonla söyleyin…">' +
+    '<button type="button" class="dinle" id="asistan-mic" aria-pressed="false" aria-label="Mikrofonla soru söyle">Mikrofon</button>' +
+    '<button type="submit" id="asistan-gonder" aria-label="Soruyu gönder">Gönder</button>' +
     "</form></div>";
   document.body.appendChild(kokEl);
 
-  /* sr-only yoksa hafif gizleme */
   if (!document.querySelector("style[data-asistan-sr]")) {
     var srStyle = document.createElement("style");
     srStyle.setAttribute("data-asistan-sr", "1");
-    srStyle.textContent = ".asistan-kok .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}";
+    srStyle.textContent = ".asistan-kok .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}";
     document.head.appendChild(srStyle);
   }
 
@@ -225,6 +389,8 @@
   var micBtn = document.getElementById("asistan-mic");
   var form = document.getElementById("asistan-form");
   var ornekKutu = document.getElementById("asistan-ornek");
+  var kapatBtn = document.getElementById("asistan-kapat");
+  var baslik = document.getElementById("asistan-baslik");
 
   function durumYaz(t) { durum.textContent = t || ""; }
 
@@ -248,22 +414,51 @@
     durumYaz("");
   }
 
+  function odaklanabilirler() {
+    return Array.prototype.slice.call(
+      panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return el.offsetParent !== null || el === baslik;
+    });
+  }
+
   function ac() {
     panel.hidden = false;
     acBtn.setAttribute("aria-expanded", "true");
-    document.getElementById("asistan-baslik").focus();
+    acBtn.setAttribute("aria-label", "Canlı destek asistanını kapat");
+    baslik.focus();
+    durumYaz("Panel açıldı. Yazarak veya mikrofonla sorabilirsiniz. Escape ile kapatın.");
   }
   function kapat() {
     panel.hidden = true;
     acBtn.setAttribute("aria-expanded", "false");
+    acBtn.setAttribute("aria-label", "Canlı destek asistanını aç");
     dinlemeyiDurdur();
+    durumYaz("");
     acBtn.focus();
   }
 
   acBtn.addEventListener("click", function () {
     if (panel.hidden) ac(); else kapat();
   });
-  document.getElementById("asistan-kapat").addEventListener("click", kapat);
+  kapatBtn.addEventListener("click", kapat);
+
+  /* Escape kapat; odak tuzağı yok — Tab serbest, Shift+Tab ilk öğeden açma düğmesine */
+  document.addEventListener("keydown", function (e) {
+    if (panel.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      kapat();
+    }
+  });
+  panel.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || !e.shiftKey) return;
+    var list = odaklanabilirler();
+    if (list.length && document.activeElement === list[0]) {
+      e.preventDefault();
+      acBtn.focus();
+    }
+  });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -272,25 +467,29 @@
     sor(q, true);
   });
 
-  var ornekler = [
+  [
     "YKS başvurusunu nasıl yapabilirim?",
     "YKS sınav tarihi ne zaman?",
-    "AİS nedir?",
+    "AİS girişi nasıl olur?",
+    "YU No talebi nerede?",
     "İletişim bilgileri neler?"
-  ];
-  ornekler.forEach(function (o) {
+  ].forEach(function (o) {
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = o;
-    b.addEventListener("click", function () { sor(o, true); });
+    b.addEventListener("click", function () {
+      input.value = o;
+      sor(o, true);
+      input.value = "";
+    });
     ornekKutu.appendChild(b);
   });
 
   mesajEkle("bot",
-    "Merhaba! ÖSYM erişilebilirlik prototipi için basit bir asistanım. " +
-    "Yazın veya mikrofonla sorun. Örnek: YKS başvurusu veya sınav tarihi.");
+    "Merhaba! Ben temsilci asistanıyım (ödev prototipi). " +
+    "YKS/TYT/AYT başvurusu, sınav tarihleri, sonuç, AİS, YU No, duyurular, iletişim ve erişilebilirlik menüsü hakkında sorun. " +
+    "Mikrofonla konuşunca metin kutuya yazılır; düzelticikten sonra Gönder’e basın.");
 
-  /* STT */
   var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
   var dinliyor = false;
@@ -301,56 +500,76 @@
     if (recognition) {
       try { recognition.stop(); } catch (e) { /* */ }
     }
-    durumYaz("");
   }
 
   if (Recognition) {
     recognition = new Recognition();
     recognition.lang = "tr-TR";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 3;
+    recognition.continuous = false;
+
     recognition.onstart = function () {
       dinliyor = true;
       micBtn.setAttribute("aria-pressed", "true");
-      durumYaz("Dinleniyor… Konuşun, bitince durur.");
+      durumYaz("Dinleniyor (tr-TR)… Konuşun. Metin kutuda görünecek; bitince düzeltebilirsiniz.");
     };
     recognition.onerror = function (ev) {
       dinliyor = false;
       micBtn.setAttribute("aria-pressed", "false");
       var kod = ev && ev.error;
-      if (kod === "not-allowed") durumYaz("Mikrofon izni verilmedi. Tarayıcı adres çubuğundan izin verin.");
-      else if (kod === "no-speech") durumYaz("Ses algılanamadı. Tekrar deneyin.");
+      if (kod === "not-allowed") durumYaz("Mikrofon izni yok. Adres çubuğundan izin verin.");
+      else if (kod === "no-speech") durumYaz("Ses algılanamadı. Tekrar deneyin veya yazın.");
+      else if (kod === "aborted") durumYaz("");
       else durumYaz("Dinleme hatası: " + (kod || "bilinmiyor"));
     };
     recognition.onend = function () {
       dinliyor = false;
       micBtn.setAttribute("aria-pressed", "false");
-    };
-    recognition.onresult = function (ev) {
-      var t = "";
-      try {
-        t = ev.results[0][0].transcript || "";
-      } catch (e) { t = ""; }
-      if (t) {
-        input.value = t;
-        sor(t, true);
+      if (input.value.trim()) {
+        durumYaz("Algılanan metin kutuda. Düzeltebilir veya Gönder’e basabilirsiniz.");
+        input.focus();
+        input.select();
       }
     };
+    recognition.onresult = function (ev) {
+      var interim = "";
+      var finalChunk = "";
+      var i, res;
+      for (i = 0; i < ev.results.length; i++) {
+        res = ev.results[i];
+        if (res.isFinal) {
+          finalChunk += (enIyiTanima(res) || res[0].transcript || "") + " ";
+        } else {
+          interim += (res[0] && res[0].transcript) || "";
+        }
+      }
+      if (finalChunk.trim()) {
+        input.value = finalChunk.trim();
+        durumYaz("Tanıma: «" + input.value + "». Düzeltilip Gönderilebilir.");
+      } else if (interim) {
+        input.value = interim;
+        durumYaz("Dinleniyor: «" + interim + "»…");
+      }
+    };
+
     micBtn.addEventListener("click", function () {
       if (!recognition) return;
       if (dinliyor) {
         dinlemeyiDurdur();
+        durumYaz(input.value.trim() ? "Dinleme durdu. Metni düzeltip Gönder’e basın." : "");
         return;
       }
       try {
+        input.value = "";
         recognition.start();
       } catch (e) {
-        durumYaz("Mikrofon başlatılamadı. HTTPS veya localhost gerekir.");
+        durumYaz("Mikrofon başlatılamadı (HTTPS gerekir).");
       }
     });
   } else {
     micBtn.disabled = true;
-    micBtn.title = "Bu tarayıcıda sesle tanıma yok";
-    durumYaz("Bu tarayıcıda SpeechRecognition yok; yazarak sorabilirsiniz.");
+    micBtn.setAttribute("aria-label", "Mikrofon bu tarayıcıda yok");
+    durumYaz("SpeechRecognition yok; yazarak sorun.");
   }
 })();
