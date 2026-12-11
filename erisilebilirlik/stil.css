@@ -391,9 +391,30 @@ html[data-koyu="1"] .disclosure-btn[aria-expanded="true"] { background: #1c1c4a;
   border: 2px solid var(--dil-cerceve);
   border-radius: 8px;
 }
-#dil-listesi li { margin: 0; padding: 0.45rem 0.7rem; min-height: 44px; display: flex; align-items: center; }
+#dil-listesi li { margin: 0; padding: 0.25rem; min-height: 44px; display: flex; align-items: center; }
 #dil-listesi [aria-current="true"] { font-weight: 800; }
-.dil-yok { color: var(--dil-metin); }
+.dil-sec {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dil-metin);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dil-sec[aria-current="true"] {
+  border-color: var(--dil-cerceve);
+  background: var(--dil-hover);
+}
+.dil-sec:focus-visible {
+  outline: 3px solid var(--odak);
+  outline-offset: 2px;
+}
+.dil-yok { color: var(--dil-metin); padding: 0.45rem 0.7rem; }
 .dil-durum { margin: 0.35rem 0 0; font-size: 0.9rem; }
 .dil-durum:empty { display: none; }
 

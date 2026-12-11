@@ -93,6 +93,8 @@
       state.baglanti = true;
     }
     if (profiller.dehb) { state.animasyon = true; state.maske = true; }
+    /* İşitme engelli: sesli okuma/yanıt kapalı; TİD vurgusu asistan tarafında */
+    if (profiller.isitme) { state.animasyon = true; }
   }
 
   function svg(ic) {
@@ -185,6 +187,7 @@
     ["nobet", "Nöbet Güvenli Profil", "Animasyonu durdurur, otomatik slaytı keser ve doygunluğu azaltır."],
     ["kisitli", "Kısıtlı Görme Profili", "Metin boyutunu bir kademe büyütür, kontrastı ve odak çizgisini güçlendirir."],
     ["gorme", "Görme Engelli Profili", "Ekran okuyucunun yerini tutmaz. NVDA, VoiceOver veya bu menüdeki Sesli okuma bölümünü kullanın."],
+    ["isitme", "İşitme Engelli Profili", "Asistan sesli yanıtını kapatır ve Türk İşaret Dili (TİD) görüntülü destek düğmesini vurgular. Gerçek kamera açılmaz."],
     ["disleksi", "Disleksi Profili", "Harf ve satır aralığını açar, metni sola hizalar, okuma kılavuzunu açar."],
     ["yasli", "Yaşlılık Profili", "Metni ve satır aralığını büyütür, imleci büyütür, bağlantıları vurgular."],
     ["dehb", "DEHB/Odak Profili", "Animasyonu durdurur ve okuma maskesini açar."]
@@ -291,11 +294,20 @@
     else duyur(ad + (state[anahtar] ? " açıldı" : " kapatıldı"));
   }
 
+  function profilOlay() {
+    try {
+      window.dispatchEvent(new CustomEvent("osym-erisim-profil", {
+        detail: { profiller: Object.assign({}, profiller) }
+      }));
+    } catch (e) { /* */ }
+  }
+
   function profilToggle(id, ad) {
     dokunuldu = true;
     profiller[id] = !profiller[id];
     hesapla();
     uygula();
+    profilOlay();
     duyur(ad + (profiller[id] ? " açıldı" : " kapatıldı"));
   }
 
@@ -310,6 +322,7 @@
     hesapla();
     try { localStorage.removeItem(ANAHTAR); } catch (e) {}
     uygula();
+    profilOlay();
     /* WCAG 4.1.3 Durum Mesajları */
     durum.textContent = "Ayarlar sıfırlandı";
   }
@@ -384,6 +397,36 @@
   else dokunuldu = true;
   hesapla();
   uygula();
+  profilOlay();
+
+  /* TR/EN: profil adları */
+  var profilAdEn = {
+    nobet: ["Seizure Safe Profile", "Stops animation, cuts auto-slide, lowers saturation."],
+    kisitli: ["Low Vision Profile", "Increases text size, contrast and focus outline."],
+    gorme: ["Blind Profile", "Does not replace a screen reader. Use NVDA, VoiceOver or Spoken reading."],
+    isitme: ["Deaf / Hard of Hearing Profile", "Turns off assistant spoken reply and highlights the TİD video support button. Camera is not opened."],
+    disleksi: ["Dyslexia Profile", "Increases letter/line spacing, left-aligns text, opens reading guide."],
+    yasli: ["Senior Profile", "Larger text and line spacing, bigger cursor, highlighted links."],
+    dehb: ["ADHD / Focus Profile", "Stops animation and opens reading mask."]
+  };
+  window.addEventListener("osym-dil", function () {
+    var en = document.documentElement.lang === "en";
+    profilTanim.forEach(function (p) {
+      var btn = document.getElementById("profil-" + p[0]);
+      var not = document.getElementById("profil-not-" + p[0]);
+      if (!btn || !not) return;
+      var ad = btn.querySelector(".ad");
+      if (en && profilAdEn[p[0]]) {
+        if (ad) ad.textContent = profilAdEn[p[0]][0];
+        not.textContent = profilAdEn[p[0]][1];
+      } else {
+        if (ad) ad.textContent = p[1];
+        not.textContent = p[2];
+      }
+    });
+    var h = document.getElementById("erisim-baslik");
+    if (h) h.textContent = en ? "Accessibility menu" : "Erişilebilirlik menüsü";
+  });
 
 /* Menü, dil, arama: erisilebilirlik/chrome.js */
 

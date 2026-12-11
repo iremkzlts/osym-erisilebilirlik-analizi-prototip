@@ -107,7 +107,7 @@
     });
   }
 
-  /* Dil: English / العربية bağlantı değil */
+  /* Dil: TR/EN (i18n.js); العربية prototipte yok */
   var dilBtn = document.getElementById("dil-btn");
   var dilListe = document.getElementById("dil-listesi");
   var dilDurum = document.getElementById("dil-durum");
@@ -152,7 +152,10 @@
       var kutu = document.getElementById("arama-durum");
       if (!kutu) return;
       kutu.hidden = false;
-      kutu.textContent = "Arama bu prototipte sonuç üretmez. Duyurular ve sınav takvimi sayfalarını kullanın.";
+      var en = document.documentElement.lang === "en";
+      kutu.textContent = en
+        ? "Search does not return results in this prototype. Use Announcements and Exam Calendar."
+        : "Arama bu prototipte sonuç üretmez. Duyurular ve sınav takvimi sayfalarını kullanın.";
       kutu.focus();
     });
   }
@@ -190,10 +193,14 @@
   window.addEventListener("scroll", yukariGoster, { passive: true });
   yukariGoster();
 
-  /* Canlı destek asistanı (FAQ + Web Speech) — ayrı dosya */
-  (function asistanYukle() {
+  /* i18n + canlı destek — her sayfada chrome.js ile */
+  (function ekYukle() {
     var me = document.querySelector('script[src*="chrome.js"]');
     if (!me || !me.src) return;
+    var i18n = document.createElement("script");
+    i18n.src = me.src.replace(/chrome\.js(\?.*)?$/, "i18n.js");
+    i18n.defer = true;
+    document.body.appendChild(i18n);
     var s = document.createElement("script");
     s.src = me.src.replace(/chrome\.js(\?.*)?$/, "asistan.js");
     s.defer = true;

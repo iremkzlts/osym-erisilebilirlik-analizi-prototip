@@ -167,6 +167,34 @@
   text-decoration: underline;
 }
 
+.asistan-tid-satir {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.75rem 0.2rem;
+  border-top: 1px solid #d5d7e8;
+  background: #fff;
+}
+.asistan-tid {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 2px solid #1A1A4E;
+  border-radius: 8px;
+  background: #fff;
+  color: #1A1A4E;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.asistan-tid-ikon { flex: 0 0 auto; }
+.asistan-tid--vurgulu {
+  background: #F7A600;
+  box-shadow: 0 0 0 3px #1A1A4E;
+}
 .asistan-ornek {
   flex: 0 0 auto;
   display: flex;
@@ -175,6 +203,82 @@
   padding: 0.45rem 0.75rem;
   border-top: 1px solid #d5d7e8;
   background: #fff;
+}
+
+/* TİD dialog — 320px taşmasın, kontrast */
+.tid-overlay {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  background: rgba(10, 12, 48, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+.tid-overlay[hidden] { display: none !important; }
+.tid-dialog {
+  width: min(22rem, calc(100vw - 1.5rem));
+  max-height: min(90vh, 34rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  color: #1A1A4E;
+  border: 2px solid #1A1A4E;
+  border-radius: 12px;
+  padding: 1rem 1rem 1.1rem;
+  box-sizing: border-box;
+}
+.tid-dialog h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: #1A1A4E;
+}
+.tid-dialog p {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #1A1A4E;
+}
+.tid-aksiyon,
+.tid-oturum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+.tid-oturum { flex-direction: column; }
+.tid-baslat,
+.tid-vazgec,
+.tid-bitir {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.85rem;
+  border: 2px solid #1A1A4E;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tid-baslat,
+.tid-bitir {
+  background: #F7A600;
+  color: #1A1A4E;
+}
+.tid-vazgec {
+  background: #fff;
+  color: #1A1A4E;
+}
+body.tid-acik { overflow: hidden; }
+@media (max-width: 320px) {
+  .tid-dialog {
+    width: calc(100vw - 1rem);
+    padding: 0.75rem;
+  }
+  .asistan-tid-yazi { font-size: 0.78rem; }
 }
 .asistan-ornek button,
 .asistan-chip {

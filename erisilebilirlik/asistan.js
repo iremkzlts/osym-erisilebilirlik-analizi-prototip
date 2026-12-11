@@ -1,7 +1,18 @@
-/* Canlı destek asistanı — FAQ + Web Speech. Erişilebilirlik panel TTS’ine dokunmaz. */
+/* Canlı destek asistanı — FAQ + Groq STT + TİD prototip. Erişilebilirlik panel TTS’ine dokunmaz. */
 (function () {
   "use strict";
   if (document.getElementById("asistan-kok")) return;
+
+  function dil() {
+    try {
+      return (localStorage.getItem("osymDil") || "tr").toLowerCase() === "en" ? "en" : "tr";
+    } catch (e) {
+      return "tr";
+    }
+  }
+  function L(tr, en) {
+    return dil() === "en" ? en : tr;
+  }
 
   var scriptEl = document.currentScript;
   var cssHref = scriptEl
@@ -64,7 +75,8 @@
         "yks basvuru", "yks basvurusu", "yks basvurusunu", "yks nasil", "yks nasil yap",
         "yks ye nasil", "yks e nasil", "yuksekogretim basvuru", "tyt basvuru", "ayt basvuru",
         "yks basvurusunu nasil yapabilirim", "nasil basvuru yaparim", "basvuru adim",
-        "yks kayit", "yks basvuru adimlari", "tyt ayt basvuru"
+        "yks kayit", "yks basvuru adimlari", "tyt ayt basvuru",
+        "how can i apply for yks", "yks application", "apply for yks", "how to apply yks"
       ],
       kelime: ["yks", "tyt", "ayt", "basvuru", "basvurusu", "nasil", "yapabilirim", "adim"],
       cevap: function () {
@@ -74,15 +86,30 @@
           "3) İlgili sınav dönemini seçip başvuru formunu doldurun. " +
           "4) Ödeme ve onay adımları resmî AİS’tedir; burada örneklenmez. " +
           "Tarihler için " + bag("sinav-takvimi/#takvim-yks", "YKS takvimi") + "ne bakın.";
+      },
+      cevapEn: function () {
+        return "<strong>YKS / TYT / AYT application (prototype summary):</strong> " +
+          "1) Go to " + bag("ais/", "Candidate Services (AIS)") + ". " +
+          "2) Sign in with ID and password (no real sign-in in this prototype). " +
+          "3) Choose the exam period and fill the form. " +
+          "4) Payment/confirm steps are on official AIS only. " +
+          "Dates: " + bag("sinav-takvimi/#takvim-yks", "YKS calendar") + ".";
       }
     },
     {
       id: "yks-tarih",
-      anahtar: ["yks tarihi", "yks ne zaman", "yks sinav", "yks sinavi", "yks tarih", "tyt ne zaman", "ayt ne zaman"],
+      anahtar: [
+        "yks tarihi", "yks ne zaman", "yks sinav", "yks sinavi", "yks tarih", "tyt ne zaman", "ayt ne zaman",
+        "when is the yks exam", "yks exam date", "yks date"
+      ],
       kelime: ["yks", "tyt", "ayt", "tarih", "ne", "zaman", "sinav"],
       cevap: function () {
         return "Örnek takvim: <strong>YKS 2026</strong> sınavı 20 Haziran 2026; başvuru 1–15 Şubat 2026. " +
           bag("sinav-takvimi/#takvim-yks", "YKS satırına git") + ".";
+      },
+      cevapEn: function () {
+        return "Sample calendar: <strong>YKS 2026</strong> exam 20 June 2026; application 1–15 February 2026. " +
+          bag("sinav-takvimi/#takvim-yks", "Go to YKS row") + ".";
       }
     },
     {
@@ -160,20 +187,34 @@
     },
     {
       id: "ais",
-      anahtar: ["ais", "aday islem", "aday islemleri", "ais nedir", "ais giris", "ais e gir", "sisteme gir"],
+      anahtar: [
+        "ais", "aday islem", "aday islemleri", "ais nedir", "ais giris", "ais e gir", "sisteme gir",
+        "how do i sign in to ais", "ais login", "sign in to ais"
+      ],
       kelime: ["ais", "aday", "islem", "giris"],
       cevap: function () {
         return "AİS = Aday İşlemleri Sistemi. Prototip: " + bag("ais/", "AİS Ana Sayfa") +
           ". Giriş paneli örnek T.C. / şifre alanları içerir; veri gönderilmez. İşlem takvimi tablosu aynı sayfadadır.";
+      },
+      cevapEn: function () {
+        return "AIS = Candidate Services System. Prototype: " + bag("ais/", "AIS home") +
+          ". Sign-in fields are sample only; nothing is submitted.";
       }
     },
     {
       id: "yuno",
-      anahtar: ["yu no", "yuno", "yu numarasi", "yu no talep", "yabanci uyruk"],
+      anahtar: [
+        "yu no", "yuno", "yu numarasi", "yu no talep", "yabanci uyruk",
+        "where is the yu no request", "yu number", "yu no form"
+      ],
       kelime: ["yuno", "yu", "numara", "talep", "yabanci"],
       cevap: function () {
         return "YU No talebi örneği: " + bag("ais/yu-no-talep/", "YU No Talep Formu") +
           ". Form bu prototipte sunucuya gitmez; yalnızca erişilebilirlik örneğidir.";
+      },
+      cevapEn: function () {
+        return "YU No request sample: " + bag("ais/yu-no-talep/", "YU No request form") +
+          ". The form is not submitted in this prototype.";
       }
     },
     {
@@ -197,11 +238,18 @@
     },
     {
       id: "iletisim",
-      anahtar: ["iletisim", "telefon", "adres", "cagri merkezi", "cimer", "bize yazin", "mail", "eposta"],
+      anahtar: [
+        "iletisim", "telefon", "adres", "cagri merkezi", "cimer", "bize yazin", "mail", "eposta",
+        "what are the contact details", "contact", "phone", "address"
+      ],
       kelime: ["iletisim", "telefon", "adres", "cimer", "cagri"],
       cevap: function () {
         return bag("iletisim/", "İletişim") + " sayfasında adres, 444 6796 çağrı merkezi, harita ve örnek form vardır. " +
           "CİMER bağlantısı da oradadır. Bu prototip formu sunucuya göndermez.";
+      },
+      cevapEn: function () {
+        return "On the " + bag("iletisim/", "Contact") +
+          " page: address, call centre 444 6796, map and a sample form (not submitted).";
       }
     },
     {
@@ -286,7 +334,12 @@
 
   function cevapBul(soru) {
     var n = normalize(soru);
-    if (!n) return "Bir soru yazın, mikrofonla söyleyin veya örneklerden seçin.";
+    if (!n) {
+      return L(
+        "Bir soru yazın, mikrofonla söyleyin veya örneklerden seçin.",
+        "Type a question, use the microphone, or pick a sample."
+      );
+    }
     var enIyi = null;
     var enSkor = 0;
     var i, s;
@@ -297,13 +350,24 @@
         enIyi = faq[i];
       }
     }
-    if (enIyi && enSkor >= 12) return enIyi.cevap();
-    return "Bunu net bilmiyorum. Şu sayfalara bakın: " +
-      bag("sinav-takvimi/", "Sınav Takvimi") + ", " +
-      bag("ais/", "AİS") + ", " +
-      bag("duyurular/", "Duyurular") + ", " +
-      bag("iletisim/", "İletişim") + ". " +
-      "Örnek: «YKS başvurusunu nasıl yapabilirim?» veya «YKS sınav tarihi ne zaman?»";
+    if (enIyi && enSkor >= 12) {
+      if (dil() === "en" && typeof enIyi.cevapEn === "function") return enIyi.cevapEn();
+      return enIyi.cevap();
+    }
+    return L(
+      "Bunu net bilmiyorum. Şu sayfalara bakın: " +
+        bag("sinav-takvimi/", "Sınav Takvimi") + ", " +
+        bag("ais/", "AİS") + ", " +
+        bag("duyurular/", "Duyurular") + ", " +
+        bag("iletisim/", "İletişim") + ". " +
+        "Örnek: «YKS başvurusunu nasıl yapabilirim?» veya «YKS sınav tarihi ne zaman?»",
+      "I’m not sure. See: " +
+        bag("sinav-takvimi/", "Exam Calendar") + ", " +
+        bag("ais/", "AIS") + ", " +
+        bag("duyurular/", "Announcements") + ", " +
+        bag("iletisim/", "Contact") + ". " +
+        "Example: “How can I apply for YKS?” or “When is the YKS exam?”"
+    );
   }
 
   /* Tek SpeechRecognitionResult içinden FAQ’ye en uygun alternatifi seç */
@@ -411,9 +475,9 @@
           if (/^tr/i.test(sesler[i].lang || "")) { tr = sesler[i]; break; }
         }
         asistanUtter = new SpeechSynthesisUtterance(temiz);
-        asistanUtter.lang = "tr-TR";
+        asistanUtter.lang = dil() === "en" ? "en-US" : "tr-TR";
         asistanUtter.rate = 1;
-        if (tr) asistanUtter.voice = tr;
+        if (dil() !== "en" && tr) asistanUtter.voice = tr;
         asistanUtter.onend = function () {
           if (asistanUtter === this) asistanUtter = null;
         };
@@ -463,6 +527,13 @@
     "</div>" +
     "</div>" +
     '<div class="asistan-sohbet" id="asistan-sohbet" aria-live="polite" aria-relevant="additions"></div>' +
+    '<div class="asistan-tid-satir">' +
+    '<button type="button" class="asistan-tid" id="asistan-tid" aria-haspopup="dialog" aria-controls="tid-dialog">' +
+    '<svg class="asistan-tid-ikon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+    '<path fill="currentColor" d="M7.5 3.5a1.5 1.5 0 0 1 1.5 1.5v6h1V4a1.5 1.5 0 0 1 3 0v7h1V5.5a1.5 1.5 0 0 1 3 0V14h1V8.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5H11a6 6 0 0 1-6-6V5a1.5 1.5 0 0 1 2.5-1.5z"/>' +
+    "</svg>" +
+    '<span class="asistan-tid-yazi" id="asistan-tid-yazi">Türk İşaret Dili ile görüntülü destek</span></button>' +
+    "</div>" +
     '<div class="asistan-ornek" id="asistan-ornek" role="group" aria-label="Örnek sorular"></div>' +
     '<div class="asistan-altlik" id="asistan-altlik">' +
     '<p class="asistan-durum" id="asistan-durum" role="status"></p>' +
@@ -503,6 +574,27 @@
     '<button type="submit" id="asistan-gonder">Gönder</button>' +
     "</form>" +
     "</div></div>";
+  /* TİD görüntülü destek diyaloğu — kamera AÇILMAZ (prototip) */
+  var tidEl = document.createElement("div");
+  tidEl.id = "tid-overlay";
+  tidEl.className = "tid-overlay";
+  tidEl.hidden = true;
+  tidEl.innerHTML =
+    '<div class="tid-dialog" id="tid-dialog" role="dialog" aria-modal="true" aria-labelledby="tid-baslik" tabindex="-1">' +
+    '<h2 id="tid-baslik" tabindex="-1">Türk İşaret Dili ile görüntülü destek</h2>' +
+    '<p id="tid-aciklama">İşaret dili tercümanı ile görüntülü destek prototipidir. Resmî ÖSYM hizmeti değildir.</p>' +
+    '<p id="tid-saat"><strong>Çalışma saatleri:</strong> 08.30–17.30</p>' +
+    '<p id="tid-kamera">Kamera notu: Bu prototipte tarayıcı kamerası <strong>açılmaz</strong>; görüntü veya kayıt alınmaz.</p>' +
+    '<div class="tid-aksiyon" id="tid-aksiyon">' +
+    '<button type="button" class="tid-baslat" id="tid-baslat">Başlat</button>' +
+    '<button type="button" class="tid-vazgec" id="tid-vazgec">Vazgeç</button>' +
+    "</div>" +
+    '<div class="tid-oturum" id="tid-oturum" hidden>' +
+    '<p id="tid-status-1" role="status">Tercüman bağlanıyor…</p>' +
+    '<p id="tid-status-2" role="status">Prototip: gerçek görüşme yapılmaz</p>' +
+    '<button type="button" class="tid-bitir" id="tid-bitir">Bitir</button>' +
+    "</div></div>";
+  kokEl.appendChild(tidEl);
   document.body.appendChild(kokEl);
 
   if (!document.querySelector("style[data-asistan-sr]")) {
@@ -536,8 +628,15 @@
 
   function sesliToggleGuncelle() {
     sesliBtn.setAttribute("aria-pressed", sesliYanitAcik ? "true" : "false");
-    sesliBtn.setAttribute("aria-label", sesliYanitAcik ? "Sesli yanıt açık" : "Sesli yanıt kapalı");
-    sesliBtn.textContent = sesliYanitAcik ? "Sesli yanıt: açık" : "Sesli yanıt: kapalı";
+    sesliBtn.setAttribute(
+      "aria-label",
+      sesliYanitAcik
+        ? L("Sesli yanıt açık", "Spoken reply on")
+        : L("Sesli yanıt kapalı", "Spoken reply off")
+    );
+    sesliBtn.textContent = sesliYanitAcik
+      ? L("Sesli yanıt: açık", "Spoken reply: on")
+      : L("Sesli yanıt: kapalı", "Spoken reply: off");
   }
   sesliBtn.addEventListener("click", function () {
     sesliYanitAcik = !sesliYanitAcik;
@@ -675,30 +774,45 @@
     sor(q);
   });
 
-  var ornekSorular = [
+  var ornekTR = [
     "YKS başvurusunu nasıl yapabilirim?",
     "YKS sınav tarihi ne zaman?",
     "AİS girişi nasıl olur?",
     "YU No talebi nerede?",
     "İletişim bilgileri neler?"
   ];
-  ornekSorular.forEach(function (o) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "asistan-chip";
-    b.textContent = o;
-    b.setAttribute("aria-label", "Örnek soru: " + o);
-    b.addEventListener("click", function () {
-      try { dinlemeyiDurdur(); } catch (e) { /* */ }
-      input.value = "";
-      sor(o);
+  var ornekEN = [
+    "How can I apply for YKS?",
+    "When is the YKS exam?",
+    "How do I sign in to AIS?",
+    "Where is the YU No request?",
+    "What are the contact details?"
+  ];
+
+  function chipleriKur() {
+    ornekKutu.innerHTML = "";
+    var liste = dil() === "en" ? ornekEN : ornekTR;
+    liste.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "asistan-chip";
+      b.textContent = o;
+      b.setAttribute("aria-label", L("Örnek soru: ", "Sample question: ") + o);
+      b.addEventListener("click", function () {
+        try { dinlemeyiDurdur(); } catch (e) { /* */ }
+        input.value = "";
+        sor(ornekTR[i]);
+      });
+      ornekKutu.appendChild(b);
     });
-    ornekKutu.appendChild(b);
-  });
+  }
+  chipleriKur();
 
   mesajEkle("bot",
-    "Merhaba! Öneri seçin veya yazın — cevaplar sesli okunur. " +
-    "Mikrofon için Gelişmiş’ten ücretsiz <strong>Groq</strong> anahtarı kaydedin.");
+    L(
+      "Merhaba! Öneri seçin veya yazın — cevaplar sesli okunur. Mikrofon için Gelişmiş’ten ücretsiz <strong>Groq</strong> anahtarı kaydedin. TİD görüntülü destek üsttedir.",
+      "Hello! Pick a sample or type — replies can be spoken. For the mic, save a free <strong>Groq</strong> key under Advanced. TİD video support is above the samples."
+    ));
 
   /* ——— Groq API anahtarı (localStorage; ASLA commit edilmez) ——— */
   var LS_GROQ = "osymAsistanGroqKey";
@@ -1164,8 +1278,170 @@
 
   if (!(navigator.mediaDevices && window.MediaRecorder) && !Recognition) {
     micBtn.disabled = true;
-    micBtn.setAttribute("aria-label", "Mikrofon bu tarayıcıda yok");
+    micBtn.setAttribute("aria-label", L("Mikrofon bu tarayıcıda yok", "Microphone not available in this browser"));
   }
+
+  /* ——— TİD dialog (odak tuzağı, Esc, kamera yok) ——— */
+  var tidBtn = document.getElementById("asistan-tid");
+  var tidYazi = document.getElementById("asistan-tid-yazi");
+  var tidOverlay = document.getElementById("tid-overlay");
+  var tidDialog = document.getElementById("tid-dialog");
+  var tidBaslik = document.getElementById("tid-baslik");
+  var tidAciklama = document.getElementById("tid-aciklama");
+  var tidSaat = document.getElementById("tid-saat");
+  var tidKamera = document.getElementById("tid-kamera");
+  var tidAksiyon = document.getElementById("tid-aksiyon");
+  var tidOturum = document.getElementById("tid-oturum");
+  var tidBaslat = document.getElementById("tid-baslat");
+  var tidVazgec = document.getElementById("tid-vazgec");
+  var tidBitir = document.getElementById("tid-bitir");
+  var tidSt1 = document.getElementById("tid-status-1");
+  var tidSt2 = document.getElementById("tid-status-2");
+  var tidOncekiOdak = null;
+
+  function tidOdaklanabilir() {
+    return Array.prototype.slice.call(
+      tidDialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return !el.closest("[hidden]") && (el.offsetParent !== null || el === tidBaslik);
+    });
+  }
+
+  function tidUiDil() {
+    if (!tidBtn) return;
+    tidYazi.textContent = L(
+      "Türk İşaret Dili ile görüntülü destek",
+      "Video support in Turkish Sign Language (TİD)"
+    );
+    tidBtn.setAttribute(
+      "aria-label",
+      L("Türk İşaret Dili ile görüntülü destek", "Turkish Sign Language video support")
+    );
+    tidBaslik.textContent = L(
+      "Türk İşaret Dili ile görüntülü destek",
+      "Turkish Sign Language video support"
+    );
+    tidAciklama.textContent = L(
+      "İşaret dili tercümanı ile görüntülü destek prototipidir. Resmî ÖSYM hizmeti değildir.",
+      "Prototype for video support with a sign-language interpreter. Not an official ÖSYM service."
+    );
+    tidSaat.innerHTML = L(
+      "<strong>Çalışma saatleri:</strong> 08.30–17.30",
+      "<strong>Hours:</strong> 08:30–17:30"
+    );
+    tidKamera.innerHTML = L(
+      "Kamera notu: Bu prototipte tarayıcı kamerası <strong>açılmaz</strong>; görüntü veya kayıt alınmaz.",
+      "Camera note: This prototype does <strong>not</strong> open the browser camera; no video is captured."
+    );
+    tidBaslat.textContent = L("Başlat", "Start");
+    tidVazgec.textContent = L("Vazgeç", "Cancel");
+    tidBitir.textContent = L("Bitir", "End");
+    tidSt1.textContent = L("Tercüman bağlanıyor…", "Connecting to interpreter…");
+    tidSt2.textContent = L("Prototip: gerçek görüşme yapılmaz", "Prototype: no real call takes place");
+  }
+
+  function tidKapat() {
+    tidOverlay.hidden = true;
+    tidOturum.hidden = true;
+    tidAksiyon.hidden = false;
+    document.body.classList.remove("tid-acik");
+    if (tidOncekiOdak && typeof tidOncekiOdak.focus === "function") {
+      try { tidOncekiOdak.focus(); } catch (e) { tidBtn.focus(); }
+    } else {
+      tidBtn.focus();
+    }
+    tidOncekiOdak = null;
+  }
+
+  function tidAc() {
+    tidUiDil();
+    tidOncekiOdak = document.activeElement;
+    tidOturum.hidden = true;
+    tidAksiyon.hidden = false;
+    tidOverlay.hidden = false;
+    document.body.classList.add("tid-acik");
+    tidBaslik.focus();
+  }
+
+  function tidBaslatProto() {
+    /* Gerçek kamera AÇILMAZ — getUserMedia çağrılmaz */
+    tidAksiyon.hidden = true;
+    tidOturum.hidden = false;
+    tidSt1.textContent = L("Tercüman bağlanıyor…", "Connecting to interpreter…");
+    tidSt2.textContent = L("Prototip: gerçek görüşme yapılmaz", "Prototype: no real call takes place");
+    tidBitir.focus();
+  }
+
+  tidBtn.addEventListener("click", tidAc);
+  tidVazgec.addEventListener("click", tidKapat);
+  tidBitir.addEventListener("click", tidKapat);
+  tidBaslat.addEventListener("click", tidBaslatProto);
+  tidOverlay.addEventListener("click", function (e) {
+    if (e.target === tidOverlay) tidKapat();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || tidOverlay.hidden) return;
+    e.preventDefault();
+    e.stopPropagation();
+    tidKapat();
+  }, true);
+  tidDialog.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var list = tidOdaklanabilir();
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === tidBaslik)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  /* İşitme Engelli profili → sesli yanıt kapalı + TİD vurgulu */
+  function isitmeUygula(prof) {
+    var acik = !!(prof && prof.isitme);
+    tidBtn.classList.toggle("asistan-tid--vurgulu", acik);
+    if (acik) {
+      sesliYanitAcik = false;
+      sesliToggleGuncelle();
+      ttsDurdur();
+      durumYaz(L(
+        "İşitme Engelli profili: sesli yanıt kapalı; TİD düğmesi vurgulu.",
+        "Hearing profile: spoken reply off; TİD button highlighted."
+      ));
+    }
+  }
+  window.addEventListener("osym-erisim-profil", function (ev) {
+    isitmeUygula(ev.detail && ev.detail.profiller);
+  });
+  /* Kayıtlı profili oku */
+  try {
+    var er = JSON.parse(localStorage.getItem("osym-erisim") || "{}");
+    if (er && er.profiller) isitmeUygula(er.profiller);
+  } catch (e) { /* */ }
+
+  function asistanUiDil() {
+    acBtn.querySelector(".asistan-ac-yazi").textContent = L("Canlı destek", "Live support");
+    acBtn.setAttribute("aria-label", panel.hidden
+      ? L("Canlı destek asistanını aç", "Open live support assistant")
+      : L("Canlı destek asistanını kapat", "Close live support assistant"));
+    baslik.textContent = L("Canlı destek", "Live support");
+    kucultBtn.setAttribute("aria-label", L("Küçült", "Minimize"));
+    geriBtn.setAttribute("aria-label", L("Geri yükle", "Restore"));
+    kapatBtn.setAttribute("aria-label", L("Kapat", "Close"));
+    ornekKutu.setAttribute("aria-label", L("Örnek sorular", "Sample questions"));
+    input.placeholder = L("Sorunuzu yazın…", "Type your question…");
+    document.getElementById("asistan-gonder").textContent = L("Gönder", "Send");
+    sesliToggleGuncelle();
+    chipleriKur();
+    tidUiDil();
+    micUiGuncelle(!!dinliyor);
+  }
+  window.addEventListener("osym-dil", asistanUiDil);
+  asistanUiDil();
 
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
     window.speechSynthesis.addEventListener("voiceschanged", function () {});
