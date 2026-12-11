@@ -206,12 +206,26 @@
       return el;
     }
     function tidYukle() {
+      var cssHref = me.src.replace(/chrome\.js(\?.*)?$/, "tid.css");
+      if (!document.querySelector('link[href*="tid.css"]')) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = cssHref;
+        document.head.appendChild(link);
+      }
+      if (!document.querySelector('script[src*="tid.js"]')) {
+        yukle("tid.js");
+      }
+    }
+    /* CSS’i erken bağla (200); JS asistan sonrası */
+    (function tidCssErken() {
+      var cssHref = me.src.replace(/chrome\.js(\?.*)?$/, "tid.css");
+      if (document.querySelector('link[href*="tid.css"]')) return;
       var link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = me.src.replace(/chrome\.js(\?.*)?$/, "tid.css");
+      link.href = cssHref;
       document.head.appendChild(link);
-      yukle("tid.js");
-    }
+    })();
     yukle("ceviri-en.js", function () {
       yukle("i18n.js", function () {
         yukle("asistan.js", tidYukle);

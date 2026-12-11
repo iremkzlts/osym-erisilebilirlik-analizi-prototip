@@ -1381,9 +1381,9 @@
     tidOncekiOdak = null;
   }
 
-  function tidAc() {
+  function tidAc(odakEl) {
     tidUiDil();
-    tidOncekiOdak = document.activeElement;
+    tidOncekiOdak = odakEl || document.activeElement;
     tidTimerTemizle();
     tidVideoAlanKaldir();
     tidOturum.hidden = true;
@@ -1402,7 +1402,7 @@
     tidSt1.textContent = L("Tercüman bağlanıyor…", "Connecting to interpreter…");
     tidSt2.textContent = L("Prototip: gerçek görüşme yapılmaz", "Prototype: no real call takes place");
 
-    if (!window.osymTid) {
+    if (!window.osymTid || typeof window.osymTid.figur !== "function") {
       tidBitir.focus();
       return;
     }
@@ -1412,23 +1412,25 @@
       var alan = document.createElement("div");
       alan.id = "tid-video-alan";
       alan.className = "tid-video";
+      /* Figür yalnızca kullanıcı tid.js → osymTid.figur() */
       alan.innerHTML =
-        (window.osymTid.figurHtml || "") +
-        '<span class="tid-video-canli">' + (dil() === "en" ? "LIVE" : "CANLI") + "</span>" +
+        window.osymTid.figur() +
+        '<span class="tid-video-canli" aria-hidden="true">' + (dil() === "en" ? "LIVE" : "CANLI") + "</span>" +
         '<p class="tid-video-altyazi" id="tid-video-altyazi" role="status"></p>';
       tidOturum.insertBefore(alan, tidSt2);
 
       var svg = alan.querySelector("svg");
       var cumleler = window.osymTid.gorusmeCumleleri || [];
       var alty = document.getElementById("tid-video-altyazi");
+      tidBagIdx = 0;
       function yazAlty() {
         if (!cumleler.length || !alty) return;
         var c = cumleler[tidBagIdx % cumleler.length];
-        alty.textContent = dil() === "en" ? c[1] : c[0];
+        /* gorusmeCumleleri: [tr, en] */
+        alty.textContent = dil() === "en" ? (c[1] || c[0]) : (c[0] || c[1]);
         tidBagIdx += 1;
       }
-      tidBagIdx = 0;
-      yazAlty();
+      yazAlty(); /* hemen */
       if (window.osymTid.hareketAzalt && window.osymTid.hareketAzalt()) {
         try {
           if (svg && typeof svg.pauseAnimations === "function") svg.pauseAnimations();
