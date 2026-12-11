@@ -470,32 +470,19 @@
     '<button type="button" class="asistan-sesli-toggle" id="asistan-sesli" aria-pressed="true" aria-label="Sesli yanıt açık">Sesli yanıt: açık</button>' +
     "</div>" +
     '<details class="asistan-gelismis" id="asistan-gelismis">' +
-    "<summary>Gelişmiş — ses tanıma (Groq)</summary>" +
+    "<summary>Gelişmiş — Groq ses tanıma</summary>" +
     '<div class="asistan-gelismis-govde">' +
     '<p class="asistan-api-yardim">' +
-    "<strong>Groq anahtarı nasıl alınır:</strong> " +
+    "<strong>Anahtar:</strong> " +
     "<a href=\"https://console.groq.com/keys\" rel=\"noopener noreferrer\" target=\"_blank\">console.groq.com/keys</a> " +
-    "→ ücretsiz hesap → Create API Key → kopyala → aşağıya yapıştır → Kaydet. " +
-    "Anahtar yalnızca bu tarayıcının localStorage’ında durur; repoya/commit’e yazılmaz. " +
-    "Varsayılan STT: Groq <code>whisper-large-v3</code> (tarayıcı CORS’a izin verir)." +
+    "→ Create API Key → yapıştır → Kaydet. Yalnızca bu tarayıcıda saklanır (repoya yazılmaz). " +
+    "STT: Groq <code>whisper-large-v3</code>." +
     "</p>" +
-    '<label for="asistan-groq-key">Groq API anahtarı (önerilen)</label>' +
+    '<label for="asistan-groq-key">Groq API anahtarı</label>' +
     '<div class="asistan-api-satir">' +
     '<input id="asistan-groq-key" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_… (yalnız bu tarayıcıda)">' +
     '<button type="button" id="asistan-groq-kaydet">Kaydet</button>' +
     '<button type="button" id="asistan-groq-sil" class="asistan-api-sil">Sil</button>' +
-    "</div>" +
-    '<div class="asistan-api-blok">' +
-    '<label for="asistan-api-key">OpenAI API anahtarı (opsiyonel yedek)</label>' +
-    '<div class="asistan-api-satir">' +
-    '<input id="asistan-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-… (çoğu tarayıcıda CORS engeli)">' +
-    '<button type="button" id="asistan-api-kaydet">Kaydet</button>' +
-    '<button type="button" id="asistan-api-sil" class="asistan-api-sil">Sil</button>' +
-    "</div>" +
-    '<p class="asistan-api-yardim">' +
-    "OpenAI: <a href=\"https://platform.openai.com/api-keys\" rel=\"noopener noreferrer\" target=\"_blank\">platform.openai.com/api-keys</a>. " +
-    "Tarayıcıdan api.openai.com çoğu zaman CORS ile engellenir; Groq yoksa yedek denenir." +
-    "</p>" +
     "</div>" +
     "</div></details>" +
     '<form class="asistan-alt" id="asistan-form" action="#" method="get">' +
@@ -686,15 +673,12 @@
     "Merhaba! Öneri seçin veya yazın — cevaplar sesli okunur. " +
     "Mikrofon için Gelişmiş’ten ücretsiz <strong>Groq</strong> anahtarı kaydedin.");
 
-  /* ——— API anahtarları (localStorage; ASLA commit edilmez) ——— */
+  /* ——— Groq API anahtarı (localStorage; ASLA commit edilmez) ——— */
   var LS_GROQ = "osymAsistanGroqKey";
-  var LS_OPENAI = "osymAsistanOpenAiKey";
+  var LS_OPENAI_ESKI = "osymAsistanOpenAiKey";
   var groqInput = document.getElementById("asistan-groq-key");
   var groqKaydet = document.getElementById("asistan-groq-kaydet");
   var groqSil = document.getElementById("asistan-groq-sil");
-  var apiInput = document.getElementById("asistan-api-key");
-  var apiKaydet = document.getElementById("asistan-api-kaydet");
-  var apiSil = document.getElementById("asistan-api-sil");
   var gelismis = document.getElementById("asistan-gelismis");
 
   function lsOku(k) {
@@ -708,43 +692,28 @@
       durumYaz("localStorage kullanılamıyor; anahtar saklanamadı.");
     }
   }
-  function groqAnahtarOku() { return lsOku(LS_GROQ); }
-  function openaiAnahtarOku() { return lsOku(LS_OPENAI); }
-  /* Eski kod uyumu */
-  function apiAnahtarOku() { return groqAnahtarOku() || openaiAnahtarOku(); }
+  /* Eski OpenAI anahtarını cihazdan sil */
+  try { localStorage.removeItem(LS_OPENAI_ESKI); } catch (e) { /* */ }
 
-  /* Varsayılan: Groq; yoksa OpenAI yedek */
+  function groqAnahtarOku() { return lsOku(LS_GROQ); }
+  function apiAnahtarOku() { return groqAnahtarOku(); }
+
   function sttSaglayici() {
     var g = groqAnahtarOku();
-    if (g) {
-      return {
-        ad: "groq",
-        etiket: "Groq",
-        key: g,
-        url: "https://api.groq.com/openai/v1/audio/transcriptions",
-        model: "whisper-large-v3"
-      };
-    }
-    var o = openaiAnahtarOku();
-    if (o) {
-      return {
-        ad: "openai",
-        etiket: "OpenAI",
-        key: o,
-        url: "https://api.openai.com/v1/audio/transcriptions",
-        model: "whisper-1"
-      };
-    }
-    return null;
+    if (!g) return null;
+    return {
+      ad: "groq",
+      etiket: "Groq",
+      key: g,
+      url: "https://api.groq.com/openai/v1/audio/transcriptions",
+      model: "whisper-large-v3"
+    };
   }
 
   function apiPlaceholderGuncelle() {
     groqInput.placeholder = groqAnahtarOku()
       ? "•••••••• (Groq kayıtlı)"
       : "gsk_… (yalnız bu tarayıcıda)";
-    apiInput.placeholder = openaiAnahtarOku()
-      ? "•••••••• (OpenAI kayıtlı)"
-      : "sk-… (opsiyonel yedek; CORS riski)";
   }
   function gelismisAc(msg) {
     try { gelismis.open = true; } catch (e) { /* */ }
@@ -767,23 +736,6 @@
     groqInput.value = "";
     apiPlaceholderGuncelle();
     durumYaz("Groq anahtarı silindi.");
-  });
-  apiKaydet.addEventListener("click", function () {
-    var v = (apiInput.value || "").trim();
-    if (!v) {
-      gelismisAc("OpenAI anahtarı boş — Groq önerilir.");
-      return;
-    }
-    lsYaz(LS_OPENAI, v);
-    apiInput.value = "";
-    apiPlaceholderGuncelle();
-    durumYaz("OpenAI yedek anahtar kaydedildi" + (groqAnahtarOku() ? " (öncelik hâlâ Groq)." : " — mikrofona basın."));
-  });
-  apiSil.addEventListener("click", function () {
-    lsYaz(LS_OPENAI, "");
-    apiInput.value = "";
-    apiPlaceholderGuncelle();
-    durumYaz("OpenAI anahtarı silindi.");
   });
   apiPlaceholderGuncelle();
 
@@ -918,8 +870,7 @@
     var m = (err && err.message) ? String(err.message) : String(err || "");
     var low = (m + " " + code).toLowerCase();
     var kutu = (input.value || araMetin || "").trim();
-    var kim = (saglayici && saglayici.etiket) || "STT";
-    var host = saglayici && saglayici.ad === "groq" ? "api.groq.com" : "api.openai.com";
+    var kim = (saglayici && saglayici.etiket) || "Groq";
 
     if (!sttSaglayici()) {
       gelismisAc("Groq API anahtarı yok — console.groq.com/keys → Kaydet. Chip/yazı da kullanabilirsiniz.");
@@ -931,18 +882,13 @@
         (err && err.name === "TypeError"))
     ) {
       if (kutu) {
-        durumYaz("CORS (" + host + ") — canlı metinle devam: «" + kutu + "»");
+        durumYaz("CORS (api.groq.com) — canlı metinle devam: «" + kutu + "»");
         sor(kutu);
         input.value = "";
         araMetin = "";
         return "cors_fallback";
       }
-      if (saglayici && saglayici.ad === "openai" && groqAnahtarOku() === "") {
-        durumYaz("OpenAI CORS engeli — Gelişmiş’ten Groq anahtarı ekleyin (önerilen) veya chip/yazı kullanın.");
-        try { gelismis.open = true; groqInput.focus(); } catch (e) { /* */ }
-        return "cors_openai";
-      }
-      durumYaz("Tarayıcı CORS engeli (" + host + ") — chip veya yazı kullanın (sesli cevap çalışır).");
+      durumYaz("Tarayıcı CORS engeli (api.groq.com) — chip veya yazı kullanın (sesli cevap çalışır).");
       return "cors";
     }
     if (status === 401 || /invalid_api_key|incorrect api key|unauthorized|invalid api key/i.test(low)) {
@@ -1039,57 +985,6 @@
       input.value = "";
       araMetin = "";
     }).catch(function (err) {
-      /* Groq fail + OpenAI yedek anahtar varsa bir kez dene */
-      if (sag.ad === "groq" && openaiAnahtarOku()) {
-        var yedek = {
-          ad: "openai",
-          etiket: "OpenAI",
-          key: openaiAnahtarOku(),
-          url: "https://api.openai.com/v1/audio/transcriptions",
-          model: "whisper-1"
-        };
-        durumYaz("Groq olmadı — OpenAI yedek deneniyor…");
-        var fd2 = new FormData();
-        var uz2 = (blob.type || "").indexOf("mp4") !== -1 ? "mp4" : "webm";
-        fd2.append("file", blob, "soru." + uz2);
-        fd2.append("model", yedek.model);
-        fd2.append("language", "tr");
-        fd2.append("response_format", "json");
-        fetch(yedek.url, {
-          method: "POST",
-          headers: { Authorization: "Bearer " + yedek.key },
-          body: fd2
-        }).then(function (res) {
-          return res.text().then(function (txt) {
-            var data = null;
-            try { data = JSON.parse(txt); } catch (e) { data = null; }
-            if (!res.ok) {
-              var apiErr = data && data.error ? data.error : null;
-              var msg = (apiErr && apiErr.message) || txt || res.statusText || ("HTTP " + res.status);
-              var e = new Error(msg);
-              e.status = res.status;
-              e.code = apiErr && apiErr.code;
-              e.type = apiErr && apiErr.type;
-              throw e;
-            }
-            return data;
-          });
-        }).then(function (data) {
-          var metin = (data && data.text) ? String(data.text).trim() : "";
-          if (!metin) {
-            whisperHataYaz(err, sag);
-            return;
-          }
-          input.value = metin;
-          durumYaz("«" + metin + "» (OpenAI yedek)");
-          sor(metin);
-          input.value = "";
-          araMetin = "";
-        }).catch(function (err2) {
-          whisperHataYaz(err2, yedek);
-        });
-        return;
-      }
       whisperHataYaz(err, sag);
     });
   }
