@@ -193,17 +193,22 @@
   window.addEventListener("scroll", yukariGoster, { passive: true });
   yukariGoster();
 
-  /* i18n + canlı destek — her sayfada chrome.js ile */
+  /* ceviri-en → i18n → canlı destek — her sayfada */
   (function ekYukle() {
     var me = document.querySelector('script[src*="chrome.js"]');
     if (!me || !me.src) return;
-    var i18n = document.createElement("script");
-    i18n.src = me.src.replace(/chrome\.js(\?.*)?$/, "i18n.js");
-    i18n.defer = true;
-    document.body.appendChild(i18n);
-    var s = document.createElement("script");
-    s.src = me.src.replace(/chrome\.js(\?.*)?$/, "asistan.js");
-    s.defer = true;
-    document.body.appendChild(s);
+    function yukle(ad, sonra) {
+      var el = document.createElement("script");
+      el.src = me.src.replace(/chrome\.js(\?.*)?$/, ad);
+      el.defer = true;
+      if (sonra) el.onload = sonra;
+      document.body.appendChild(el);
+      return el;
+    }
+    yukle("ceviri-en.js", function () {
+      yukle("i18n.js", function () {
+        yukle("asistan.js");
+      });
+    });
   })();
 })();

@@ -855,14 +855,22 @@
 
   function groqUiGuncelle() {
     var varMi = !!groqAnahtarOku();
-    groqInput.placeholder = varMi ? "Yeni anahtar (isteğe bağlı)" : "gsk_…";
+    groqInput.placeholder = varMi
+      ? L("Yeni anahtar (isteğe bağlı)", "New key (optional)")
+      : "gsk_…";
     groqInput.value = "";
     if (groqDurum) {
       groqDurum.textContent = varMi
-        ? "Groq anahtarı bu tarayıcıda kayıtlı (okul demosu — silinmez)."
-        : "Henüz anahtar yok — yukarıdaki linkten alıp Kaydet’e basın.";
+        ? L(
+          "Groq anahtarı bu tarayıcıda kayıtlı (okul demosu — silinmez).",
+          "Groq key is saved in this browser (school demo — not auto-deleted)."
+        )
+        : L(
+          "Henüz anahtar yok — yukarıdaki linkten alıp Kaydet’e basın.",
+          "No key yet — get one from the link above and press Save."
+        );
     }
-    groqKaydet.textContent = varMi ? "Güncelle" : "Kaydet";
+    groqKaydet.textContent = varMi ? L("Güncelle", "Update") : L("Kaydet", "Save");
   }
   function gelismisAc(msg) {
     try { gelismis.open = true; } catch (e) { /* */ }
@@ -1435,6 +1443,21 @@
     ornekKutu.setAttribute("aria-label", L("Örnek sorular", "Sample questions"));
     input.placeholder = L("Sorunuzu yazın…", "Type your question…");
     document.getElementById("asistan-gonder").textContent = L("Gönder", "Send");
+    var sum = gelismis && gelismis.querySelector("summary");
+    if (sum) sum.textContent = L("Gelişmiş — Groq ses tanıma", "Advanced — Groq speech recognition");
+    var yardim = document.getElementById("asistan-groq-yardim");
+    if (yardim) {
+      yardim.innerHTML = L(
+        "<strong>Anahtar:</strong> <a href=\"https://console.groq.com/keys\" rel=\"noopener noreferrer\" target=\"_blank\">console.groq.com/keys</a> → Create API Key → yapıştır → Kaydet. Okul demosu için bu tarayıcıda kalır (repoya yazılmaz). STT: Groq <code>whisper-large-v3</code>.",
+        "<strong>Key:</strong> <a href=\"https://console.groq.com/keys\" rel=\"noopener noreferrer\" target=\"_blank\">console.groq.com/keys</a> → Create API Key → paste → Save. Kept only in this browser (not committed). STT: Groq <code>whisper-large-v3</code>."
+      );
+    }
+    var lab = document.getElementById("asistan-groq-label");
+    if (lab) lab.textContent = L("Groq API anahtarı", "Groq API key");
+    var tehlike = document.querySelector("#asistan-tehlike > summary");
+    if (tehlike) tehlike.textContent = L("Anahtarı sil (nadiren)", "Delete key (rarely)");
+    if (groqSil) groqSil.textContent = L("Kayıtlı anahtarı sil", "Delete saved key");
+    groqUiGuncelle();
     sesliToggleGuncelle();
     chipleriKur();
     tidUiDil();
