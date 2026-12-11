@@ -139,6 +139,14 @@
   font-weight: 600;
   line-height: 1.35;
 }
+/* asistan.css .tid-dialog p { color:#1A1A4E } üstünü ezer — altyazı beyaz kalsın */
+.tid-dialog .tid-video-altyazi { color: #ffffff; }
+.tid-dialog .tid-figur {
+  display: block;
+  max-height: 240px;
+  width: auto;
+  margin: 0 auto;
+}
 .tid-video-not { font-size: 0.85rem; }
 .tid-video-canli {
   position: absolute;

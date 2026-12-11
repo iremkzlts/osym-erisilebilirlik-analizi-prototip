@@ -1416,7 +1416,7 @@
       alan.innerHTML =
         window.osymTid.figur() +
         '<span class="tid-video-canli" aria-hidden="true">' + (dil() === "en" ? "LIVE" : "CANLI") + "</span>" +
-        '<p class="tid-video-altyazi" id="tid-video-altyazi" role="status"></p>';
+        '<p class="tid-video-altyazi" id="tid-video-altyazi"></p>';
       tidOturum.insertBefore(alan, tidSt2);
 
       var svg = alan.querySelector("svg");
