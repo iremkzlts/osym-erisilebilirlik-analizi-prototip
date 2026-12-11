@@ -398,34 +398,40 @@
     utterTemizle(asistanUtter);
     asistanUtter = null;
     try { window.speechSynthesis.cancel(); } catch (e0) { /* */ }
+    /* Chrome: cancel sonrası resume gerekebilir */
+    try { window.speechSynthesis.resume(); } catch (e1) { /* */ }
     ttsIzin = true;
-    try {
-      var sesler = window.speechSynthesis.getVoices() || [];
-      var tr = null;
-      var i;
-      for (i = 0; i < sesler.length; i++) {
-        if (/^tr/i.test(sesler[i].lang || "")) { tr = sesler[i]; break; }
-      }
-      asistanUtter = new SpeechSynthesisUtterance(temiz);
-      asistanUtter.lang = "tr-TR";
-      asistanUtter.rate = 1;
-      if (tr) asistanUtter.voice = tr;
-      asistanUtter.onend = function () {
-        if (asistanUtter === this) asistanUtter = null;
-      };
-      asistanUtter.onerror = function () {
-        if (asistanUtter === this) asistanUtter = null;
-      };
-      if (!ttsIzin || !sesliYanitAcik) {
-        utterTemizle(asistanUtter);
-        asistanUtter = null;
-        return;
-      }
-      window.speechSynthesis.speak(asistanUtter);
-      setTimeout(function () {
-        if (!ttsIzin) ttsDurdur();
-      }, 0);
-    } catch (e) { /* */ }
+    function konusSimdi() {
+      if (!ttsIzin || !sesliYanitAcik) return;
+      try {
+        var sesler = window.speechSynthesis.getVoices() || [];
+        var tr = null;
+        var i;
+        for (i = 0; i < sesler.length; i++) {
+          if (/^tr/i.test(sesler[i].lang || "")) { tr = sesler[i]; break; }
+        }
+        asistanUtter = new SpeechSynthesisUtterance(temiz);
+        asistanUtter.lang = "tr-TR";
+        asistanUtter.rate = 1;
+        if (tr) asistanUtter.voice = tr;
+        asistanUtter.onend = function () {
+          if (asistanUtter === this) asistanUtter = null;
+        };
+        asistanUtter.onerror = function () {
+          if (asistanUtter === this) asistanUtter = null;
+        };
+        window.speechSynthesis.speak(asistanUtter);
+        setTimeout(function () {
+          if (!ttsIzin) ttsDurdur();
+        }, 0);
+      } catch (e) { /* */ }
+    }
+    /* Ses listesi boşsa kısa gecikme (Chrome) */
+    if (!(window.speechSynthesis.getVoices() || []).length) {
+      setTimeout(konusSimdi, 150);
+    } else {
+      konusSimdi();
+    }
   }
 
   /* Müşteri temsilcisi avatarı (kulaklıklı) — buton + başlık */
@@ -456,13 +462,16 @@
     '<button type="button" class="asistan-kapat" id="asistan-kapat" aria-label="Kapat" title="Kapat">×</button>' +
     "</div>" +
     "</div>" +
+    '<div class="asistan-govde" id="asistan-govde">' +
     '<div class="asistan-sohbet" id="asistan-sohbet" aria-live="polite" aria-relevant="additions"></div>' +
     '<p class="asistan-durum" id="asistan-durum" role="status"></p>' +
     '<div class="asistan-ornek" id="asistan-ornek" role="group" aria-label="Örnek sorular"></div>' +
+    "</div>" +
+    '<div class="asistan-altlik" id="asistan-altlik">' +
     '<div class="asistan-ses-satir">' +
     '<button type="button" class="asistan-sesli-toggle" id="asistan-sesli" aria-pressed="true" aria-label="Sesli yanıt açık">' +
     "Sesli yanıt: açık</button>" +
-    '<p class="asistan-ses-ipucu">Cevaplar varsayılan olarak sesli okunur. Kapat / küçült sesi durdurur.</p>' +
+    '<p class="asistan-ses-ipucu">Cevaplar varsayılan olarak sesli okunur. Kapat / küçült sesi durdurur. Anahtarsız chip/yazı da konuşur.</p>' +
     "</div>" +
     '<div class="asistan-api" id="asistan-api">' +
     '<label for="asistan-api-key">OpenAI API anahtarı (Whisper ses tanıma)</label>' +
@@ -474,7 +483,7 @@
     '<p class="asistan-api-yardim" id="asistan-api-yardim">' +
     "Anahtar <a href=\"https://platform.openai.com/api-keys\" rel=\"noopener noreferrer\" target=\"_blank\">platform.openai.com/api-keys</a> " +
     "üzerinden alınır, buraya yapıştırılıp Kaydet’e basılır. Repoya/commit’e konmaz; yalnızca bu cihazın localStorage’ında tutulur. " +
-    "Anahtar yoksa mikrofon Web Speech dener; olmazsa chip veya yazı kullanın." +
+    "Anahtar yoksa öneri düğmesi veya yazı kullanın; mikrofon Web Speech dener." +
     "</p>" +
     '<p class="asistan-api-durum" id="asistan-api-durum" role="status"></p>' +
     "</div>" +
@@ -483,7 +492,8 @@
     '<input id="asistan-input" type="text" autocomplete="off" placeholder="Sorunuzu yazın…">' +
     '<button type="button" class="dinle" id="asistan-mic" aria-pressed="false" aria-label="Mikrofonla soru söyle (isteğe bağlı)">Mikrofon</button>' +
     '<button type="submit" id="asistan-gonder" aria-label="Soruyu gönder">Gönder</button>' +
-    "</form></div>";
+    "</form>" +
+    "</div></div>";
   document.body.appendChild(kokEl);
 
   if (!document.querySelector("style[data-asistan-sr]")) {
@@ -544,10 +554,18 @@
     mesajEkle("user", q);
     var c = cevapBul(q);
     mesajEkle("bot", c);
-    /* Chip/yazı: TTS varsayılan açık; ×/−/Escape ttsDurdur ile kesilir */
-    if (sesliYanitAcik) asistanKonus(c);
-    else ttsDurdur();
-    durumYaz("");
+    /* Chip/yazı anahtarsız da çalışır; TTS varsayılan açık */
+    if (sesliYanitAcik) {
+      asistanKonus(c);
+      durumYaz("Cevap hazır" + (window.speechSynthesis ? " (sesli okunuyor)." : "."));
+    } else {
+      ttsDurdur();
+      durumYaz("Cevap hazır (sesli yanıt kapalı).");
+    }
+    /* Sohbet görünür kalsın */
+    try {
+      sohbet.scrollTop = sohbet.scrollHeight;
+    } catch (e) { /* */ }
   }
 
   function odaklanabilirler() {
@@ -559,12 +577,13 @@
   }
 
   function ac() {
-    medyaDurdur();
+    /* Açılışta TTS’yi kesme — sadece STT; önceki cevap sesi kullanıcı × ile keser */
+    try { dinlemeyiDurdur(); } catch (e) { /* */ }
     panel.hidden = false;
     acBtn.setAttribute("aria-expanded", "true");
     acBtn.setAttribute("aria-label", "Canlı destek asistanını kapat");
     baslik.focus();
-    durumYaz("Öneri düğmesine tıklayın veya yazıp Gönder’e basın. Mikrofon isteğe bağlıdır.");
+    durumYaz("Öneri düğmesine tıklayın (anahtarsız) veya yazın. Whisper için API anahtarını alta kaydedin.");
   }
   function paneleIndir() {
     /* Küçült / Kapat: launcher’a in; konuşma ve dinleme dursun */
@@ -645,10 +664,10 @@
     b.className = "asistan-chip";
     b.textContent = o;
     b.addEventListener("click", function () {
-      dinlemeyiDurdur();
+      /* Chip: API anahtarı gerekmez — metin cevap + TTS */
+      try { dinlemeyiDurdur(); } catch (e) { /* */ }
       input.value = "";
       sor(o);
-      input.focus();
     });
     ornekKutu.appendChild(b);
   });
@@ -751,8 +770,17 @@
     }
   }
 
+  function anahtarAlaninaGit(msg) {
+    durumYaz(msg || "Ses tanıma için API anahtarı girin.");
+    apiDurum.textContent = msg || "Ses tanıma için API anahtarı girin (Kaydet).";
+    try {
+      document.getElementById("asistan-api").scrollIntoView({ block: "nearest" });
+    } catch (e) { /* */ }
+    try { apiInput.focus(); } catch (e2) { /* */ }
+  }
+
   function sttMesajNetwork() {
-    durumYaz("Web Speech çalışmıyor. Whisper için API anahtarı girin veya chip/yazı kullanın.");
+    anahtarAlaninaGit("Web Speech çalışmıyor. Whisper için API anahtarı girin — veya chip/yazı kullanın (chip anahtarsız çalışır).");
   }
 
   function mimeSec() {
@@ -838,6 +866,10 @@
     var key = apiAnahtarOku();
     if (!key) {
       durumYaz("Ses tanıma için API anahtarı girin.");
+      apiDurum.textContent = "Ses tanıma için API anahtarı girin (Kaydet’e basın).";
+      try {
+        document.getElementById("asistan-api").scrollIntoView({ block: "nearest" });
+      } catch (e) { /* */ }
       apiInput.focus();
       return;
     }

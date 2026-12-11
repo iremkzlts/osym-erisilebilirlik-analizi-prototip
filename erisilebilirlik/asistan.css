@@ -42,13 +42,16 @@
 .asistan-ac[aria-expanded="true"] .asistan-avatar {
   box-shadow: 0 0 0 2px #1A1A4E;
 }
+
+/* Panel: yüksek viewport; gövde kayar; altlık (anahtar+input) sabit */
 .asistan-panel {
   position: fixed;
   z-index: 79;
   left: 0.75rem;
   bottom: 3.75rem;
-  width: min(22rem, calc(100vw - 1.5rem));
-  max-height: min(28rem, calc(100vh - 5.5rem));
+  width: min(24rem, calc(100vw - 1.5rem));
+  height: min(90vh, calc(100vh - 4.5rem));
+  max-height: min(90vh, calc(100vh - 4.5rem));
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -60,11 +63,14 @@
 }
 .asistan-panel[hidden] { display: none !important; }
 .asistan-panel--buyuk {
-  width: min(32rem, calc(100vw - 1rem));
-  max-height: min(36rem, calc(100vh - 4.5rem));
-  bottom: 3.5rem;
+  width: min(36rem, calc(100vw - 1rem));
+  height: min(92vh, calc(100vh - 4rem));
+  max-height: min(92vh, calc(100vh - 4rem));
+  bottom: 3.25rem;
 }
+
 .asistan-ust {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -122,15 +128,90 @@
   background: #ffd56a;
   color: #1A1A4E;
 }
+
+.asistan-govde {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #f6f7fb;
+  overscroll-behavior: contain;
+}
+.asistan-sohbet {
+  padding: 0.65rem 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+  min-height: 4rem;
+}
+.asistan-msg {
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  max-width: 95%;
+  font-size: 0.92rem;
+  color: #1A1A4E;
+}
+.asistan-msg.bot {
+  background: #ffffff;
+  border: 1px solid #5a5a7a;
+  justify-self: start;
+}
+.asistan-msg.user {
+  background: #ffe2b5;
+  border: 1px solid #8a3a00;
+  color: #1A1A4E;
+  justify-self: end;
+}
+.asistan-msg a {
+  color: #0B57D0;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.asistan-durum {
+  margin: 0;
+  padding: 0 0.75rem 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #1A1A4E;
+  min-height: 1.2em;
+}
+.asistan-ornek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0 0.75rem 0.75rem;
+}
+.asistan-ornek button,
 .asistan-chip {
   text-align: left;
+  min-height: 36px;
+  padding: 0.3rem 0.55rem;
+  border: 2px solid #1A1A4E;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1A1A4E;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Altlık: API + form her zaman görünür */
+.asistan-altlik {
+  flex: 0 0 auto;
+  border-top: 2px solid #1A1A4E;
+  background: #fff;
+  max-height: 48%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .asistan-ses-satir {
   display: grid;
   gap: 0.25rem;
   padding: 0.35rem 0.75rem 0.5rem;
   background: #f6f7fb;
-  border-top: 1px solid #c9cbe0;
 }
 .asistan-sesli-toggle {
   min-height: 44px;
@@ -208,68 +289,13 @@
   font-weight: 700;
 }
 .asistan-api-durum { font-weight: 650; }
-@media (max-width: 480px) {
-  .asistan-api-satir { grid-template-columns: 1fr 1fr; }
-  .asistan-api-satir input { grid-column: 1 / -1; }
-}
-.asistan-sohbet {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0.65rem 0.75rem;
-  display: grid;
-  gap: 0.55rem;
-  background: #f6f7fb;
-  min-height: 8rem;
-}
-.asistan-msg {
-  margin: 0;
-  padding: 0.5rem 0.65rem;
-  border-radius: 8px;
-  max-width: 95%;
-  font-size: 0.92rem;
-  color: #1A1A4E;
-}
-.asistan-msg.bot {
-  background: #ffffff;
-  border: 1px solid #5a5a7a;
-  justify-self: start;
-}
-.asistan-msg.user {
-  background: #ffe2b5;
-  border: 1px solid #8a3a00;
-  color: #1A1A4E;
-  justify-self: end;
-}
-.asistan-msg a {
-  color: #0B57D0;
-  font-weight: 700;
-  text-decoration: underline;
-}
-.asistan-ornek {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  padding: 0 0.75rem 0.45rem;
-  background: #f6f7fb;
-}
-.asistan-ornek button {
-  min-height: 36px;
-  padding: 0.3rem 0.55rem;
-  border: 2px solid #1A1A4E;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #1A1A4E;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 650;
-  cursor: pointer;
-}
+
 .asistan-alt {
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 0.35rem;
   padding: 0.55rem;
-  border-top: 2px solid #1A1A4E;
+  border-top: 1px solid #c9cbe0;
   background: #ffffff;
   align-items: stretch;
 }
@@ -312,15 +338,7 @@
   border-color: #9a9ab0;
   cursor: not-allowed;
 }
-.asistan-durum {
-  margin: 0;
-  padding: 0 0.75rem 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 650;
-  color: #1A1A4E;
-  background: #f6f7fb;
-  min-height: 1.2em;
-}
+
 .asistan-kok :focus-visible {
   outline: 3px solid #0B57D0;
   outline-offset: 2px;
@@ -335,5 +353,10 @@
   .asistan-panel {
     left: 8px;
     bottom: 3.5rem;
+    width: calc(100vw - 1rem);
+    height: min(90vh, calc(100vh - 4rem));
   }
+  .asistan-api-satir { grid-template-columns: 1fr 1fr; }
+  .asistan-api-satir input { grid-column: 1 / -1; }
+  .asistan-altlik { max-height: 55%; }
 }
