@@ -279,9 +279,55 @@
   font-weight: 700;
   color: #1A1A4E;
 }
+.asistan-groq-durum {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: #1A1A4E;
+  min-height: 1.2em;
+}
+.asistan-tehlike {
+  margin-top: 0.45rem;
+  border: 1px dashed #9a9ab0;
+  border-radius: 6px;
+  padding: 0;
+  background: #fff;
+}
+.asistan-tehlike > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #5a5a7a;
+}
+.asistan-tehlike > summary::-webkit-details-marker { display: none; }
+.asistan-tehlike[open] {
+  padding-bottom: 0.45rem;
+}
+.asistan-tehlike .asistan-api-yardim,
+.asistan-tehlike .asistan-api-sil {
+  margin-left: 0.55rem;
+  margin-right: 0.55rem;
+}
+.asistan-tehlike .asistan-api-sil {
+  margin-top: 0.25rem;
+  min-height: 40px;
+  padding: 0.3rem 0.65rem;
+  border: 2px solid #1A1A4E;
+  border-radius: 6px;
+  background: #fff;
+  color: #1A1A4E;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
 .asistan-api-satir {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   gap: 0.35rem;
   align-items: stretch;
 }
@@ -354,6 +400,17 @@
   font-weight: 700;
   cursor: pointer;
 }
+.asistan-alt button.dinle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 5.5rem;
+}
+.asistan-alt button.dinle .asistan-mic-svg {
+  display: block;
+  flex: 0 0 auto;
+}
 .asistan-alt button.dinle[aria-pressed="true"] {
   background: #9b001c;
   color: #ffffff;
@@ -367,7 +424,21 @@
   cursor: not-allowed;
 }
 
+/* axe/odak: görünür odak halkası — mouse+klavye */
+.asistan-kok :focus {
+  outline: 3px solid #0B57D0;
+  outline-offset: 2px;
+}
+.asistan-kok :focus:not(:focus-visible) {
+  outline: none;
+}
 .asistan-kok :focus-visible {
+  outline: 3px solid #0B57D0;
+  outline-offset: 2px;
+}
+.asistan-ornek button:focus-visible,
+.asistan-gelismis > summary:focus-visible,
+.asistan-tehlike > summary:focus-visible {
   outline: 3px solid #0B57D0;
   outline-offset: 2px;
 }
@@ -384,6 +455,5 @@
     width: calc(100vw - 1rem);
     height: min(75vh, calc(100vh - 4rem));
   }
-  .asistan-api-satir { grid-template-columns: 1fr 1fr; }
-  .asistan-api-satir input { grid-column: 1 / -1; }
+  .asistan-api-satir { grid-template-columns: 1fr auto; }
 }

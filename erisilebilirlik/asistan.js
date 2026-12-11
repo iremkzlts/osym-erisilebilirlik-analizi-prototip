@@ -472,24 +472,35 @@
     '<details class="asistan-gelismis" id="asistan-gelismis">' +
     "<summary>Gelişmiş — Groq ses tanıma</summary>" +
     '<div class="asistan-gelismis-govde">' +
-    '<p class="asistan-api-yardim">' +
+    '<p class="asistan-api-yardim" id="asistan-groq-yardim">' +
     "<strong>Anahtar:</strong> " +
     "<a href=\"https://console.groq.com/keys\" rel=\"noopener noreferrer\" target=\"_blank\">console.groq.com/keys</a> " +
-    "→ Create API Key → yapıştır → Kaydet. Yalnızca bu tarayıcıda saklanır (repoya yazılmaz). " +
-    "STT: Groq <code>whisper-large-v3</code>." +
+    "→ Create API Key → yapıştır → Kaydet. Okul demosu için bu tarayıcıda kalır (repoya yazılmaz)." +
     "</p>" +
-    '<label for="asistan-groq-key">Groq API anahtarı</label>' +
+    '<p class="asistan-groq-durum" id="asistan-groq-durum" role="status"></p>' +
+    '<label for="asistan-groq-key" id="asistan-groq-label">Groq API anahtarı</label>' +
     '<div class="asistan-api-satir">' +
-    '<input id="asistan-groq-key" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_… (yalnız bu tarayıcıda)">' +
+    '<input id="asistan-groq-key" type="password" autocomplete="off" spellcheck="false" ' +
+    'placeholder="gsk_…" aria-describedby="asistan-groq-yardim asistan-groq-durum">' +
     '<button type="button" id="asistan-groq-kaydet">Kaydet</button>' +
-    '<button type="button" id="asistan-groq-sil" class="asistan-api-sil">Sil</button>' +
     "</div>" +
+    '<details class="asistan-tehlike" id="asistan-tehlike">' +
+    "<summary>Anahtarı sil (nadiren)</summary>" +
+    '<p class="asistan-api-yardim">Kayıtlı Groq anahtarını bu tarayıcıdan kaldırır. Okul demosu için genelde gerekmez.</p>' +
+    '<button type="button" id="asistan-groq-sil" class="asistan-api-sil">Kayıtlı anahtarı sil</button>' +
+    "</details>" +
     "</div></details>" +
     '<form class="asistan-alt" id="asistan-form" action="#" method="get">' +
     '<label class="sr-only" for="asistan-input">Sorunuz</label>' +
-    '<input id="asistan-input" type="text" autocomplete="off" placeholder="Sorunuzu yazın…">' +
-    '<button type="button" class="dinle" id="asistan-mic" aria-pressed="false" aria-label="Mikrofon (basılı tut veya tıkla)">Mikrofon</button>' +
-    '<button type="submit" id="asistan-gonder" aria-label="Soruyu gönder">Gönder</button>' +
+    '<input id="asistan-input" type="text" autocomplete="off" placeholder="Sorunuzu yazın…" ' +
+    'aria-describedby="asistan-durum">' +
+    '<button type="button" class="dinle" id="asistan-mic" aria-pressed="false" ' +
+    'aria-label="Ses kaydını başlat" title="Ses kaydı (aç / kapat)">' +
+    '<svg class="asistan-mic-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+    '<path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/>' +
+    "</svg>" +
+    '<span class="asistan-mic-yazi" id="asistan-mic-yazi">Dinle</span></button>' +
+    '<button type="submit" id="asistan-gonder">Gönder</button>' +
     "</form>" +
     "</div></div>";
   document.body.appendChild(kokEl);
@@ -568,9 +579,16 @@
 
   function odaklanabilirler() {
     return Array.prototype.slice.call(
-      panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')
+      panel.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select, textarea, summary, [tabindex]:not([tabindex="-1"])'
+      )
     ).filter(function (el) {
-      return el.offsetParent !== null || el === baslik;
+      if (el === baslik) return true;
+      if (el.closest && el.closest("[hidden]")) return false;
+      /* Kapalı details içindeki kontrolleri atla (summary hariç) */
+      var det = el.closest && el.closest("details");
+      if (det && !det.open && el.tagName !== "SUMMARY") return false;
+      return el.offsetParent !== null || el.tagName === "SUMMARY";
     });
   }
 
@@ -580,7 +598,9 @@
     acBtn.setAttribute("aria-expanded", "true");
     acBtn.setAttribute("aria-label", "Canlı destek asistanını kapat");
     baslik.focus();
-    durumYaz(apiAnahtarOku() ? "Dinlenmeye hazır — mikrofona basın." : "Öneri seçin veya yazın. Mikrofon için Gelişmiş → Groq anahtarı.");
+    durumYaz(apiAnahtarOku()
+      ? "Dinlenmeye hazır — Dinle’ye basın, bitince tekrar."
+      : "Öneri seçin veya yazın. Mikrofon için Gelişmiş → Groq anahtarı.");
   }
   function paneleIndir() {
     /* Küçült / Kapat: launcher’a in; konuşma ve dinleme dursun */
@@ -619,7 +639,7 @@
   });
   geriBtn.addEventListener("click", geriYukle);
 
-  /* Escape kapat; odak tuzağı yok — Tab serbest, Shift+Tab ilk öğeden açma düğmesine */
+  /* Escape kapat; Tab panel içinde dolaşır; Shift+Tab ilkten launcher’a */
   document.addEventListener("keydown", function (e) {
     if (panel.hidden) return;
     if (e.key === "Escape") {
@@ -628,16 +648,23 @@
       kapat();
     }
   });
-  /* Sekme gizlenince de TTS bitsin */
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) medyaDurdur();
   });
   panel.addEventListener("keydown", function (e) {
-    if (e.key !== "Tab" || !e.shiftKey) return;
+    if (e.key !== "Tab") return;
     var list = odaklanabilirler();
-    if (list.length && document.activeElement === list[0]) {
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
       acBtn.focus();
+      return;
+    }
+    if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
   });
 
@@ -660,8 +687,8 @@
     b.type = "button";
     b.className = "asistan-chip";
     b.textContent = o;
+    b.setAttribute("aria-label", "Örnek soru: " + o);
     b.addEventListener("click", function () {
-      /* Chip: API anahtarı gerekmez — metin cevap + TTS */
       try { dinlemeyiDurdur(); } catch (e) { /* */ }
       input.value = "";
       sor(o);
@@ -679,7 +706,9 @@
   var groqInput = document.getElementById("asistan-groq-key");
   var groqKaydet = document.getElementById("asistan-groq-kaydet");
   var groqSil = document.getElementById("asistan-groq-sil");
+  var groqDurum = document.getElementById("asistan-groq-durum");
   var gelismis = document.getElementById("asistan-gelismis");
+  var micYazi = document.getElementById("asistan-mic-yazi");
 
   function lsOku(k) {
     try { return (localStorage.getItem(k) || "").trim(); } catch (e) { return ""; }
@@ -692,7 +721,7 @@
       durumYaz("localStorage kullanılamıyor; anahtar saklanamadı.");
     }
   }
-  /* Eski OpenAI anahtarını cihazdan sil */
+  /* Eski OpenAI anahtarını cihazdan sil (Groq kalır) */
   try { localStorage.removeItem(LS_OPENAI_ESKI); } catch (e) { /* */ }
 
   function groqAnahtarOku() { return lsOku(LS_GROQ); }
@@ -710,10 +739,16 @@
     };
   }
 
-  function apiPlaceholderGuncelle() {
-    groqInput.placeholder = groqAnahtarOku()
-      ? "•••••••• (Groq kayıtlı)"
-      : "gsk_… (yalnız bu tarayıcıda)";
+  function groqUiGuncelle() {
+    var varMi = !!groqAnahtarOku();
+    groqInput.placeholder = varMi ? "Yeni anahtar (isteğe bağlı)" : "gsk_…";
+    groqInput.value = "";
+    if (groqDurum) {
+      groqDurum.textContent = varMi
+        ? "Groq anahtarı bu tarayıcıda kayıtlı (okul demosu — silinmez)."
+        : "Henüz anahtar yok — yukarıdaki linkten alıp Kaydet’e basın.";
+    }
+    groqKaydet.textContent = varMi ? "Güncelle" : "Kaydet";
   }
   function gelismisAc(msg) {
     try { gelismis.open = true; } catch (e) { /* */ }
@@ -723,23 +758,34 @@
   groqKaydet.addEventListener("click", function () {
     var v = (groqInput.value || "").trim();
     if (!v) {
+      if (groqAnahtarOku()) {
+        durumYaz("Zaten kayıtlı bir Groq anahtarı var — mikrofona basın.");
+        return;
+      }
       gelismisAc("Groq API anahtarı gerekli.");
       return;
     }
     lsYaz(LS_GROQ, v);
-    groqInput.value = "";
-    apiPlaceholderGuncelle();
-    durumYaz("Groq anahtarı kaydedildi — mikrofona basın.");
+    groqUiGuncelle();
+    durumYaz("Groq anahtarı kaydedildi — Dinle’ye basın.");
   });
   groqSil.addEventListener("click", function () {
     lsYaz(LS_GROQ, "");
-    groqInput.value = "";
-    apiPlaceholderGuncelle();
+    groqUiGuncelle();
     durumYaz("Groq anahtarı silindi.");
   });
-  apiPlaceholderGuncelle();
+  groqUiGuncelle();
 
-  /* ——— STT: Whisper PTT + Web Speech interim (kutuya canlı yazı) ——— */
+  function micUiGuncelle(acik) {
+    micBtn.setAttribute("aria-pressed", acik ? "true" : "false");
+    micBtn.setAttribute(
+      "aria-label",
+      acik ? "Ses kaydını bitir ve gönder" : "Ses kaydını başlat"
+    );
+    if (micYazi) micYazi.textContent = acik ? "Bitir" : "Dinle";
+  }
+
+  /* ——— STT: mikrofon toggle + Groq + Web Speech interim ——— */
   var dinliyor = false;
   var micManuelDurdur = false;
   var dinleZamanlayici = null;
@@ -747,9 +793,6 @@
   var mediaRecorder = null;
   var kayitParcalari = [];
   var whisperMod = false;
-  var pttBasili = false;
-  var pttTikAtla = false;
-  var kayitBaslangic = 0;
   var kayitIptalBekle = false;
   var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
@@ -818,8 +861,8 @@
   function dinlemeyiDurdur() {
     dinliyor = false;
     micManuelDurdur = true;
-    pttBasili = false;
-    micBtn.setAttribute("aria-pressed", "false");
+    kayitIptalBekle = false;
+    micUiGuncelle(false);
     if (dinleZamanlayici) {
       clearTimeout(dinleZamanlayici);
       dinleZamanlayici = null;
@@ -1014,14 +1057,13 @@
     kayitParcalari = [];
     araMetin = "";
     input.value = "";
-    kayitBaslangic = Date.now();
-    micBtn.setAttribute("aria-pressed", "true");
+    micUiGuncelle(true);
     durumYaz("Dinleniyor…");
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       if (micManuelDurdur && !kayitIptalBekle) {
         try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e0) { /* */ }
         whisperMod = false;
-        micBtn.setAttribute("aria-pressed", "false");
+        micUiGuncelle(false);
         return;
       }
       micStream = stream;
@@ -1038,7 +1080,7 @@
       };
       mediaRecorder.onstop = function () {
         dinliyor = false;
-        micBtn.setAttribute("aria-pressed", "false");
+        micUiGuncelle(false);
         araTanimaDurdur();
         if (dinleZamanlayici) {
           clearTimeout(dinleZamanlayici);
@@ -1055,11 +1097,10 @@
         var blob = new Blob(parcalar, { type: tip });
         if (blob.size < 400) {
           if (!araMetindenCevapla(function () {
-            durumYaz("Çok kısa — basılı tutup konuşun.");
+            durumYaz("Çok kısa — Dinle’ye basıp konuşun, Bitir ile gönderin.");
           })) { /* */ }
           return;
         }
-        /* Ara metin kutuda kalsın; Whisper sonucu gelince güncellenir */
         if ((input.value || araMetin || "").trim()) {
           durumYaz("Dinleniyor… çözülüyor");
         }
@@ -1067,7 +1108,8 @@
       };
       mediaRecorder.start(100);
       dinliyor = true;
-      durumYaz("Dinleniyor…");
+      micUiGuncelle(true);
+      durumYaz("Dinleniyor… Bitir için mikrofona tekrar basın.");
       araTanimaBaslat();
       if (dinleZamanlayici) clearTimeout(dinleZamanlayici);
       dinleZamanlayici = setTimeout(function () {
@@ -1075,7 +1117,7 @@
           micManuelDurdur = false;
           whisperKayitBitir(true);
         }
-      }, 15000);
+      }, 20000);
       if (kayitIptalBekle) {
         kayitIptalBekle = false;
         micManuelDurdur = false;
@@ -1085,7 +1127,7 @@
       whisperMod = false;
       dinliyor = false;
       kayitIptalBekle = false;
-      micBtn.setAttribute("aria-pressed", "false");
+      micUiGuncelle(false);
       araTanimaDurdur();
       durumYaz("Mikrofon izni yok — tarayıcı ayarından izin verin veya chip/yazı kullanın.");
     });
@@ -1098,7 +1140,6 @@
       whisperKayitBitir(true);
       return true;
     }
-    /* getUserMedia henüz dönmedi — bitince gönder */
     if (whisperMod && !mediaRecorder) {
       kayitIptalBekle = true;
       durumYaz("Dinleniyor…");
@@ -1107,55 +1148,19 @@
     return false;
   }
 
-  micBtn.addEventListener("pointerdown", function (e) {
-    if (e.button != null && e.button !== 0) return;
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (!sttSaglayici()) {
-      gelismisAc("Groq API anahtarı gerekli — veya chip/yazı kullanın.");
-      pttTikAtla = true;
-      return;
-    }
-    if (dinliyor) return;
-    pttBasili = true;
-    pttTikAtla = false;
-    try { micBtn.setPointerCapture(e.pointerId); } catch (err) { /* */ }
-    whisperBaslat();
-  });
-  function pttBirak(e) {
-    if (!pttBasili) return;
-    pttBasili = false;
-    try { if (e && e.pointerId != null) micBtn.releasePointerCapture(e.pointerId); } catch (err) { /* */ }
-    /* Kısa tık: click toggle göndersin; basılı tutunca bırakınca gönder */
-    var kisa = kayitBaslangic && (Date.now() - kayitBaslangic < 280);
-    if (kisa) return;
-    pttTikAtla = true;
-    micGonderVeyaDurdur();
-  }
-  micBtn.addEventListener("pointerup", pttBirak);
-  micBtn.addEventListener("pointercancel", function (e) {
-    if (!pttBasili) return;
-    pttBasili = false;
-    pttTikAtla = true;
-    dinlemeyiDurdur();
-    durumYaz("");
-  });
-
-  micBtn.addEventListener("click", function (e) {
-    if (pttTikAtla) {
-      pttTikAtla = false;
-      e.preventDefault();
-      return;
-    }
+  /* Toggle: 1. basış dinle/kaydet, 2. basış bitir → Groq → cevap (basılı tutma yok) */
+  micBtn.addEventListener("click", function () {
     if (!sttSaglayici()) {
       gelismisAc("Groq API anahtarı gerekli — veya chip/yazı kullanın.");
       return;
     }
-    if (dinliyor) {
+    if (dinliyor || whisperMod) {
       micGonderVeyaDurdur();
       return;
     }
     whisperBaslat();
   });
+  micUiGuncelle(false);
 
   if (!(navigator.mediaDevices && window.MediaRecorder) && !Recognition) {
     micBtn.disabled = true;
