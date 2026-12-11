@@ -189,4 +189,14 @@
   }
   window.addEventListener("scroll", yukariGoster, { passive: true });
   yukariGoster();
+
+  /* Canlı destek asistanı (FAQ + Web Speech) — ayrı dosya */
+  (function asistanYukle() {
+    var me = document.querySelector('script[src*="chrome.js"]');
+    if (!me || !me.src) return;
+    var s = document.createElement("script");
+    s.src = me.src.replace(/chrome\.js(\?.*)?$/, "asistan.js");
+    s.defer = true;
+    document.body.appendChild(s);
+  })();
 })();
