@@ -93,7 +93,7 @@
       state.baglanti = true;
     }
     if (profiller.dehb) { state.animasyon = true; state.maske = true; }
-    /* İşitme engelli: sesli okuma/yanıt kapalı; TİD vurgusu asistan tarafında */
+    /* İşitme engelli: sesli okuma/yanıt kapalı (asistan tarafında) */
     if (profiller.isitme) { state.animasyon = true; }
   }
 
@@ -187,7 +187,7 @@
     ["nobet", "Nöbet Güvenli Profil", "Animasyonu durdurur, otomatik slaytı keser ve doygunluğu azaltır."],
     ["kisitli", "Kısıtlı Görme Profili", "Metin boyutunu bir kademe büyütür, kontrastı ve odak çizgisini güçlendirir."],
     ["gorme", "Görme Engelli Profili", "Ekran okuyucunun yerini tutmaz. NVDA, VoiceOver veya bu menüdeki Sesli okuma bölümünü kullanın."],
-    ["isitme", "İşitme Engelli Profili", "Asistan sesli yanıtını kapatır ve Türk İşaret Dili (TİD) görüntülü destek düğmesini vurgular. Gerçek kamera açılmaz."],
+    ["isitme", "İşitme Engelli Profili", "Asistanın sesli yanıtını kapatır; bilgiler yazıyla verilir."],
     ["disleksi", "Disleksi Profili", "Harf ve satır aralığını açar, metni sola hizalar, okuma kılavuzunu açar."],
     ["yasli", "Yaşlılık Profili", "Metni ve satır aralığını büyütür, imleci büyütür, bağlantıları vurgular."],
     ["dehb", "DEHB/Odak Profili", "Animasyonu durdurur ve okuma maskesini açar."]
@@ -404,7 +404,7 @@
     nobet: ["Seizure Safe Profile", "Stops animation, cuts auto-slide, lowers saturation."],
     kisitli: ["Low Vision Profile", "Increases text size, contrast and focus outline."],
     gorme: ["Blind Profile", "Does not replace a screen reader. Use NVDA, VoiceOver or Spoken reading."],
-    isitme: ["Deaf / Hard of Hearing Profile", "Turns off assistant spoken reply and highlights the TİD video support button. Camera is not opened."],
+    isitme: ["Deaf / Hard of Hearing Profile", "Turns off the assistant's spoken reply; information is given in text."],
     disleksi: ["Dyslexia Profile", "Increases letter/line spacing, left-aligns text, opens reading guide."],
     yasli: ["Senior Profile", "Larger text and line spacing, bigger cursor, highlighted links."],
     dehb: ["ADHD / Focus Profile", "Stops animation and opens reading mask."]

@@ -1,4 +1,4 @@
-/* Canlı destek asistanı — FAQ + Groq STT + TİD prototip. Erişilebilirlik panel TTS’ine dokunmaz. */
+/* Canlı destek asistanı — FAQ + Groq STT. Erişilebilirlik panel TTS’ine dokunmaz. */
 (function () {
   "use strict";
   if (document.getElementById("asistan-kok")) return;
@@ -527,13 +527,6 @@
     "</div>" +
     "</div>" +
     '<div class="asistan-sohbet" id="asistan-sohbet" aria-live="polite" aria-relevant="additions"></div>' +
-    '<div class="asistan-tid-satir">' +
-    '<button type="button" class="asistan-tid" id="asistan-tid" aria-haspopup="dialog" aria-controls="tid-dialog">' +
-    '<svg class="asistan-tid-ikon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
-    '<path fill="currentColor" d="M7.5 3.5a1.5 1.5 0 0 1 1.5 1.5v6h1V4a1.5 1.5 0 0 1 3 0v7h1V5.5a1.5 1.5 0 0 1 3 0V14h1V8.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5H11a6 6 0 0 1-6-6V5a1.5 1.5 0 0 1 2.5-1.5z"/>' +
-    "</svg>" +
-    '<span class="asistan-tid-yazi" id="asistan-tid-yazi">Türk İşaret Dili ile görüntülü destek</span></button>' +
-    "</div>" +
     '<div class="asistan-ornek" id="asistan-ornek" role="group" aria-label="Örnek sorular"></div>' +
     '<div class="asistan-altlik" id="asistan-altlik">' +
     '<p class="asistan-durum" id="asistan-durum" role="status"></p>' +
@@ -574,27 +567,6 @@
     '<button type="submit" id="asistan-gonder">Gönder</button>' +
     "</form>" +
     "</div></div>";
-  /* TİD görüntülü destek diyaloğu — kamera AÇILMAZ (prototip) */
-  var tidEl = document.createElement("div");
-  tidEl.id = "tid-overlay";
-  tidEl.className = "tid-overlay";
-  tidEl.hidden = true;
-  tidEl.innerHTML =
-    '<div class="tid-dialog" id="tid-dialog" role="dialog" aria-modal="true" aria-labelledby="tid-baslik" tabindex="-1">' +
-    '<h2 id="tid-baslik" tabindex="-1">Türk İşaret Dili ile görüntülü destek</h2>' +
-    '<p id="tid-aciklama">İşaret dili tercümanı ile görüntülü destek prototipidir. Resmî ÖSYM hizmeti değildir.</p>' +
-    '<p id="tid-saat"><strong>Çalışma saatleri:</strong> 08.30–17.30</p>' +
-    '<p id="tid-kamera">Kamera notu: Bu prototipte tarayıcı kamerası <strong>açılmaz</strong>; görüntü veya kayıt alınmaz.</p>' +
-    '<div class="tid-aksiyon" id="tid-aksiyon">' +
-    '<button type="button" class="tid-baslat" id="tid-baslat">Başlat</button>' +
-    '<button type="button" class="tid-vazgec" id="tid-vazgec">Vazgeç</button>' +
-    "</div>" +
-    '<div class="tid-oturum" id="tid-oturum" hidden>' +
-    '<p id="tid-status-1" role="status">Tercüman bağlanıyor…</p>' +
-    '<p id="tid-status-2" role="status">Prototip: gerçek görüşme yapılmaz</p>' +
-    '<button type="button" class="tid-bitir" id="tid-bitir">Bitir</button>' +
-    "</div></div>";
-  kokEl.appendChild(tidEl);
   document.body.appendChild(kokEl);
 
   if (!document.querySelector("style[data-asistan-sr]")) {
@@ -810,8 +782,8 @@
 
   mesajEkle("bot",
     L(
-      "Merhaba! Öneri seçin veya yazın — cevaplar sesli okunur. Mikrofon için Gelişmiş’ten ücretsiz <strong>Groq</strong> anahtarı kaydedin. TİD görüntülü destek üsttedir.",
-      "Hello! Pick a sample or type — replies can be spoken. For the mic, save a free <strong>Groq</strong> key under Advanced. TİD video support is above the samples."
+      "Merhaba! Öneri seçin veya yazın — cevaplar sesli okunur. Mikrofon için Gelişmiş’ten ücretsiz <strong>Groq</strong> anahtarı kaydedin.",
+      "Hello! Pick a sample or type — replies can be spoken. For the mic, save a free <strong>Groq</strong> key under Advanced."
     ));
 
   /* ——— Groq API anahtarı (localStorage; ASLA commit edilmez) ——— */
@@ -1289,211 +1261,16 @@
     micBtn.setAttribute("aria-label", L("Mikrofon bu tarayıcıda yok", "Microphone not available in this browser"));
   }
 
-  /* ——— TİD dialog (odak tuzağı, Esc, kamera yok) ——— */
-  var tidBtn = document.getElementById("asistan-tid");
-  var tidYazi = document.getElementById("asistan-tid-yazi");
-  var tidOverlay = document.getElementById("tid-overlay");
-  var tidDialog = document.getElementById("tid-dialog");
-  var tidBaslik = document.getElementById("tid-baslik");
-  var tidAciklama = document.getElementById("tid-aciklama");
-  var tidSaat = document.getElementById("tid-saat");
-  var tidKamera = document.getElementById("tid-kamera");
-  var tidAksiyon = document.getElementById("tid-aksiyon");
-  var tidOturum = document.getElementById("tid-oturum");
-  var tidBaslat = document.getElementById("tid-baslat");
-  var tidVazgec = document.getElementById("tid-vazgec");
-  var tidBitir = document.getElementById("tid-bitir");
-  var tidSt1 = document.getElementById("tid-status-1");
-  var tidSt2 = document.getElementById("tid-status-2");
-  var tidOncekiOdak = null;
-
-  function tidOdaklanabilir() {
-    return Array.prototype.slice.call(
-      tidDialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
-    ).filter(function (el) {
-      return !el.closest("[hidden]") && (el.offsetParent !== null || el === tidBaslik);
-    });
-  }
-
-  function tidUiDil() {
-    if (!tidBtn) return;
-    tidYazi.textContent = L(
-      "Türk İşaret Dili ile görüntülü destek",
-      "Video support in Turkish Sign Language (TİD)"
-    );
-    tidBtn.setAttribute(
-      "aria-label",
-      L("Türk İşaret Dili ile görüntülü destek", "Turkish Sign Language video support")
-    );
-    tidBaslik.textContent = L(
-      "Türk İşaret Dili ile görüntülü destek",
-      "Turkish Sign Language video support"
-    );
-    tidAciklama.textContent = L(
-      "İşaret dili tercümanı ile görüntülü destek prototipidir. Resmî ÖSYM hizmeti değildir.",
-      "Prototype for video support with a sign-language interpreter. Not an official ÖSYM service."
-    );
-    tidSaat.innerHTML = L(
-      "<strong>Çalışma saatleri:</strong> 08.30–17.30",
-      "<strong>Hours:</strong> 08:30–17:30"
-    );
-    tidKamera.innerHTML = L(
-      "Kamera notu: Bu prototipte tarayıcı kamerası <strong>açılmaz</strong>; görüntü veya kayıt alınmaz.",
-      "Camera note: This prototype does <strong>not</strong> open the browser camera; no video is captured."
-    );
-    tidBaslat.textContent = L("Başlat", "Start");
-    tidVazgec.textContent = L("Vazgeç", "Cancel");
-    tidBitir.textContent = L("Bitir", "End");
-    tidSt1.textContent = L("Tercüman bağlanıyor…", "Connecting to interpreter…");
-    tidSt2.textContent = L("Prototip: gerçek görüşme yapılmaz", "Prototype: no real call takes place");
-  }
-
-  var tidBaglar = [];
-  var tidAltyaziTimer = null;
-  var tidBagIdx = 0;
-
-  function tidTimerTemizle() {
-    tidBaglar.forEach(function (id) { clearTimeout(id); });
-    tidBaglar = [];
-    if (tidAltyaziTimer) {
-      clearInterval(tidAltyaziTimer);
-      tidAltyaziTimer = null;
-    }
-  }
-
-  function tidVideoAlanKaldir() {
-    var alan = document.getElementById("tid-video-alan");
-    if (alan && alan.parentNode) alan.parentNode.removeChild(alan);
-  }
-
-  function tidKapat() {
-    tidTimerTemizle();
-    tidVideoAlanKaldir();
-    tidOverlay.hidden = true;
-    tidOturum.hidden = true;
-    tidAksiyon.hidden = false;
-    document.body.classList.remove("tid-acik");
-    if (tidOncekiOdak && typeof tidOncekiOdak.focus === "function") {
-      try { tidOncekiOdak.focus(); } catch (e) { tidBtn.focus(); }
-    } else {
-      tidBtn.focus();
-    }
-    tidOncekiOdak = null;
-  }
-
-  function tidAc(odakEl) {
-    tidUiDil();
-    tidOncekiOdak = odakEl || document.activeElement;
-    tidTimerTemizle();
-    tidVideoAlanKaldir();
-    tidOturum.hidden = true;
-    tidAksiyon.hidden = false;
-    tidOverlay.hidden = false;
-    document.body.classList.add("tid-acik");
-    tidBaslik.focus();
-  }
-  window.osymTidAc = tidAc;
-
-  function tidDialogBasaAl() {
-    if (tidDialog) tidDialog.scrollTop = 0;
-  }
-
-  function tidBaslatProto() {
-    /* Gerçek kamera AÇILMAZ — getUserMedia çağrılmaz */
-    tidAksiyon.hidden = true;
-    tidOturum.hidden = false;
-    tidVideoAlanKaldir();
-    tidSt1.textContent = L("Tercüman bağlanıyor…", "Connecting to interpreter…");
-    tidSt2.textContent = L("Prototip: gerçek görüşme yapılmaz", "Prototype: no real call takes place");
-    tidDialogBasaAl();
-
-    if (!window.osymTid || typeof window.osymTid.figur !== "function") {
-      tidBitir.focus();
-      tidDialogBasaAl();
-      return;
-    }
-
-    var t = setTimeout(function () {
-      tidSt1.textContent = L("Tercüman bağlandı.", "Interpreter connected.");
-      var alan = document.createElement("div");
-      alan.id = "tid-video-alan";
-      alan.className = "tid-video";
-      /* Figür yalnızca kullanıcı tid.js → osymTid.figur() */
-      alan.innerHTML =
-        window.osymTid.figur() +
-        '<span class="tid-video-canli" aria-hidden="true">' + (dil() === "en" ? "LIVE" : "CANLI") + "</span>" +
-        '<p class="tid-video-altyazi" id="tid-video-altyazi"></p>';
-      tidOturum.insertBefore(alan, tidSt2);
-
-      var svg = alan.querySelector("svg");
-      var cumleler = window.osymTid.gorusmeCumleleri || [];
-      var alty = document.getElementById("tid-video-altyazi");
-      tidBagIdx = 0;
-      function yazAlty() {
-        if (!cumleler.length || !alty) return;
-        var c = cumleler[tidBagIdx % cumleler.length];
-        /* gorusmeCumleleri: [tr, en] */
-        alty.textContent = dil() === "en" ? (c[1] || c[0]) : (c[0] || c[1]);
-        tidBagIdx += 1;
-      }
-      yazAlty(); /* hemen */
-      if (window.osymTid.hareketAzalt && window.osymTid.hareketAzalt()) {
-        try {
-          if (svg && typeof svg.pauseAnimations === "function") svg.pauseAnimations();
-        } catch (e) { /* */ }
-      } else {
-        tidAltyaziTimer = setInterval(yazAlty, 3800);
-      }
-      /* Başlık görünsün; odak Bitir’de kalsın */
-      tidBitir.focus();
-      tidDialogBasaAl();
-      requestAnimationFrame(function () {
-        tidDialogBasaAl();
-        tidBitir.focus();
-      });
-    }, 1600);
-    tidTimerlar.push(t);
-  }
-
-  tidBtn.addEventListener("click", tidAc);
-  tidVazgec.addEventListener("click", tidKapat);
-  tidBitir.addEventListener("click", tidKapat);
-  tidBaslat.addEventListener("click", tidBaslatProto);
-  tidOverlay.addEventListener("click", function (e) {
-    if (e.target === tidOverlay) tidKapat();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || tidOverlay.hidden) return;
-    e.preventDefault();
-    e.stopPropagation();
-    tidKapat();
-  }, true);
-  tidDialog.addEventListener("keydown", function (e) {
-    if (e.key !== "Tab") return;
-    var list = tidOdaklanabilir();
-    if (!list.length) return;
-    var first = list[0];
-    var last = list[list.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === tidBaslik)) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
-
-  /* İşitme Engelli profili → sesli yanıt kapalı + TİD vurgulu */
+  /* İşitme Engelli profili → sesli yanıt kapalı */
   function isitmeUygula(prof) {
     var acik = !!(prof && prof.isitme);
-    tidBtn.classList.toggle("asistan-tid--vurgulu", acik);
     if (acik) {
       sesliYanitAcik = false;
       sesliToggleGuncelle();
       ttsDurdur();
       durumYaz(L(
-        "İşitme Engelli profili: sesli yanıt kapalı; TİD düğmesi vurgulu.",
-        "Hearing profile: spoken reply off; TİD button highlighted."
+        "İşitme Engelli profili: sesli yanıt kapalı; bilgiler yazıyla verilir.",
+        "Hearing profile: spoken reply off; information is given in text."
       ));
     }
   }
@@ -1535,7 +1312,6 @@
     groqUiGuncelle();
     sesliToggleGuncelle();
     chipleriKur();
-    tidUiDil();
     micUiGuncelle(!!dinliyor);
   }
   window.addEventListener("osym-dil", asistanUiDil);

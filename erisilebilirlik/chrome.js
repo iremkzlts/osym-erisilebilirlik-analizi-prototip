@@ -193,7 +193,7 @@
   window.addEventListener("scroll", yukariGoster, { passive: true });
   yukariGoster();
 
-  /* ceviri-en → i18n → asistan → tid — her sayfada */
+  /* ceviri-en → i18n → asistan — her sayfada */
   (function ekYukle() {
     var me = document.querySelector('script[src*="chrome.js"]');
     if (!me || !me.src) return;
@@ -205,30 +205,9 @@
       document.body.appendChild(el);
       return el;
     }
-    function tidYukle() {
-      var cssHref = me.src.replace(/chrome\.js(\?.*)?$/, "tid.css");
-      if (!document.querySelector('link[href*="tid.css"]')) {
-        var link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = cssHref;
-        document.head.appendChild(link);
-      }
-      if (!document.querySelector('script[src*="tid.js"]')) {
-        yukle("tid.js");
-      }
-    }
-    /* CSS’i erken bağla (200); JS asistan sonrası */
-    (function tidCssErken() {
-      var cssHref = me.src.replace(/chrome\.js(\?.*)?$/, "tid.css");
-      if (document.querySelector('link[href*="tid.css"]')) return;
-      var link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = cssHref;
-      document.head.appendChild(link);
-    })();
     yukle("ceviri-en.js", function () {
       yukle("i18n.js", function () {
-        yukle("asistan.js", tidYukle);
+        yukle("asistan.js");
       });
     });
   })();
