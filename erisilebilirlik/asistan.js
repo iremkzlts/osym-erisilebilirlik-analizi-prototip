@@ -480,7 +480,10 @@
     "</div>" +
     '<p class="asistan-api-yardim">' +
     "Anahtar <a href=\"https://platform.openai.com/api-keys\" rel=\"noopener noreferrer\" target=\"_blank\">platform.openai.com/api-keys</a> " +
-    "üzerinden alınır; yalnızca bu tarayıcının localStorage’ında tutulur (repoya yazılmaz). Mikrofon için gerekir." +
+    "üzerinden alınır; yalnızca bu tarayıcının localStorage’ında tutulur (repoya yazılmaz). " +
+    "<strong>Not:</strong> Tarayıcıdan api.openai.com’a doğrudan istek çoğu zaman <strong>CORS</strong> ile engellenir; " +
+    "ödev prototipinde öneri/chip veya yazı birincildir (anahtarsız, sesli cevap çalışır). " +
+    "Sunucusuz CORS çözümü yoktur; gerçek Whisper için ayrı bir backend gerekir." +
     "</p>" +
     "</div></details>" +
     '<form class="asistan-alt" id="asistan-form" action="#" method="get">' +
@@ -720,7 +723,7 @@
   });
   apiPlaceholderGuncelle();
 
-  /* ——— STT: yalnızca Whisper push-to-talk (anahtar gerekli) ——— */
+  /* ——— STT: Whisper PTT + Web Speech interim (kutuya canlı yazı) ——— */
   var dinliyor = false;
   var micManuelDurdur = false;
   var dinleZamanlayici = null;
@@ -731,7 +734,10 @@
   var pttBasili = false;
   var pttTikAtla = false;
   var kayitBaslangic = 0;
-  var kayitIptalBekle = false; /* getUserMedia bitmeden bırakıldıysa */
+  var kayitIptalBekle = false;
+  var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null;
+  var araMetin = "";
 
   function micStreamKapat() {
     if (!micStream) return;
@@ -739,6 +745,58 @@
       micStream.getTracks().forEach(function (t) { t.stop(); });
     } catch (e) { /* */ }
     micStream = null;
+  }
+
+  function araTanimaDurdur() {
+    if (!recognition) return;
+    try { recognition.onresult = null; } catch (e0) { /* */ }
+    try { recognition.onerror = null; } catch (e1) { /* */ }
+    try { recognition.onend = null; } catch (e2) { /* */ }
+    try { recognition.abort(); } catch (e3) {
+      try { recognition.stop(); } catch (e4) { /* */ }
+    }
+  }
+
+  function araTanimaBaslat() {
+    if (!Recognition) return;
+    araTanimaDurdur();
+    try {
+      recognition = new Recognition();
+      recognition.lang = "tr-TR";
+      recognition.interimResults = true;
+      recognition.continuous = true;
+      recognition.maxAlternatives = 1;
+      recognition.onresult = function (ev) {
+        var finalChunk = "";
+        var interim = "";
+        var i, res;
+        for (i = 0; i < ev.results.length; i++) {
+          res = ev.results[i];
+          if (res.isFinal) {
+            finalChunk += ((res[0] && res[0].transcript) || "") + " ";
+          } else {
+            interim += (res[0] && res[0].transcript) || "";
+          }
+        }
+        var metin = (finalChunk + interim).replace(/\s+/g, " ").trim();
+        if (metin) {
+          araMetin = metin;
+          input.value = metin;
+          durumYaz("Dinleniyor… «" + metin + "»");
+        } else {
+          durumYaz("Dinleniyor…");
+        }
+      };
+      /* Ara tanıma hatalarını kullanıcıya spam etme */
+      recognition.onerror = function () { /* sessiz */ };
+      recognition.onend = function () {
+        /* Kayıt sürerken Chrome erken bitirebilir — yeniden dene */
+        if (dinliyor && whisperMod && !micManuelDurdur) {
+          try { recognition.start(); } catch (e) { /* */ }
+        }
+      };
+      recognition.start();
+    } catch (e) { /* Web Speech yok/başlamadı — Whisper yine denenecek */ }
   }
 
   function dinlemeyiDurdur() {
@@ -750,6 +808,7 @@
       clearTimeout(dinleZamanlayici);
       dinleZamanlayici = null;
     }
+    araTanimaDurdur();
     if (mediaRecorder && mediaRecorder.state === "recording") {
       try { mediaRecorder.stop(); } catch (e0) { /* */ }
     }
@@ -774,17 +833,103 @@
     return "";
   }
 
+  /* Kutudaki ara/Web Speech metniyle cevapla (CORS yedeği) */
+  function araMetindenCevapla(onNot) {
+    var q = (input.value || araMetin || "").trim();
+    if (!q) {
+      if (onNot) onNot();
+      return false;
+    }
+    durumYaz("«" + q + "»");
+    sor(q);
+    input.value = "";
+    araMetin = "";
+    return true;
+  }
+
+  /* Whisper hata → net Türkçe; mümkünse ara metinle devam; chip/yazı yedek */
+  function whisperHataYaz(err) {
+    var status = err && err.status;
+    var code = (err && (err.code || err.type)) || "";
+    var m = (err && err.message) ? String(err.message) : String(err || "");
+    var low = (m + " " + code).toLowerCase();
+    var kutu = (input.value || araMetin || "").trim();
+
+    if (!apiAnahtarOku()) {
+      gelismisAc("API anahtarı yok — Gelişmiş’ten kaydedin. Chip/yazı kullanabilirsiniz.");
+      return "no_key";
+    }
+    /* Tarayıcı CORS: OpenAI ACAO göndermez → Failed to fetch */
+    if (
+      status == null &&
+      (/failed to fetch|networkerror|load failed|cors|access-control|blocked by cors/i.test(m) ||
+        (err && err.name === "TypeError"))
+    ) {
+      if (kutu) {
+        durumYaz("CORS (api.openai.com) — canlı metinle devam: «" + kutu + "»");
+        sor(kutu);
+        input.value = "";
+        araMetin = "";
+        return "cors_fallback";
+      }
+      durumYaz("Tarayıcı CORS engeli (api.openai.com) — chip veya yazı kullanın (sesli cevap çalışır).");
+      return "cors";
+    }
+    if (status === 401 || /invalid_api_key|incorrect api key|unauthorized/i.test(low)) {
+      gelismisAc("401: API anahtarı geçersiz — yeni anahtar kaydedin. Chip/yazı kullanabilirsiniz.");
+      return "401";
+    }
+    if (status === 429 || /rate_limit|too many requests/i.test(low)) {
+      if (kutu && araMetindenCevapla()) return "429_fallback";
+      durumYaz("429: İstek sınırı aşıldı — biraz bekleyin veya chip/yazı kullanın.");
+      return "429";
+    }
+    if (
+      status === 402 ||
+      /insufficient_quota|billing|quota|exceeded your current quota|payment|bakiye|balance/i.test(low)
+    ) {
+      if (kutu && araMetindenCevapla()) return "quota_fallback";
+      durumYaz("Bakiye/kota yetersiz (OpenAI hesabı) — chip veya yazı kullanın.");
+      return "quota";
+    }
+    if (status === 413 || /payload too large|maximum content size/i.test(low)) {
+      durumYaz("Kayıt çok büyük — daha kısa konuşun veya chip/yazı kullanın.");
+      return "413";
+    }
+    if (status >= 500) {
+      if (kutu && araMetindenCevapla()) return "5xx_fallback";
+      durumYaz("OpenAI sunucu hatası (" + status + ") — chip veya yazı kullanın.");
+      return "5xx";
+    }
+    if (status) {
+      if (kutu && araMetindenCevapla()) return "http_fallback";
+      durumYaz("Whisper HTTP " + status + " — chip veya yazı kullanın.");
+      return "http_" + status;
+    }
+    if (kutu && araMetindenCevapla()) return "unknown_fallback";
+    durumYaz("Ses tanıma başarısız — chip veya yazı kullanın.");
+    return "unknown";
+  }
+
   function whisperGonder(blob) {
     var key = apiAnahtarOku();
     if (!key) {
-      gelismisAc("API anahtarı gerekli.");
+      gelismisAc("API anahtarı yok — Gelişmiş’ten kaydedin. Chip/yazı kullanabilirsiniz.");
       return;
     }
+    araTanimaDurdur();
     if (!blob || !blob.size) {
-      durumYaz("Kayıt boş — tekrar deneyin.");
+      if (!araMetindenCevapla(function () {
+        durumYaz("Kayıt boş — tekrar deneyin veya chip/yazı kullanın.");
+      })) { /* */ }
       return;
     }
-    durumYaz("Dinleniyor… çözülüyor");
+    /* Kayıt bitti: ara metin kutuda kalsın; Whisper gelirse üzerine yazar */
+    if ((input.value || araMetin || "").trim()) {
+      durumYaz("Dinleniyor… çözülüyor («" + (input.value || araMetin).trim() + "»)");
+    } else {
+      durumYaz("Dinleniyor… çözülüyor");
+    }
     var fd = new FormData();
     var uzanti = (blob.type || "").indexOf("mp4") !== -1 ? "mp4" : "webm";
     fd.append("file", blob, "soru." + uzanti);
@@ -800,36 +945,39 @@
         var data = null;
         try { data = JSON.parse(txt); } catch (e) { data = null; }
         if (!res.ok) {
-          var msg = (data && (data.error && data.error.message)) || txt || res.statusText;
-          throw new Error(msg || ("HTTP " + res.status));
+          var apiErr = data && data.error ? data.error : null;
+          var msg = (apiErr && apiErr.message) || txt || res.statusText || ("HTTP " + res.status);
+          var e = new Error(msg);
+          e.status = res.status;
+          e.code = apiErr && apiErr.code;
+          e.type = apiErr && apiErr.type;
+          throw e;
         }
         return data;
       });
     }).then(function (data) {
       var metin = (data && data.text) ? String(data.text).trim() : "";
       if (!metin) {
-        durumYaz("Ses anlaşılamadı — yazın veya öneri seçin.");
+        if (!araMetindenCevapla(function () {
+          durumYaz("Ses anlaşılamadı — chip veya yazı kullanın.");
+        })) { /* */ }
         return;
       }
       input.value = metin;
+      araMetin = metin;
       durumYaz("«" + metin + "»");
       sor(metin);
       input.value = "";
+      araMetin = "";
     }).catch(function (err) {
-      var m = (err && err.message) ? err.message : String(err);
-      if (/Failed to fetch|NetworkError|CORS/i.test(m)) {
-        durumYaz("Ağ/CORS — yazın veya öneri seçin.");
-      } else if (/Incorrect API key|invalid_api_key|401/i.test(m)) {
-        gelismisAc("API anahtarı geçersiz.");
-      } else {
-        durumYaz("Ses hatası — yazın veya öneri seçin.");
-      }
+      whisperHataYaz(err);
     });
   }
 
   function whisperKayitBitir(gonder) {
     if (!mediaRecorder) return;
     micManuelDurdur = !gonder;
+    araTanimaDurdur();
     if (mediaRecorder.state === "recording") {
       try { mediaRecorder.stop(); } catch (e) { /* */ }
     }
@@ -849,6 +997,7 @@
     kayitIptalBekle = false;
     whisperMod = true;
     kayitParcalari = [];
+    araMetin = "";
     input.value = "";
     kayitBaslangic = Date.now();
     micBtn.setAttribute("aria-pressed", "true");
@@ -875,6 +1024,7 @@
       mediaRecorder.onstop = function () {
         dinliyor = false;
         micBtn.setAttribute("aria-pressed", "false");
+        araTanimaDurdur();
         if (dinleZamanlayici) {
           clearTimeout(dinleZamanlayici);
           dinleZamanlayici = null;
@@ -889,14 +1039,21 @@
         if (micManuelDurdur) return;
         var blob = new Blob(parcalar, { type: tip });
         if (blob.size < 400) {
-          durumYaz("Çok kısa — basılı tutup konuşun.");
+          if (!araMetindenCevapla(function () {
+            durumYaz("Çok kısa — basılı tutup konuşun.");
+          })) { /* */ }
           return;
+        }
+        /* Ara metin kutuda kalsın; Whisper sonucu gelince güncellenir */
+        if ((input.value || araMetin || "").trim()) {
+          durumYaz("Dinleniyor… çözülüyor");
         }
         whisperGonder(blob);
       };
       mediaRecorder.start(100);
       dinliyor = true;
       durumYaz("Dinleniyor…");
+      araTanimaBaslat();
       if (dinleZamanlayici) clearTimeout(dinleZamanlayici);
       dinleZamanlayici = setTimeout(function () {
         if (mediaRecorder && mediaRecorder.state === "recording") {
@@ -904,7 +1061,6 @@
           whisperKayitBitir(true);
         }
       }, 15000);
-      /* İzin beklerken bırakıldıysa hemen gönder */
       if (kayitIptalBekle) {
         kayitIptalBekle = false;
         micManuelDurdur = false;
@@ -915,7 +1071,8 @@
       dinliyor = false;
       kayitIptalBekle = false;
       micBtn.setAttribute("aria-pressed", "false");
-      durumYaz("Mikrofon izni yok — yazın veya öneri seçin.");
+      araTanimaDurdur();
+      durumYaz("Mikrofon izni yok — tarayıcı ayarından izin verin veya chip/yazı kullanın.");
     });
   }
 
@@ -939,7 +1096,7 @@
     if (e.button != null && e.button !== 0) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (!apiAnahtarOku()) {
-      gelismisAc("API anahtarı gerekli.");
+      gelismisAc("API anahtarı gerekli — veya chip/yazı kullanın.");
       pttTikAtla = true;
       return;
     }
@@ -975,7 +1132,7 @@
       return;
     }
     if (!apiAnahtarOku()) {
-      gelismisAc("API anahtarı gerekli.");
+      gelismisAc("API anahtarı gerekli — veya chip/yazı kullanın.");
       return;
     }
     if (dinliyor) {
@@ -985,7 +1142,7 @@
     whisperBaslat();
   });
 
-  if (!(navigator.mediaDevices && window.MediaRecorder)) {
+  if (!(navigator.mediaDevices && window.MediaRecorder) && !Recognition) {
     micBtn.disabled = true;
     micBtn.setAttribute("aria-label", "Mikrofon bu tarayıcıda yok");
   }
