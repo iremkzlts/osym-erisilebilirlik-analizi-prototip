@@ -330,12 +330,18 @@
   }
 
   var asistanUtter = null;
+  function ttsDurdur() {
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (e) { /* */ }
+    asistanUtter = null;
+  }
   function asistanKonus(metin) {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return;
     var temiz = String(metin || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     if (!temiz) return;
     try {
-      if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+      ttsDurdur();
       asistanUtter = new SpeechSynthesisUtterance(temiz);
       asistanUtter.lang = "tr-TR";
       asistanUtter.rate = 1;
@@ -343,11 +349,15 @@
     } catch (e) { /* */ }
   }
 
+  /* Müşteri temsilcisi avatarı (kulaklıklı) — buton + başlık */
   var avatarSvg =
-    '<svg class="asistan-avatar" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">' +
-    '<circle cx="24" cy="24" r="22" fill="#F7A600" stroke="#1A1A4E" stroke-width="2"/>' +
-    '<circle cx="24" cy="18" r="8" fill="#1A1A4E"/>' +
-    '<path d="M10 38c2-8 8-12 14-12s12 4 14 12" fill="none" stroke="#1A1A4E" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<svg class="asistan-avatar" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false">' +
+    '<circle cx="24" cy="24" r="23" fill="#F7A600"/>' +
+    '<path d="M14 30v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#1A1A4E" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<rect x="11" y="28" width="6" height="10" rx="3" fill="#1A1A4E"/>' +
+    '<rect x="31" y="28" width="6" height="10" rx="3" fill="#1A1A4E"/>' +
+    '<circle cx="24" cy="20" r="6.5" fill="#1A1A4E"/>' +
+    '<path d="M14 36c2.5-5 6-7.5 10-7.5S33.5 31 36 36" fill="none" stroke="#1A1A4E" stroke-width="2" stroke-linecap="round"/>' +
     "</svg>";
 
   var kokEl = document.createElement("div");
@@ -361,7 +371,10 @@
     '<div class="asistan-ust">' +
     avatarSvg +
     '<h2 id="asistan-baslik" tabindex="-1">Canlı destek asistanı</h2>' +
-    '<button type="button" class="asistan-kapat" id="asistan-kapat" aria-label="Asistan panelini kapat">Kapat</button>' +
+    '<div class="asistan-pencere" role="group" aria-label="Pencere kontrolleri">' +
+    '<button type="button" class="asistan-kucult" id="asistan-kucult" aria-label="Küçült" title="Küçült">−</button>' +
+    '<button type="button" class="asistan-kapat" id="asistan-kapat" aria-label="Kapat" title="Kapat">×</button>' +
+    "</div>" +
     "</div>" +
     '<div class="asistan-sohbet" id="asistan-sohbet" aria-live="polite" aria-relevant="additions"></div>' +
     '<p class="asistan-durum" id="asistan-durum" role="status"></p>' +
@@ -390,9 +403,15 @@
   var form = document.getElementById("asistan-form");
   var ornekKutu = document.getElementById("asistan-ornek");
   var kapatBtn = document.getElementById("asistan-kapat");
+  var kucultBtn = document.getElementById("asistan-kucult");
   var baslik = document.getElementById("asistan-baslik");
 
   function durumYaz(t) { durum.textContent = t || ""; }
+
+  function medyaDurdur() {
+    dinlemeyiDurdur();
+    ttsDurdur();
+  }
 
   function mesajEkle(kim, html) {
     var p = document.createElement("p");
@@ -430,18 +449,28 @@
     durumYaz("Panel açıldı. Yazarak veya mikrofonla sorabilirsiniz. Escape ile kapatın.");
   }
   function kapat() {
+    medyaDurdur();
     panel.hidden = true;
     acBtn.setAttribute("aria-expanded", "false");
     acBtn.setAttribute("aria-label", "Canlı destek asistanını aç");
-    dinlemeyiDurdur();
+    durumYaz("");
+    acBtn.focus();
+  }
+  function kucult() {
+    /* Küçült: panel gizlenir; TTS/STT arka planda sürmesin */
+    medyaDurdur();
+    panel.hidden = true;
+    acBtn.setAttribute("aria-expanded", "false");
+    acBtn.setAttribute("aria-label", "Canlı destek asistanını aç");
     durumYaz("");
     acBtn.focus();
   }
 
   acBtn.addEventListener("click", function () {
-    if (panel.hidden) ac(); else kapat();
+    if (panel.hidden) ac(); else kucult();
   });
   kapatBtn.addEventListener("click", kapat);
+  kucultBtn.addEventListener("click", kucult);
 
   /* Escape kapat; odak tuzağı yok — Tab serbest, Shift+Tab ilk öğeden açma düğmesine */
   document.addEventListener("keydown", function (e) {
@@ -467,38 +496,63 @@
     sor(q, true);
   });
 
-  [
+  var ornekSorular = [
     "YKS başvurusunu nasıl yapabilirim?",
     "YKS sınav tarihi ne zaman?",
     "AİS girişi nasıl olur?",
     "YU No talebi nerede?",
     "İletişim bilgileri neler?"
-  ].forEach(function (o) {
+  ];
+  ornekSorular.forEach(function (o) {
     var b = document.createElement("button");
     b.type = "button";
+    b.className = "asistan-chip";
     b.textContent = o;
     b.addEventListener("click", function () {
+      medyaDurdur();
       input.value = o;
       sor(o, true);
       input.value = "";
+      input.focus();
     });
     ornekKutu.appendChild(b);
   });
 
   mesajEkle("bot",
     "Merhaba! Ben temsilci asistanıyım (ödev prototipi). " +
-    "YKS/TYT/AYT başvurusu, sınav tarihleri, sonuç, AİS, YU No, duyurular, iletişim ve erişilebilirlik menüsü hakkında sorun. " +
-    "Mikrofonla konuşunca metin kutuya yazılır; düzelticikten sonra Gönder’e basın.");
+    "En kolay yol: alttaki öneri düğmelerinden birini seçin veya sorunuzu yazıp Gönder’e basın. " +
+    "Mikrofon isteğe bağlıdır; tarayıcı ses tanıması bazen ağ hatası verebilir — o zaman chip veya yazı kullanın.");
 
   var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
   var dinliyor = false;
+  var micRetry = 0;
+  var micManuelDurdur = false;
 
   function dinlemeyiDurdur() {
     dinliyor = false;
+    micManuelDurdur = true;
     micBtn.setAttribute("aria-pressed", "false");
     if (recognition) {
-      try { recognition.stop(); } catch (e) { /* */ }
+      try { recognition.abort(); } catch (e1) {
+        try { recognition.stop(); } catch (e2) { /* */ }
+      }
+    }
+  }
+
+  function sttBaslat(isRetry) {
+    if (!recognition) return;
+    micManuelDurdur = false;
+    if (!isRetry) {
+      micRetry = 0;
+      input.value = "";
+    }
+    try {
+      recognition.start();
+    } catch (e) {
+      durumYaz("Mikrofon başlatılamadı. Öneri düğmelerini kullanın veya yazın (HTTPS gerekir).");
+      micBtn.setAttribute("aria-pressed", "false");
+      dinliyor = false;
     }
   }
 
@@ -512,20 +566,42 @@
     recognition.onstart = function () {
       dinliyor = true;
       micBtn.setAttribute("aria-pressed", "true");
-      durumYaz("Dinleniyor (tr-TR)… Konuşun. Metin kutuda görünecek; bitince düzeltebilirsiniz.");
+      durumYaz(micRetry
+        ? "Yeniden dinleniyor… Konuşun veya öneri düğmesini kullanın."
+        : "Dinleniyor… Metin kutuda görünecek. İsterseniz öneri düğmelerini de kullanabilirsiniz.");
     };
     recognition.onerror = function (ev) {
+      var kod = ev && ev.error;
+      if (kod === "aborted") {
+        dinliyor = false;
+        micBtn.setAttribute("aria-pressed", "false");
+        return;
+      }
+      if (kod === "network" && micRetry < 2 && !micManuelDurdur) {
+        micRetry += 1;
+        durumYaz("Ses tanıma ağına ulaşılamadı. Yeniden deneniyor (" + micRetry + "/2)… veya öneri düğmesine tıklayın.");
+        setTimeout(function () {
+          if (micManuelDurdur || panel.hidden) return;
+          sttBaslat(true);
+        }, 700 * micRetry);
+        return;
+      }
       dinliyor = false;
       micBtn.setAttribute("aria-pressed", "false");
-      var kod = ev && ev.error;
-      if (kod === "not-allowed") durumYaz("Mikrofon izni yok. Adres çubuğundan izin verin.");
-      else if (kod === "no-speech") durumYaz("Ses algılanamadı. Tekrar deneyin veya yazın.");
-      else if (kod === "aborted") durumYaz("");
-      else durumYaz("Dinleme hatası: " + (kod || "bilinmiyor"));
+      if (kod === "not-allowed") {
+        durumYaz("Mikrofon izni yok. Adres çubuğundan izin verin veya öneri düğmeleriyle / yazarak sorun.");
+      } else if (kod === "no-speech") {
+        durumYaz("Ses algılanamadı. Yazın, öneri düğmesine tıklayın veya mikrofonu yeniden deneyin.");
+      } else if (kod === "network") {
+        durumYaz("Tarayıcı ses tanıması şu an çalışmıyor (ağ). Endişelenmeyin: aşağıdaki öneri düğmeleri veya yazarak aynı cevapları alırsınız.");
+      } else {
+        durumYaz("Ses tanıma kullanılamadı. Öneri düğmeleriyle veya yazarak devam edin.");
+      }
     };
     recognition.onend = function () {
       dinliyor = false;
       micBtn.setAttribute("aria-pressed", "false");
+      if (micManuelDurdur) return;
       if (input.value.trim()) {
         durumYaz("Algılanan metin kutuda. Düzeltebilir veya Gönder’e basabilirsiniz.");
         input.focus();
@@ -533,13 +609,14 @@
       }
     };
     recognition.onresult = function (ev) {
+      micRetry = 0;
       var interim = "";
       var finalChunk = "";
       var i, res;
       for (i = 0; i < ev.results.length; i++) {
         res = ev.results[i];
         if (res.isFinal) {
-          finalChunk += (enIyiTanima(res) || res[0].transcript || "") + " ";
+          finalChunk += (enIyiTanima(res) || (res[0] && res[0].transcript) || "") + " ";
         } else {
           interim += (res[0] && res[0].transcript) || "";
         }
@@ -557,19 +634,16 @@
       if (!recognition) return;
       if (dinliyor) {
         dinlemeyiDurdur();
-        durumYaz(input.value.trim() ? "Dinleme durdu. Metni düzeltip Gönder’e basın." : "");
+        durumYaz(input.value.trim()
+          ? "Dinleme durdu. Metni düzeltip Gönder’e basın."
+          : "Dinleme durdu. Öneri düğmesi veya yazı kullanabilirsiniz.");
         return;
       }
-      try {
-        input.value = "";
-        recognition.start();
-      } catch (e) {
-        durumYaz("Mikrofon başlatılamadı (HTTPS gerekir).");
-      }
+      sttBaslat(false);
     });
   } else {
     micBtn.disabled = true;
     micBtn.setAttribute("aria-label", "Mikrofon bu tarayıcıda yok");
-    durumYaz("SpeechRecognition yok; yazarak sorun.");
+    durumYaz("Ses tanıma yok; öneri düğmeleri veya yazarak sorun.");
   }
 })();
